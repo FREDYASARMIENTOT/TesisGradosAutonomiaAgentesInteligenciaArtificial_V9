@@ -1,0 +1,199 @@
+{
+  "catalogo_de_etapas": [
+    {
+      "codigo": "00",
+      "nombre": "NO_INGRESADO",
+      "descripcion": "El registro no ingresó al proceso: no existe ningún evento de ejecución para su unidad.",
+      "fase": null,
+      "terminal": true,
+      "etiqueta": "00_NO_INGRESADO"
+    },
+    {
+      "codigo": "01",
+      "nombre": "INGESTA",
+      "descripcion": "Recepción del contenido de la fuente.",
+      "fase": "recepcion",
+      "terminal": false,
+      "etiqueta": "01_INGESTA"
+    },
+    {
+      "codigo": "02",
+      "nombre": "VALIDACION_FUENTE",
+      "descripcion": "Verificación de la fuente, su estructura y su integridad.",
+      "fase": "validacion_fuente",
+      "terminal": false,
+      "etiqueta": "02_VALIDACION_FUENTE"
+    },
+    {
+      "codigo": "03",
+      "nombre": "SEUDONIMIZACION_PRIVACIDAD",
+      "descripcion": "Sustitución de identificadores personales antes de persistir.",
+      "fase": "seudonimizacion",
+      "terminal": false,
+      "etiqueta": "03_SEUDONIMIZACION_PRIVACIDAD"
+    },
+    {
+      "codigo": "04",
+      "nombre": "PERFILAMIENTO_CALIDAD",
+      "descripcion": "Perfilamiento del contenido y medición de su calidad.",
+      "fase": "perfilamiento_calidad",
+      "terminal": false,
+      "etiqueta": "04_PERFILAMIENTO_CALIDAD"
+    },
+    {
+      "codigo": "05",
+      "nombre": "UNIDAD_ANALISIS",
+      "descripcion": "Determinación de la unidad de análisis y resolución de su correspondencia.",
+      "fase": "unidad_analisis",
+      "terminal": false,
+      "etiqueta": "05_UNIDAD_ANALISIS"
+    },
+    {
+      "codigo": "06",
+      "nombre": "RECUPERACION_CONTEXTO",
+      "descripcion": "Recuperación del contexto necesario para interpretar el contenido.",
+      "fase": "recuperacion_contexto",
+      "terminal": false,
+      "etiqueta": "06_RECUPERACION_CONTEXTO"
+    },
+    {
+      "codigo": "07",
+      "nombre": "EXTRACCION_EVIDENCIAS",
+      "descripcion": "Extracción de las evidencias con su procedencia.",
+      "fase": "extraccion_evidencias",
+      "terminal": false,
+      "etiqueta": "07_EXTRACCION_EVIDENCIAS"
+    },
+    {
+      "codigo": "08",
+      "nombre": "TRAZABILIDAD_FUENTES",
+      "descripcion": "Identificación de las fuentes y de su procedencia.",
+      "fase": "trazabilidad_fuentes",
+      "terminal": false,
+      "etiqueta": "08_TRAZABILIDAD_FUENTES"
+    },
+    {
+      "codigo": "09",
+      "nombre": "CONTRASTE_EVIDENCIAS",
+      "descripcion": "Contraste de las evidencias entre sí.",
+      "fase": "contraste_evidencias",
+      "terminal": false,
+      "etiqueta": "09_CONTRASTE_EVIDENCIAS"
+    },
+    {
+      "codigo": "10",
+      "nombre": "DETECCION_CONTRADICCIONES",
+      "descripcion": "Detección de contradicciones entre evidencias.",
+      "fase": "deteccion_contradicciones",
+      "terminal": false,
+      "etiqueta": "10_DETECCION_CONTRADICCIONES"
+    },
+    {
+      "codigo": "11",
+      "nombre": "DISCERNIMIENTO",
+      "descripcion": "Interpretación del contenido y formulación del discernimiento.",
+      "fase": "discernimiento",
+      "terminal": false,
+      "etiqueta": "11_DISCERNIMIENTO"
+    },
+    {
+      "codigo": "12",
+      "nombre": "ESTIMACION_PROBABILIDAD",
+      "descripcion": "Estimación de la probabilidad y de la incertidumbre.",
+      "fase": "estimacion_probabilidad",
+      "terminal": false,
+      "etiqueta": "12_ESTIMACION_PROBABILIDAD"
+    },
+    {
+      "codigo": "13",
+      "nombre": "CALIBRACION_ISOTONICA_PAV",
+      "descripcion": "Calibración isotónica mediante PAV.",
+      "fase": "calibracion",
+      "terminal": false,
+      "etiqueta": "13_CALIBRACION_ISOTONICA_PAV"
+    },
+    {
+      "codigo": "14",
+      "nombre": "EVALUACION_CORP",
+      "descripcion": "Evaluación de la calidad de las probabilidades mediante CORP.",
+      "fase": "evaluacion_corp",
+      "terminal": false,
+      "etiqueta": "14_EVALUACION_CORP"
+    },
+    {
+      "codigo": "15",
+      "nombre": "REVISION_HUMANA_HITL",
+      "descripcion": "Revisión humana en un punto de intervención configurado.",
+      "fase": "revision_humana",
+      "terminal": false,
+      "etiqueta": "15_REVISION_HUMANA_HITL"
+    },
+    {
+      "codigo": "16",
+      "nombre": "DICTAMEN",
+      "descripcion": "Emisión del dictamen con su justificación.",
+      "fase": "dictamen",
+      "terminal": false,
+      "etiqueta": "16_DICTAMEN"
+    },
+    {
+      "codigo": "17",
+      "nombre": "DEVOLUCION_AJUSTE",
+      "descripcion": "Devolución para ajuste y corrección del contenido.",
+      "fase": "devolucion_ajuste",
+      "terminal": false,
+      "etiqueta": "17_DEVOLUCION_AJUSTE"
+    },
+    {
+      "codigo": "18",
+      "nombre": "REVALIDACION",
+      "descripcion": "Revalidación del contenido ajustado.",
+      "fase": "revalidacion",
+      "terminal": false,
+      "etiqueta": "18_REVALIDACION"
+    },
+    {
+      "codigo": "19",
+      "nombre": "CIERRE",
+      "descripcion": "Cierre del expediente del registro.",
+      "fase": "cierre",
+      "terminal": false,
+      "etiqueta": "19_CIERRE"
+    },
+    {
+      "codigo": "20",
+      "nombre": "PUBLICABLE",
+      "descripcion": "El registro alcanzó la disposición final de publicación.",
+      "fase": "publicacion",
+      "terminal": true,
+      "etiqueta": "20_PUBLICABLE"
+    },
+    {
+      "codigo": "21",
+      "nombre": "BLOQUEADO",
+      "descripcion": "El registro se detuvo por una validación que no superó.",
+      "fase": null,
+      "terminal": true,
+      "etiqueta": "21_BLOQUEADO"
+    },
+    {
+      "codigo": "22",
+      "nombre": "INDETERMINADO",
+      "descripcion": "El registro no alcanzó una conclusión definida.",
+      "fase": null,
+      "terminal": true,
+      "etiqueta": "22_INDETERMINADO"
+    },
+    {
+      "codigo": "23",
+      "nombre": "EVIDENCIA_INSUFICIENTE",
+      "descripcion": "El registro no reunió evidencia suficiente para concluir.",
+      "fase": null,
+      "terminal": true,
+      "etiqueta": "23_EVIDENCIA_INSUFICIENTE"
+    }
+  ],
+  "n_etapas": 24,
+  "regla_de_derivacion": "La etapa es la última fase con evidencia de ejecución. Sin eventos: 00_NO_INGRESADO. Con estado terminal: el estado específico y la etapa donde ocurrió.",
+  "columna_exportada": "ETAPA_TRAYECTORIA"
+}

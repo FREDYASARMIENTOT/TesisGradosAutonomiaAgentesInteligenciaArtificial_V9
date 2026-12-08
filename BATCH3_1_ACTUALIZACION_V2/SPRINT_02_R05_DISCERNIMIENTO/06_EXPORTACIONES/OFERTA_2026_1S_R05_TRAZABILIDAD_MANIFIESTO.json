@@ -1,0 +1,135 @@
+{
+  "archivo_entrada": "Oferta academica por 2026-1S.xlsx",
+  "archivo_salida": "OFERTA_2026_1S_R05_TRAZABILIDAD.xlsx",
+  "periodo": "2026-1S",
+  "nivel_academico": null,
+  "nivel_academico_es_derivado": true,
+  "ronda": "R05",
+  "ejecucion": "R05-OFERTA",
+  "columnas_entrada": 28,
+  "columnas_salida": 29,
+  "columna_anadida": "ETAPA_TRAYECTORIA",
+  "columna_anadida_es_ultima": true,
+  "columnas_extra_no_autorizadas": [],
+  "filas_entrada": 31948,
+  "filas_salida": 31948,
+  "registros_totales": 31944,
+  "registros_procesados": 31944,
+  "registros_pendientes": 0,
+  "registros_sin_unidad_resuelta": 0,
+  "distribucion_por_etapa": {
+    "12_ESTIMACION_PROBABILIDAD": 289,
+    "22_INDETERMINADO": 31655
+  },
+  "suma_distribucion": 31944,
+  "sha256_archivo_generado": "5656b44140f14853739d2ea310c192d126f6e266ba2ef8f0afbd044bf012cfb5",
+  "sha256_fuente_antes": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+  "sha256_fuente_despues": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+  "fuente_no_modificada": true,
+  "integridad": {
+    "fuente_intacta": true,
+    "hojas_conservadas": true,
+    "columnas_originales_conservadas": true,
+    "una_sola_columna_anadida": true
+  },
+  "notas": [
+    "La columna ETAPA_TRAYECTORIA es la única columna añadida y ocupa la última posición de cada hoja de datos.",
+    "La etapa se deriva del último evento con evidencia de ejecución; no se asigna por estar programada en el workflow.",
+    "openpyxl conserva valores, estilos de celda, formatos de número, rangos combinados y anchos de columna. PIERDE xl/sharedStrings.xml, las partes customXml/** y [trash]/**, y el archivo crece por la reescritura de las cadenas en línea. Se verifican estilos y anchos, no solo valores."
+  ],
+  "nivel_academico_motivo": "El nivel es DERIVADO y no es único por periodo: la fuente no lo provee como campo y las unidades no coinciden en nivel.",
+  "niveles_presentes": {
+    "INDETERMINADO": 4030,
+    "NIVEL_MIXTO": 3,
+    "PREGRADO": 241
+  },
+  "n_unidades_nivel_mixto": 3,
+  "unidades_con_etapa": 4274,
+  "distribucion_por_unidad": {
+    "00_NO_INGRESADO": 0,
+    "01_INGESTA": 0,
+    "02_VALIDACION_FUENTE": 0,
+    "03_SEUDONIMIZACION_PRIVACIDAD": 0,
+    "04_PERFILAMIENTO_CALIDAD": 0,
+    "05_UNIDAD_ANALISIS": 0,
+    "06_RECUPERACION_CONTEXTO": 0,
+    "07_EXTRACCION_EVIDENCIAS": 0,
+    "08_TRAZABILIDAD_FUENTES": 0,
+    "09_CONTRASTE_EVIDENCIAS": 0,
+    "10_DETECCION_CONTRADICCIONES": 0,
+    "11_DISCERNIMIENTO": 0,
+    "12_ESTIMACION_PROBABILIDAD": 241,
+    "13_CALIBRACION_ISOTONICA_PAV": 0,
+    "14_EVALUACION_CORP": 0,
+    "15_REVISION_HUMANA_HITL": 0,
+    "16_DICTAMEN": 0,
+    "17_DEVOLUCION_AJUSTE": 0,
+    "18_REVALIDACION": 0,
+    "19_CIERRE": 0,
+    "20_PUBLICABLE": 0,
+    "21_BLOQUEADO": 0,
+    "22_INDETERMINADO": 4033,
+    "23_EVIDENCIA_INSUFICIENTE": 0
+  },
+  "suma_distribucion_por_fila": 31944,
+  "suma_distribucion_por_unidad": 4274,
+  "sha256_fuente": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+  "identificador_algoritmo": "R05_ALGORITMO_GENERAL",
+  "identificador_perfil": "R05_OFERTA_ACADEMICA",
+  "version_algoritmo": "1.0.0",
+  "naturaleza_de_la_referencia": "Y_REFERENCIA_SINTETICA",
+  "fases_omitidas": [
+    {
+      "fase": "estimacion_incertidumbre",
+      "estado": "NO_DISPONIBLE",
+      "motivo": "La incertidumbre se estima en la etapa estadística sobre las particiones, no por unidad: no existe una fuente de incertidumbre por registro."
+    },
+    {
+      "fase": "calibracion",
+      "estado": "NO_APLICA",
+      "motivo": "La calibración isotónica se ajusta sobre la partición de entrenamiento y se aplica a las particiones; no es una operación por unidad."
+    },
+    {
+      "fase": "evaluacion_corp",
+      "estado": "NO_APLICA",
+      "motivo": "CORP evalúa la calidad de las probabilidades de una partición completa, no de una unidad individual."
+    },
+    {
+      "fase": "revision_humana",
+      "estado": "NO_DISPONIBLE",
+      "motivo": "No existen evaluadores humanos autorizados (decisión DP-12 no resuelta). Se declara sin sustituirla por juicio sintético."
+    },
+    {
+      "fase": "dictamen",
+      "estado": "NO_APLICA",
+      "motivo": "El dictamen institucional exige autoridad competente no definida en la fuente. No se emite un dictamen que nadie ha tomado."
+    },
+    {
+      "fase": "devolucion_ajuste",
+      "estado": "NO_APLICA",
+      "motivo": "La fuente es una fotografía de la oferta, no un historial de gestión: no contiene devoluciones ni ajustes que procesar."
+    },
+    {
+      "fase": "revalidacion",
+      "estado": "NO_APLICA",
+      "motivo": "Depende de la fase de ajuste, que no aplica a esta fuente."
+    },
+    {
+      "fase": "cierre",
+      "estado": "NO_APLICA",
+      "motivo": "No hay expediente de gestión que cerrar: la unidad es un registro de oferta."
+    },
+    {
+      "fase": "publicacion",
+      "estado": "NO_DISPONIBLE",
+      "motivo": "La disposición final de publicación es una decisión institucional que requiere autoridad no disponible. No se emite."
+    }
+  ],
+  "declaraciones_prohibidas_no_emitidas": [
+    "VALIDACION_HUMANA_REAL",
+    "VALIDACION_INSTITUCIONAL_REAL",
+    "INSTITUCIONALIZADO_VERIFICADO",
+    "GENERALIZACION_EMPIRICA_ENTRE_DOMINIOS",
+    "SUPERIORIDAD_DE_UN_FLUJO"
+  ]
+}

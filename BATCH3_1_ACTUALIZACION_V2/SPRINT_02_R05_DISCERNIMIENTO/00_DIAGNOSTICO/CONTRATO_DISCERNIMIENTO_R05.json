@@ -1,0 +1,215 @@
+{
+  "documento": "CONTRATO_DISCERNIMIENTO_R05",
+  "version": "1.0.0",
+  "fecha_utc": "2026-12-08",
+  "proyecto": "TesisGradosAutonomiaAgentesInteligenciaArtificial_V9",
+  "sprint": "SPRINT_02_R05_DISCERNIMIENTO_CONFIGURABLE",
+  "idioma": "es-CO",
+  "proposito": "Fijar el contrato de las dos versiones del algoritmo de discernimiento, sus invariantes, sus puertas y las condiciones bajo las cuales un resultado puede afirmarse.",
+  "versiones_del_algoritmo": [
+    {
+      "identificador": "R05_OFERTA_ACADEMICA",
+      "naturaleza": "Perfil especializado sobre el motor general",
+      "depende_de": "R05_ALGORITMO_GENERAL",
+      "perfil": {
+        "unidad_de_analisis": "(Id. Asignatura, Grupo)",
+        "claves_unidad": ["id_asignatura", "grupo"],
+        "nivel_academico": "DERIVADO",
+        "fuente_de_derivacion": "Nombre Area",
+        "regla_derivacion": [
+          {"nivel": "POSGRADO", "marcas": ["ESPECIALIZAC", "MAESTR", "DOCTORAD"]},
+          {"nivel": "PREGRADO", "marcas": ["PREGRADO"]},
+          {"nivel": "INDETERMINADO", "cuando": "ninguna marca coincide", "nota": "No se asigna nivel por conveniencia"}
+        ]
+      },
+      "fuentes_autorizadas": [
+        {
+          "archivo": "Oferta academica por 2026-1S.xlsx",
+          "sha256": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+          "filas_datos": 31944,
+          "unidades": 4274,
+          "fuente_no_modificada": true
+        },
+        {
+          "archivo": "Oferta academica por 2026-1E.xlsx",
+          "sha256": "3902be7614b63357ad7192cd8546ed890a22f85e1e90aa817f5f3becc9701b43",
+          "filas_datos": 7025,
+          "unidades": 2123,
+          "fuente_no_modificada": true
+        }
+      ]
+    },
+    {
+      "identificador": "R05_ALGORITMO_GENERAL",
+      "naturaleza": "Nucleo reutilizable independiente del dominio",
+      "ubicacion": "engines/discernment/",
+      "componentes": [
+        "motor_general_de_discernimiento",
+        "adaptador_de_entrada_documental",
+        "modelo_generico_de_contenido",
+        "modelo_de_evidencias",
+        "motor_de_contraste",
+        "motor_de_contradicciones",
+        "motor_de_razonamiento",
+        "estimador_probabilistico",
+        "calibrador_isotono_pav",
+        "evaluador_corp",
+        "motor_de_reglas_configurables",
+        "gestor_de_rubricas",
+        "motor_de_decision",
+        "mecanismo_de_intervencion_humana",
+        "registro_de_trazabilidad"
+      ],
+      "prohibiciones_en_el_nucleo": {
+        "descripcion": "El nucleo NO puede contener reglas codificadas exclusivamente para estas entidades.",
+        "entidades": ["asignaturas", "docentes", "grupos academicos", "periodos universitarios", "oferta academica", "facultades"],
+        "verificacion": "Analisis sintactico automatico sobre engines/discernment/** con control positivo"
+      }
+    }
+  ],
+  "trayectoria": {
+    "n_fases": 23,
+    "fases_preparacion": [
+      "recepcion", "identificacion_delimitacion", "validacion_fuente",
+      "seudonimizacion", "perfilamiento_calidad", "unidad_analisis"
+    ],
+    "fases_analisis": [
+      "recuperacion_contexto", "extraccion_evidencias", "trazabilidad_fuentes",
+      "contraste_evidencias", "deteccion_contradicciones", "interpretacion"
+    ],
+    "fases_decision_cierre": [
+      "discernimiento", "estimacion_probabilidad", "estimacion_incertidumbre",
+      "calibracion", "evaluacion_corp", "revision_humana", "dictamen",
+      "devolucion_ajuste", "revalidacion", "cierre", "publicacion"
+    ],
+    "estados_de_omision": ["NO_APLICA", "NO_DISPONIBLE"],
+    "regla_de_omision": "Toda fase omitida se registra con su estado y su justificacion. Nunca se presenta como ejecutada."
+  },
+  "salida_de_discernimiento": {
+    "campos_obligatorios": [
+      "contenido_evaluado", "unidad_de_analisis", "fuente", "referencias_de_evidencia",
+      "hash_de_artefactos", "regla_aplicada", "skill_utilizada", "rol_ejecutor",
+      "agente_responsable", "modelo", "version_de_configuracion", "interpretacion",
+      "argumentos_a_favor", "argumentos_en_contra", "contradicciones",
+      "nivel_de_suficiencia", "probabilidad", "incertidumbre",
+      "estado_de_discernimiento", "decision", "justificacion"
+    ],
+    "naturalezas_de_conclusion": [
+      "HECHO_OBSERVADO", "EVIDENCIA_DOCUMENTADA", "INFERENCIA_DEL_ALGORITMO",
+      "PROBABILIDAD_ESTIMADA", "INCERTIDUMBRE", "CONTRADICCION",
+      "INFORMACION_INSUFICIENTE", "DECISION_HUMANA", "DECISION_INSTITUCIONAL_VERIFICADA"
+    ],
+    "invariante_central": {
+      "regla": "La ausencia de informacion NO demuestra falsedad ni incumplimiento.",
+      "consecuencia": "El motor distingue EVIDENCIA_AUSENTE de EVIDENCIA_NEGATIVA en toda salida."
+    }
+  },
+  "cadena_probabilistica": {
+    "secuencia": ["p_raw", "p_modelo", "p_calibrada", "p_decision"],
+    "invariantes": [
+      "Ninguna probabilidad sobrescribe a otra: cada paso conserva su procedencia.",
+      "PAV se ajusta EXCLUSIVAMENTE con TRAIN.",
+      "El umbral se deriva EXCLUSIVAMENTE con VALIDATION.",
+      "TEST se usa para evaluacion; TEST_CIEGO permanece reservado.",
+      "La discriminacion se mide sobre la senal CRUDA; la escalera no preserva el AUC."
+    ],
+    "calibracion": {
+      "metodo": "Regresion isotonica por PAV (Pool Adjacent Violators)",
+      "registra": ["bloques_isotonicos", "observaciones_por_bloque", "monotonia_verificada",
+                   "bloques_degenerados", "version", "semilla", "parametros", "estabilidad"],
+      "prohibido": ["ajustar con TEST", "ajustar con TEST_CIEGO", "reajustar al aplicar"]
+    }
+  },
+  "puertas_heredadas": [
+    {
+      "id": "linea_base_constante",
+      "defecto_prevenido": "ADV-RT01-02 y ADV-RT01-13",
+      "defecto_medido_en_R04": "El ECE calibrado de 0,0175 no acreditaba calibracion: una constante trivial que predice la prevalencia de TRAIN obtenia ECE 0,0082, menos de la mitad.",
+      "comportamiento": "Toda medida de calibracion se publica junto a la de la constante trivial y a la declaracion explicita de si la supera. Se publica el Brier Skill Score frente a esa base.",
+      "prueba_de_aceptacion": "Publicar un ECE sin la linea base constante hace fallar la puerta."
+    },
+    {
+      "id": "calibrador_degenerado",
+      "defecto_prevenido": "ADV-RT01-03",
+      "defecto_medido_en_R04": "Un AUC de 0,5000 exacto se publico como resultado negativo genuino cuando era el colapso del calibrador PAV a una constante. La senal cruda daba 0,364716.",
+      "comportamiento": "Si la escalera degenera, se declara calibrador_degenerado=true y estado NO_CALIBRABLE, y se publica la discriminacion medida sobre la senal cruda.",
+      "prueba_de_aceptacion": "Un AUC exactamente igual al azar sin declaracion de degeneracion hace fallar la puerta."
+    },
+    {
+      "id": "coherencia_oraculo_tipada",
+      "defecto_prevenido": "ADV-RT01-04",
+      "defecto_medido_en_R04": "La regla del oraculo no se cumplia en 125 de 4274 expedientes por comparar un valor serializado ('SIN_DATO') contra una tupla que esperaba None. Error sistematico, no aleatorio.",
+      "comportamiento": "La coherencia del oraculo se verifica sobre el valor NATIVO, no sobre su representacion serializada.",
+      "prueba_de_aceptacion": "Reintroducir la comparacion serializada hace fallar la puerta."
+    },
+    {
+      "id": "sin_pruebas_vacuas",
+      "defecto_prevenido": "ADV-RT01-06",
+      "defecto_medido_en_R04": "Una prueba era literalmente 'return True'. No podia fallar y contaba dentro de las pruebas superadas.",
+      "comportamiento": "Deteccion automatica por analisis sintactico. La bateria no se considera superada mientras exista una prueba que no pueda fallar.",
+      "prueba_de_aceptacion": "Introducir una prueba con retorno verdadero literal hace fallar la verificacion."
+    }
+  ],
+  "captura_experimental": {
+    "campos": [
+      "experiment_id", "run_id", "record_id", "unit_id", "workflow_id", "workflow_version",
+      "phase_id", "phase_version", "agent_id", "role_id", "skill_id", "skill_version",
+      "model_id", "model_version", "input_reference", "output_reference",
+      "evidence_reference", "rule_id", "probability_raw", "probability_calibrated",
+      "uncertainty", "decision", "actor_type", "timestamp_start", "timestamp_end",
+      "duration", "error", "artifact_hash"
+    ],
+    "regla_de_ausencia": "Los campos que no correspondan quedan como nulos explicitos o con estado documentado. No se inventan eventos faltantes.",
+    "inmutabilidad": "Registro protegido contra modificaciones silenciosas. Las correcciones se registran como eventos nuevos."
+  },
+  "exportacion": {
+    "columna_anadida": "ETAPA_TRAYECTORIA",
+    "posicion": "ultima columna de cada hoja de datos aplicable",
+    "columnas_adicionales_permitidas": 0,
+    "conserva": ["hojas", "orden_de_columnas", "registros", "valores", "formatos"],
+    "prohibido": ["modificar el archivo fuente", "reordenar columnas", "sustituir valores"],
+    "catalogo_etapas": "24 codigos estables (00 a 23); los codigos no se renumeran",
+    "regla_de_etapa": "Ultima etapa efectivamente alcanzada con evidencia de ejecucion. No se asigna por estar programada.",
+    "manifiesto": [
+      "archivo_entrada", "archivo_salida", "periodo", "nivel_academico", "ronda",
+      "ejecucion", "registros_totales", "registros_procesados", "registros_pendientes",
+      "distribucion_por_etapa", "sha256_archivo_generado"
+    ]
+  },
+  "declaraciones_que_el_contrato_prohibe": [
+    {"declaracion": "VALIDACION_HUMANA_REAL", "motivo": "No existen evaluadores humanos designados (decision DP-12 no resuelta)"},
+    {"declaracion": "VALIDACION_INSTITUCIONAL_REAL", "motivo": "La fuente es una fotografia de la oferta, no un registro de uso institucional"},
+    {"declaracion": "INSTITUCIONALIZADO_VERIFICADO", "motivo": "Exige evidencia institucional autorizada (decision DP-11). No se emite."},
+    {"declaracion": "GENERALIZACION_EMPIRICA_ENTRE_DOMINIOS", "motivo": "No existe un segundo dominio institucional real autorizado"},
+    {"declaracion": "SUPERIORIDAD_DE_UN_FLUJO", "motivo": "No se declara ganador sin evidencia que el diseno permita atribuir"}
+  ],
+  "declaraciones_permitidas": [
+    {"declaracion": "GENERALIDAD_ESTRUCTURAL_Y_FUNCIONAL", "base": "El nucleo se ejecuta sin el perfil academico y no contiene identificadores del dominio, verificado por analisis sintactico"},
+    {"declaracion": "EVALUACION_SINTETICA_Y_AGENTICA", "base": "Los actores son simulaciones de rol, declaradas como tales"},
+    {"declaracion": "EVALUACION_HUMANA_NO_DISPONIBLE", "base": "No hay designacion de evaluadores humanos"}
+  ],
+  "evidencia_medida_del_caso_de_estudio": {
+    "nota": "Toda cifra procede de ejecutar el adaptador sobre las fuentes reales. Ninguna es una estimacion.",
+    "2026-1S": {
+      "unidades": 4274,
+      "unidades_sin_ningun_docente": 1721,
+      "pct_sin_docente": 40.3,
+      "unidades_multi_docente": 529,
+      "unidades_sin_inscritos_informados": 369,
+      "unidades_sin_horario": 0,
+      "unidades_creditos_inconsistentes": 0,
+      "filas_inscritos_mayor_capacidad": 5
+    },
+    "2026-1E": {
+      "unidades": 2123,
+      "unidades_sin_ningun_docente": 1292,
+      "pct_sin_docente": 60.9,
+      "unidades_multi_docente": 200,
+      "unidades_sin_inscritos_informados": 143,
+      "unidades_sin_horario": 0,
+      "unidades_creditos_inconsistentes": 0,
+      "filas_inscritos_mayor_capacidad": 0
+    },
+    "consecuencia_para_las_reglas": "Entre el 40,3 % y el 60,9 % de las unidades no declaran docente. La ausencia de docente es una caracteristica estructural de la fuente y NO puede tratarse como incumplimiento institucional."
+  }
+}
