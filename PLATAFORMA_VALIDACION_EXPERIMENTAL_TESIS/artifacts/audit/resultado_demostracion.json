@@ -63,7 +63,7 @@
     {
       "nombre": "12. Congela las predicciones antes de leer etiquetas (RF-087)",
       "correcto": true,
-      "detalle": "hash=9e45136cd689ade5…"
+      "detalle": "hash=8facda90cfea8f90…"
     },
     {
       "nombre": "13. Los registros críticos son append-only a nivel de motor",

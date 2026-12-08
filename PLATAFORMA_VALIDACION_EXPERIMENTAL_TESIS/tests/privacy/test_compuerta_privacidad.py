@@ -42,7 +42,7 @@ class TestDeteccion:
         assert detectar_pii_en_valor("juan@universidad.edu.co") == "correo"
 
     def test_detecta_documento(self):
-        assert detectar_pii_en_valor("1013259111") == "documento_6_10"
+        assert detectar_pii_en_valor("9000000001") == "documento_6_10"
 
     def test_no_marca_texto_inocuo(self):
         assert detectar_pii_en_valor("INSTITUCIONALIZABLE") is None
@@ -61,8 +61,8 @@ class TestVerificacionDeArtefactos:
         """CASO POSITIVO: datos personales deliberados deben bloquearse."""
         filas = [
             {"unidad_id": "SYN-U1",
-             "nombre_estudiante": "MARIA ALEJANDRA GALVIS CASTRO",
-             "numero_documento": "1013259111",
+             "nombre_estudiante": "PERSONA SINTETICA DE PRUEBA",
+             "numero_documento": "9000000001",
              "asignatura": "Cálculo I"},
         ]
         r = verificar_artefacto(filas, diccionario=diccionario)
@@ -107,18 +107,18 @@ class TestVerificacionDeArtefactos:
     def test_el_informe_no_reproduce_el_dato_completo(self, diccionario):
         """El propio informe de privacidad no debe convertirse en una fuga."""
         filas = [{"unidad_id": "SYN-U1",
-                  "numero_documento": "1013259111"}]
+                  "numero_documento": "9000000001"}]
         r = verificar_artefacto(filas, diccionario=diccionario)
         muestra = r.hallazgos[0].como_diccionario()["valor_muestra"]
-        assert "1013259111" not in muestra
+        assert "9000000001" not in muestra
 
 
 class TestPerfilSeguro:
     def test_el_perfil_no_publica_valores_de_columnas_protegidas(self, diccionario):
         filas = [
             {"unidad_id": f"SYN-U{i}",
-             "nombre_estudiante": "MARIA ALEJANDRA GALVIS CASTRO",
-             "numero_documento": "1013259111"}
+             "nombre_estudiante": "PERSONA SINTETICA DE PRUEBA",
+             "numero_documento": "9000000001"}
             for i in range(10)
         ]
         perfil = perfil_seguro(filas, diccionario=diccionario)
@@ -127,12 +127,12 @@ class TestPerfilSeguro:
         # El perfil completo no debe contener el valor literal en ningún sitio.
         import json
 
-        assert "GALVIS" not in json.dumps(perfil, ensure_ascii=False)
-        assert "1013259111" not in json.dumps(perfil, ensure_ascii=False)
+        assert "SINTETICA" not in json.dumps(perfil, ensure_ascii=False)
+        assert "9000000001" not in json.dumps(perfil, ensure_ascii=False)
 
     def test_el_perfil_si_reporta_agregados_no_reveladores(self, diccionario):
         filas = [
-            {"unidad_id": f"SYN-U{i}", "numero_documento": "1013259111"}
+            {"unidad_id": f"SYN-U{i}", "numero_documento": "9000000001"}
             for i in range(4)
         ]
         perfil = perfil_seguro(filas, diccionario=diccionario)
@@ -153,8 +153,8 @@ class TestVerificacionDePerfiles:
         """Reproduce la causa raíz de ADV-R03-01 (perfilar_fuente)."""
         perfil = {
             "nombre_estudiante": {
-                "ejemplos": ["MARIA ALEJANDRA GALVIS CASTRO"],
-                "valores_mas_comunes": [["MARIA ALEJANDRA GALVIS CASTRO", 3]],
+                "ejemplos": ["PERSONA SINTETICA DE PRUEBA"],
+                "valores_mas_comunes": [["PERSONA SINTETICA DE PRUEBA", 3]],
             }
         }
         r = verificar_perfil(perfil, diccionario=diccionario)
@@ -172,11 +172,11 @@ class TestVerificacionDePerfiles:
 class TestSeudonimizacion:
     def test_produce_tokens_estables(self):
         s = ServicioSeudonimizacion(bytes(range(32)))
-        assert s.token("1013259111") == s.token("1013259111")
+        assert s.token("9000000001") == s.token("9000000001")
 
     def test_produce_tokens_distintos_para_valores_distintos(self):
         s = ServicioSeudonimizacion(bytes(range(32)))
-        assert s.token("1013259111") != s.token("1013259112")
+        assert s.token("9000000001") != s.token("9000000002")
 
     def test_llaves_distintas_producen_tokens_distintos(self):
         a = ServicioSeudonimizacion(bytes(range(32)))
@@ -191,8 +191,8 @@ class TestSeudonimizacion:
         s = ServicioSeudonimizacion.generar()
         fila = {
             "unidad_id": "U1",
-            "nombre_estudiante": "MARIA ALEJANDRA GALVIS CASTRO",
-            "numero_documento": "1013259111",
+            "nombre_estudiante": "PERSONA SINTETICA DE PRUEBA",
+            "numero_documento": "9000000001",
             "asignatura": "Cálculo I",
         }
         salida = s.seudonimizar_fila(fila, diccionario=diccionario)
@@ -206,8 +206,8 @@ class TestSeudonimizacion:
         filas = [
             s.seudonimizar_fila(
                 {"unidad_id": f"U{i}",
-                 "nombre_estudiante": "MARIA ALEJANDRA GALVIS CASTRO",
-                 "numero_documento": "1013259111",
+                 "nombre_estudiante": "PERSONA SINTETICA DE PRUEBA",
+                 "numero_documento": "9000000001",
                  "asignatura": "Cálculo I"},
                 diccionario=diccionario,
             )
@@ -217,8 +217,8 @@ class TestSeudonimizacion:
 
     def test_el_token_no_contiene_el_valor_original(self):
         s = ServicioSeudonimizacion.generar()
-        token = s.token("1013259111")
-        assert "1013259111" not in token
+        token = s.token("9000000001")
+        assert "9000000001" not in token
 
 
 class TestZonasDeDatos:

@@ -370,8 +370,8 @@ está duplicada deliberadamente.
   "filas": [
     {
       "unidad_id": "U1",
-      "nombre_estudiante": "MARIA ALEJANDRA GALVIS CASTRO",
-      "numero_documento": "1013259111"
+      "nombre_estudiante": "PERSONA SINTETICA DE PRUEBA",
+      "numero_documento": "9000000001"
     }
   ],
   "clasificacion": {

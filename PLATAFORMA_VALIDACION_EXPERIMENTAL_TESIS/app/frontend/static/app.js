@@ -252,8 +252,8 @@ document.getElementById("btnPruebaPrivacidad").addEventListener("click", ocupar(
       const r = await pedir("/api/privacidad/verificar", {
         method: "POST", body: JSON.stringify({
           filas: [
-            { unidad_id: "SYN-U00001", nombre_estudiante: "MARIA ALEJANDRA GALVIS CASTRO",
-              numero_documento: "1013259111", docente: "JAIME HERNANDEZ" },
+            { unidad_id: "SYN-U00001", nombre_estudiante: "PERSONA SINTETICA DE PRUEBA",
+              numero_documento: "9000000001", docente: "DOCENTE SINTETICO DE PRUEBA" },
             { unidad_id: "SYN-U00002", nombre_estudiante: "[REDACTADO]",
               numero_documento: "[REDACTADO]", docente: "[REDACTADO]" },
           ],

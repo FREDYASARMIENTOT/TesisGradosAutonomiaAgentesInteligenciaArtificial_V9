@@ -452,7 +452,7 @@ class TestAdversarialAPI:
     def test_privacidad_bloquea_datos_personales(self, cliente):
         r = cliente.post("/api/privacidad/verificar", json={
             "filas": [{"unidad_id": "U1",
-                       "nombre_estudiante": "MARIA ALEJANDRA GALVIS CASTRO"}],
+                       "nombre_estudiante": "PERSONA SINTETICA DE PRUEBA"}],
             "clasificacion": {"unidad_id": "identificadora",
                               "nombre_estudiante": "personal"},
         })

@@ -388,7 +388,7 @@ class TestArtefactos:
 
     def test_bloquea_artefacto_con_documento(self, base, tmp_path):
         archivo = tmp_path / "cedula.txt"
-        archivo.write_text("documento: 1013259111", encoding="utf-8")
+        archivo.write_text("documento: 9000000001", encoding="utf-8")
         r = base.post(f"/api/experimentos/E1/artefactos?ruta={archivo}", json={})
         assert r.status_code == 422
 
@@ -396,7 +396,7 @@ class TestArtefactos:
         """Un volcado con encabezado y nombres también debe bloquearse."""
         archivo = tmp_path / "tabla.csv"
         archivo.write_text(
-            "nombre_estudiante,nota\nMARIA ALEJANDRA GALVIS CASTRO,4.5",
+            "nombre_estudiante,nota\nPERSONA SINTETICA DE PRUEBA,4.5",
             encoding="utf-8")
         r = base.post(f"/api/experimentos/E1/artefactos?ruta={archivo}", json={})
         assert r.status_code == 422

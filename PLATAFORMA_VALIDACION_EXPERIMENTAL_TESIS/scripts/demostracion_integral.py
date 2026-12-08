@@ -258,8 +258,8 @@ def main() -> int:
     # --- 20. Compuerta de privacidad con caso positivo -------------------
     r = cliente.post("/api/privacidad/verificar", json={
         "filas": [{"unidad_id": "U1",
-                   "nombre_estudiante": "MARIA ALEJANDRA GALVIS CASTRO",
-                   "numero_documento": "1013259111"}],
+                   "nombre_estudiante": "PERSONA SINTETICA DE PRUEBA",
+                   "numero_documento": "9000000001"}],
         "clasificacion": {"unidad_id": "identificadora",
                           "nombre_estudiante": "personal",
                           "numero_documento": "personal"},

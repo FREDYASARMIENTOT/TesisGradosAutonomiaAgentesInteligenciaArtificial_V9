@@ -79,19 +79,22 @@ python -m uvicorn app.backend.main:app --port 8077
 
 ## Verificación
 
-La plataforma se entrega con evidencia reproducible. Cuatro comandos:
+La plataforma se entrega con evidencia reproducible. Cinco comandos:
 
 ```powershell
-# 1. Suite completa de pruebas (350 pruebas en 6 suites)
+# 1. Guarda de privacidad: el repositorio no contiene datos personales reales
+python scripts\verificar_sin_datos_reales.py
+
+# 2. Suite completa de pruebas (350 pruebas en 6 suites)
 python -m pytest tests/ -q
 
-# 2. Demostración integral de extremo a extremo (27 pasos sobre HTTP simulado)
+# 3. Demostración integral de extremo a extremo (27 pasos sobre HTTP simulado)
 python scripts\demostracion_integral.py
 
-# 3. Verificación del control de fuga entre particiones
+# 4. Verificación del control de fuga entre particiones
 python scripts\verificar_fuga_particiones.py
 
-# 4. Despliegue real y verificación por red (19 verificaciones)
+# 5. Despliegue real y verificación por red (19 verificaciones)
 python -m uvicorn app.backend.main:app --port 8077
 #   en otra terminal:
 python scripts\verificar_despliegue_http.py http://127.0.0.1:8077
@@ -99,6 +102,19 @@ python scripts\verificar_despliegue_http.py http://127.0.0.1:8077
 
 La evidencia de la demostración queda en
 `artifacts/audit/resultado_demostracion.json`.
+
+### Sobre la guarda de privacidad
+
+`verificar_sin_datos_reales.py` es una **condición para publicar**, no una
+recomendación. Durante la construcción, los casos positivos de las pruebas de
+privacidad usaban un nombre y un número de documento **reales**, tomados del
+archivo de diagnóstico del proyecto de origen. Publicar el repositorio habría
+incrustado datos personales de una persona real en un repositorio público: el
+mismo defecto (`ADV-R03-01`) que esta plataforma existe para prevenir.
+
+Se sustituyeron por valores ficticios con la misma forma —un caso positivo de
+prueba necesita la *forma* del dato, no el dato— y se dejó la guarda para que la
+limpieza sea verificable y no una afirmación. Ejecútela antes de cada publicación.
 
 ---
 

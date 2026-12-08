@@ -108,6 +108,7 @@ su detección temprana es parte del valor del proyecto:
 | **Regla de la categoría 5 eludible** | `Voto` construido por la vía del servicio no exigía evidencia de uso real: la comprobación vivía en el circuito, no en la entidad | Regla movida a `Voto.__post_init__` con prueba de regresión |
 | 10 entidades ORM inalcanzables desde la API | Tablas definidas sin endpoint que las escribiera | Conectadas fases, reglas, subagentes, evaluadores, votos, adjudicaciones, fuentes, evidencias, artefactos y persistencia de tesis: **28/28 entidades alcanzables** |
 | Migración fallaba en tablas ausentes | `ALTER TABLE` sobre una tabla inexistente en una base nueva | Las tablas ausentes se omiten: `create_all` las crea completas |
+| **Datos personales REALES en las pruebas** | Los casos positivos de privacidad usaban un nombre y un documento reales tomados del diagnóstico de V8; publicar el repositorio los habría expuesto | Sustituidos por valores ficticios y añadida la guarda `scripts/verificar_sin_datos_reales.py`, que es condición para publicar |
 | Verificación HTTP no repetible | Identificadores fijos chocaban en la segunda corrida; dos ejecuciones simultáneas compartían sufijo | Sufijo con instante y componente aleatorio |
 
 ### Decisiones de alcance declaradas

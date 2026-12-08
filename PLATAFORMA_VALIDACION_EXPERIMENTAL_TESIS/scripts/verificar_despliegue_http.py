@@ -164,8 +164,8 @@ def main() -> int:
          f"n_comunes={comp.get('n_comunes')}")
 
     codigo, priv = pedir("/api/privacidad/verificar", "POST", {
-        "filas": [{"nombre_estudiante": "MARIA ALEJANDRA GALVIS CASTRO",
-                   "numero_documento": "1013259111"}],
+        "filas": [{"nombre_estudiante": "PERSONA SINTETICA DE PRUEBA",
+                   "numero_documento": "9000000001"}],
         "clasificacion": {"nombre_estudiante": "personal",
                           "numero_documento": "personal"},
     })
