@@ -1,0 +1,30 @@
+"""Requisitos de la Plataforma de Validación Experimental de Tesis.
+
+Versiones verificadas en el entorno el 2026-12-07 (Python 3.14.0, Windows 11).
+Se declaran explícitamente porque el proyecto de origen no declaraba sus
+dependencias en ningún archivo (riesgo R4 del reconocimiento técnico).
+"""
+
+# --- Núcleo de la aplicación -------------------------------------------------
+fastapi==0.129.1
+uvicorn==0.41.0
+pydantic==2.12.5
+pydantic-settings==2.14.1
+SQLAlchemy==2.0.50
+Jinja2==3.1.6
+
+# --- Motor estadístico -------------------------------------------------------
+# scipy se usa como SEGUNDO ORÁCULO independiente en las pruebas, no como
+# dependencia del cálculo principal. El motor calcula sus propias métricas para
+# que sean auditables línea por línea.
+numpy==2.4.2
+scipy==1.17.0
+scikit-learn==1.8.0
+
+# --- Datos y visualización ---------------------------------------------------
+pandas==3.0.0
+matplotlib==3.10.8
+openpyxl==3.1.5
+
+# --- Pruebas -----------------------------------------------------------------
+pytest==9.0.3

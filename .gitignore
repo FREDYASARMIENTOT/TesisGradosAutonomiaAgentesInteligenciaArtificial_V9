@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Datos y artefactos generados (no versionar resultados pesados)
+PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/data/database/*.db
+PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/data/database/*.sqlite*
+PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/artifacts/exports/*.docx
+PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/artifacts/exports/*.pdf
+PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/artifacts/figures/*.png
+
+# Entornos
+node_modules/
+.env
+.DS_Store

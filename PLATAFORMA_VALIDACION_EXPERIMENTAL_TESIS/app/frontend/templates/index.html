@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataforma de Validación Experimental de Tesis</title>
+<link rel="stylesheet" href="/estaticos/estilos.css">
+</head>
+<body>
+<header class="cabecera">
+  <div class="marca">
+    <h1>Plataforma de Validación Experimental de Tesis</h1>
+    <p class="subtitulo">Discernimiento algorítmico · agentes interoperables · evaluación CORP</p>
+  </div>
+  <div class="estado-sistema" id="estadoSistema">
+    <span class="punto" id="puntoEstado"></span>
+    <span id="textoEstado">comprobando…</span>
+  </div>
+</header>
+
+<div class="aviso-sintetico" role="status">
+  <strong>Modo sintético.</strong> Todos los datos de demostración son sintéticos y
+  seudónimos. No constituyen validación empírica ni evaluación humana real.
+  El sistema no permite declarar validación humana sin evaluadores humanos reales.
+</div>
+
+<nav class="menu" id="menu">
+  <button class="activo" data-vista="panel">1. Panel de investigación</button>
+  <button data-vista="proyecto">2. Proyectos y experimentos</button>
+  <button data-vista="contenido">3. Contenidos y datos</button>
+  <button data-vista="flujos">4. Flujos de trabajo</button>
+  <button data-vista="particiones">5. Particiones y congelación</button>
+  <button data-vista="adversarial">6. Auditoría adversarial</button>
+  <button data-vista="estadistica">7. Estadística y CORP</button>
+  <button data-vista="tesis">8. Construcción de tesis</button>
+</nav>
+
+<main id="contenido">
+  <section class="vista activa" id="vista-panel">
+    <h2>Panel de investigación</h2>
+    <div id="panelResumen" class="rejilla"></div>
+    <h3>Condiciones metodológicas incumplidas</h3>
+    <p class="nota">El sistema bloquea la declaración de éxito cuando existen
+      condiciones críticas incumplidas. Estas son las condiciones que hoy
+      impiden avanzar.</p>
+    <div id="panelCondiciones"></div>
+  </section>
+
+  <section class="vista" id="vista-proyecto">
+    <h2>Proyectos y experimentos</h2>
+    <div class="dos-columnas">
+      <div class="tarjeta">
+        <h3>Crear proyecto</h3>
+        <label>Identificador <input id="pId" value="TESIS-DISCERNIMIENTO"></label>
+        <label>Nombre <input id="pNombre" value="Discernimiento algorítmico y agentes"></label>
+        <label>Investigador responsable <input id="pResp" value="Investigador principal"></label>
+        <label>Modo de datos
+          <select id="pModo">
+            <option value="SYNTHETIC_ONLY">SYNTHETIC_ONLY (recomendado)</option>
+            <option value="PRUEBA">PRUEBA</option>
+            <option value="REAL_AUTORIZADO">REAL_AUTORIZADO (exige autorización)</option>
+          </select>
+        </label>
+        <button class="accion" id="btnCrearProyecto">Crear proyecto</button>
+      </div>
+      <div class="tarjeta">
+        <h3>Crear experimento</h3>
+        <label>Proyecto <select id="eProyecto"></select></label>
+        <label>Identificador <input id="eId" value="EXP-001"></label>
+        <label>Nombre <input id="eNombre" value="Comparación de flujos de discernimiento"></label>
+        <label>Objetivo <input id="eObjetivo" value="Comparar flujos humano, agéntico e híbrido en discriminación y calibración"></label>
+        <label>Claves de bloqueo <input id="eClaves" value="asignatura,docente"></label>
+        <button class="accion" id="btnCrearExperimento">Crear experimento</button>
+      </div>
+    </div>
+    <h3>Experimentos</h3>
+    <div id="listaExperimentos"></div>
+    <h3>Ciclo de vida del experimento</h3>
+    <div class="tarjeta">
+      <label>Experimento <select id="tExperimento"></select></label>
+      <label>Estado destino <select id="tDestino"></select></label>
+      <button class="accion" id="btnTransicion">Solicitar transición</button>
+      <p class="nota">Las puertas de aceptación deciden. Si una condición crítica
+        no se cumple, la transición se rechaza y se explica por qué.</p>
+      <div id="resultadoTransicion"></div>
+    </div>
+  </section>
+
+  <section class="vista" id="vista-contenido">
+    <h2>Contenidos y datos</h2>
+    <div class="tarjeta">
+      <h3>Generar banco sintético</h3>
+      <label>Experimento <select id="cExperimento"></select></label>
+      <label>Unidades <input type="number" id="cN" value="600" min="10"></label>
+      <label>Unidades por asignatura <input type="number" id="cUPA" value="10" min="1"></label>
+      <label>Semilla <input type="number" id="cSemilla" value="20260103"></label>
+      <label class="fila-check">
+        <input type="checkbox" id="cDecidible">
+        Generar banco <strong>decidible</strong> (inválido a propósito, para
+        demostrar que el control lo detecta)
+      </label>
+      <button class="accion" id="btnGenerar">Generar unidades</button>
+      <div id="resultadoContenido"></div>
+    </div>
+    <div class="tarjeta">
+      <h3>Verificar compuerta de privacidad</h3>
+      <p class="nota">Caso positivo de control: se envían datos personales
+        deliberados. El sistema <strong>debe</strong> bloquearlos.</p>
+      <button class="accion secundaria" id="btnPruebaPrivacidad">
+        Ejecutar caso positivo de PII
+      </button>
+      <div id="resultadoPrivacidad"></div>
+    </div>
+  </section>
+
+  <section class="vista" id="vista-flujos">
+    <h2>Flujos de trabajo</h2>
+    <div class="tarjeta">
+      <label>Proyecto <select id="fProyecto"></select></label>
+      <button class="accion" id="btnSembrar">Sembrar flujos y roles iniciales</button>
+    </div>
+    <div id="listaFlujos" class="rejilla"></div>
+    <div class="tarjeta">
+      <h3>Verificar ceguera de evaluadores</h3>
+      <p class="nota">Los evaluadores A y B no deben poder consultar la
+        predicción del agente ni el voto del otro.</p>
+      <label>Flujo <select id="cegFlujo"></select></label>
+      <button class="accion" id="btnCeguera">Verificar ceguera</button>
+      <div id="resultadoCeguera"></div>
+    </div>
+  </section>
+
+  <section class="vista" id="vista-particiones">
+    <h2>Particiones y congelación</h2>
+    <div class="tarjeta">
+      <h3>Construir particiones por componentes conectados</h3>
+      <label>Experimento <select id="paExperimento"></select></label>
+      <label>Claves de bloqueo <input id="paClaves" value="asignatura,docente"></label>
+      <label>Semilla <input type="number" id="paSemilla" value="20260103"></label>
+      <button class="accion" id="btnParticiones">Construir y verificar</button>
+      <div id="resultadoParticiones"></div>
+    </div>
+    <div class="tarjeta">
+      <h3>Ejecutar y congelar</h3>
+      <label>Experimento <select id="ejExperimento"></select></label>
+      <label>Modalidad
+        <select id="ejModalidad">
+          <option value="HUMANO">HUMANO</option>
+          <option value="AGENTICO" selected>AGENTICO</option>
+          <option value="HIBRIDO">HIBRIDO</option>
+          <option value="MULTIAGENTE">MULTIAGENTE</option>
+        </select>
+      </label>
+      <label>Particiones a ejecutar <input id="ejParticiones" value="TRAIN,VALIDATION,TEST,TEST_CIEGO"></label>
+      <div class="fila-botones">
+        <button class="accion" id="btnEjecutar">Ejecutar flujo</button>
+        <button class="accion secundaria" id="btnCongelar">Congelar predicciones</button>
+      </div>
+      <div id="resultadoEjecucion"></div>
+    </div>
+  </section>
+
+  <section class="vista" id="vista-adversarial">
+    <h2>Auditoría adversarial</h2>
+    <p class="nota">Cada control existe porque el defecto que vigila ocurrió de
+      verdad en el proyecto de origen y se detectó tarde.</p>
+    <div class="tarjeta">
+      <label>Experimento <select id="adExperimento"></select></label>
+      <button class="accion" id="btnInforme">Ejecutar informe adversarial completo</button>
+      <div id="resultadoAdversarial"></div>
+    </div>
+    <div class="tarjeta">
+      <h3>Control negativo por permutación de etiquetas</h3>
+      <p class="nota">Si el AUC real no supera el percentil 95 del nulo, el
+        desempeño es indistinguible del azar.</p>
+      <button class="accion" id="btnPermutacion">Ejecutar permutación</button>
+      <div id="resultadoPermutacion"></div>
+    </div>
+  </section>
+
+  <section class="vista" id="vista-estadistica">
+    <h2>Estadística y CORP</h2>
+    <div class="tarjeta">
+      <label>Experimento <select id="esExperimento"></select></label>
+      <label>Partición
+        <select id="esParticion">
+          <option value="TRAIN">TRAIN</option>
+          <option value="VALIDATION">VALIDATION</option>
+          <option value="TEST" selected>TEST</option>
+          <option value="TEST_CIEGO">TEST_CIEGO</option>
+        </select>
+      </label>
+      <label>Bins <input type="number" id="esBins" value="10" min="2"></label>
+      <button class="accion" id="btnCorp">Calcular métricas y CORP</button>
+      <div id="resultadoCorp"></div>
+    </div>
+    <div class="tarjeta">
+      <h3>Comparar flujos</h3>
+      <label>Experimento <select id="cfExperimento"></select></label>
+      <label>Flujo A <input id="cfA" value="AGENTICO"></label>
+      <label>Flujo B <input id="cfB" value="HUMANO"></label>
+      <button class="accion" id="btnComparar">Comparar</button>
+      <div id="resultadoComparacion"></div>
+    </div>
+  </section>
+
+  <section class="vista" id="vista-tesis">
+    <h2>Construcción de tesis</h2>
+    <p class="nota">Construcción inversa: el documento se deriva del experimento.
+      El sistema no inventa bibliografía, autores ni cifras. Toda afirmación sin
+      evidencia se marca como PENDIENTE_DE_SOPORTE.</p>
+    <div class="tarjeta">
+      <label>Experimento <select id="teExperimento"></select></label>
+      <button class="accion" id="btnTesis">Construir documento</button>
+      <div id="resultadoTesis"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <span id="pieVersion">Plataforma de Validación Experimental de Tesis</span>
+  <span>· datos sintéticos · sin llamadas de red · ejecución local</span>
+</footer>
+
+<script src="/estaticos/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+{
+  "pasos": [
+    {
+      "nombre": "1. La aplicación responde con base de datos limpia",
+      "correcto": true,
+      "detalle": "proyectos=0 experimentos=0"
+    },
+    {
+      "nombre": "2. Crear un proyecto sin modificar código",
+      "correcto": true,
+      "detalle": "SYNTHETIC_ONLY"
+    },
+    {
+      "nombre": "2b. Rechaza datos reales sin autorización (REQ-01)",
+      "correcto": true,
+      "detalle": "HTTP 422"
+    },
+    {
+      "nombre": "3. Crear un experimento en estado BORRADOR",
+      "correcto": true,
+      "detalle": "estado=BORRADOR"
+    },
+    {
+      "nombre": "4. Bloquea el avance si falta el objetivo (RF-007)",
+      "correcto": true,
+      "detalle": "permitida=False"
+    },
+    {
+      "nombre": "5. Permite avanzar cuando la puerta se cumple",
+      "correcto": true,
+      "detalle": "estado destino=EN_CONFIGURACION"
+    },
+    {
+      "nombre": "6. Genera un banco sintético con referencia honesta",
+      "correcto": true,
+      "detalle": "n=600 · I(clase;fen|evid)=0.0"
+    },
+    {
+      "nombre": "7. Detecta y bloquea un banco decidible por construcción",
+      "correcto": true,
+      "detalle": "veredicto=BLOQUEA"
+    },
+    {
+      "nombre": "8. Construye al menos tres flujos: humano, agéntico e híbrido",
+      "correcto": true,
+      "detalle": "n_creados=4"
+    },
+    {
+      "nombre": "9. Verifica la ceguera de los evaluadores A y B (RF-058)",
+      "correcto": true,
+      "detalle": "veredicto=PASA"
+    },
+    {
+      "nombre": "10. Construye cuatro particiones sin fuga por claves de bloqueo",
+      "correcto": true,
+      "detalle": "componentes=25 · contaminación=0.0"
+    },
+    {
+      "nombre": "11. Ejecuta las cuatro modalidades sobre unidades comunes",
+      "correcto": true,
+      "detalle": "predicciones por corrida=600"
+    },
+    {
+      "nombre": "12. Congela las predicciones antes de leer etiquetas (RF-087)",
+      "correcto": true,
+      "detalle": "hash=9e45136cd689ade5…"
+    },
+    {
+      "nombre": "13. Los registros críticos son append-only a nivel de motor",
+      "correcto": true,
+      "detalle": "disparadores UPDATE/DELETE activos en 4 tablas"
+    },
+    {
+      "nombre": "14. Registra la lectura de etiquetas después de congelar",
+      "correcto": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "15. Calcula métricas de discriminación y calibración con cobertura",
+      "correcto": true,
+      "detalle": "AUC=0.450372 · brier=0.273066 · ECE=0.270701 · cobertura=0.44"
+    },
+    {
+      "nombre": "16. La métrica binaria declara las categorías que excluyó (D-05)",
+      "correcto": true,
+      "detalle": "n_total=100 evaluado=44 excluido=56"
+    },
+    {
+      "nombre": "17. La incertidumbre se calcula por grupos contra la pseudorreplicación",
+      "correcto": [
+        0.2570777358606306,
+        0.6126388888888887
+      ],
+      "detalle": "IC=[0.2571, 0.6126]"
+    },
+    {
+      "nombre": "18. Compara dos flujos sobre unidades comunes e informa la diferencia",
+      "correcto": true,
+      "detalle": "dif=-0.03 · IC=[-0.14, 0.0702]"
+    },
+    {
+      "nombre": "19. Ejecuta el control negativo por permutación de etiquetas",
+      "correcto": true,
+      "detalle": "AUC real=1.0 · p95 nulo=0.558 · supera=True"
+    },
+    {
+      "nombre": "20. La compuerta de privacidad bloquea datos personales (caso positivo)",
+      "correcto": true,
+      "detalle": "hallazgos=3"
+    },
+    {
+      "nombre": "21. La cadena de auditoría es íntegra y verificable",
+      "correcto": true,
+      "detalle": "n_eventos=19"
+    },
+    {
+      "nombre": "22. Construye el documento de tesis desde el experimento",
+      "correcto": true,
+      "detalle": "título=PROVISIONAL · secciones=5"
+    },
+    {
+      "nombre": "23. Marca las afirmaciones sin evidencia como PENDIENTE_DE_SOPORTE",
+      "correcto": true,
+      "detalle": "n_sin_soporte=1"
+    },
+    {
+      "nombre": "24. No declara validación humana: hay 0 evaluadores humanos reales",
+      "correcto": true,
+      "detalle": "limitación declarada en el documento"
+    },
+    {
+      "nombre": "25. Bloquea la declaración de éxito con condiciones incumplidas",
+      "correcto": true,
+      "detalle": "permitida=False"
+    },
+    {
+      "nombre": "26. Un banco con hallazgos críticos no avanza hacia la congelación",
+      "correcto": true,
+      "detalle": "permitida=False"
+    }
+  ],
+  "total": 27,
+  "correctos": 27,
+  "fallos": 0,
+  "veredicto": "PASA"
+}

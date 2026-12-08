@@ -1,0 +1,2 @@
+"""Paquete tests.statistical."""
+
