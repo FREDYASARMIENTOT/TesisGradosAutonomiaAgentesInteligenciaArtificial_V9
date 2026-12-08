@@ -1,0 +1,130 @@
+{
+  "documento": "VERIFICACION_SPRINT01_HTTP",
+  "base": "http://127.0.0.1:8077",
+  "ts_utc": "2026-12-08T14:20:01.565855+00:00",
+  "total": 20,
+  "pasadas": 20,
+  "fallidas": 0,
+  "resultados": [
+    {
+      "prueba": "Página principal sirve las vistas del experimento",
+      "ruta": "/",
+      "estado": "PASA",
+      "evidencia": "contiene vista-experimentos, vista-r03, panel-corp y data-vista=r03"
+    },
+    {
+      "prueba": "Health del backend con contenido",
+      "ruta": "/api/salud",
+      "estado": "PASA",
+      "evidencia": "estado=operativa version=0.1.0 bd=sqlite"
+    },
+    {
+      "prueba": "Estado del sistema con datos experimentales",
+      "ruta": "/api/sistema/estado",
+      "estado": "PASA",
+      "evidencia": "backend=operativo datos.disponible=True esquema_al_dia=True"
+    },
+    {
+      "prueba": "Endpoint de experimentos lista R03 2026-1E",
+      "ruta": "/api/experimentos/disponibles",
+      "estado": "PASA",
+      "evidencia": "1 disponible(s) · periodo=2026-1E · descartados=23"
+    },
+    {
+      "prueba": "Estado de R03 identifica el experimento",
+      "ruta": "/api/r03/estado",
+      "estado": "PASA",
+      "evidencia": "disponible=True identidad=True periodo=2026-1E verificacion=CON_DISCREPANCIAS"
+    },
+    {
+      "prueba": "Panel de R03 con particiones y métricas",
+      "ruta": "/api/r03/panel",
+      "estado": "PASA",
+      "evidencia": "3 particiones · 3 métricas · unidades=1065"
+    },
+    {
+      "prueba": "El panel declara que test_ciego es subconjunto de test",
+      "ruta": "/api/r03/particiones",
+      "estado": "PASA",
+      "evidencia": "test_ciego.subconjunto_de=test"
+    },
+    {
+      "prueba": "Métricas con intervalos de confianza",
+      "ruta": "/api/r03/metricas",
+      "estado": "PASA",
+      "evidencia": "2 intervalos declarados"
+    },
+    {
+      "prueba": "CORP publica la curva coherente y descarta las incoherentes",
+      "ruta": "/api/r03/corp",
+      "estado": "PASA",
+      "evidencia": "1 curva(s) publicada(s), 2 descartada(s), cobertura_no_clasificables=263"
+    },
+    {
+      "prueba": "CORP declara la definición binaria completa",
+      "ruta": "/api/r03/corp",
+      "estado": "PASA",
+      "evidencia": "positivo/negativo/no_clasificables declarados"
+    },
+    {
+      "prueba": "CORP compara antes y después de calibrar",
+      "ruta": "/api/r03/corp",
+      "estado": "PASA",
+      "evidencia": "3 particiones con ECE antes > después"
+    },
+    {
+      "prueba": "Manifiesto publica los hashes declarados",
+      "ruta": "/api/r03/manifiesto",
+      "estado": "PASA",
+      "evidencia": "77 hashes · id=SPRINT_03_SIMULACION_CORP_2026-1E_R02"
+    },
+    {
+      "prueba": "Integridad verifica el árbol completo por omisión",
+      "ruta": "/api/r03/integridad",
+      "estado": "PASA",
+      "evidencia": "verificados=74 de 77 · alterados=2 · no_reproducibles=1"
+    },
+    {
+      "prueba": "Integridad parcial no afirma integridad global",
+      "ruta": "/api/r03/integridad?profundo=false",
+      "estado": "PASA",
+      "evidencia": "es_completa=False intacto_global=None no_verificados=74"
+    },
+    {
+      "prueba": "Trazabilidad con inventario completo",
+      "ruta": "/api/r03/trazabilidad",
+      "estado": "PASA",
+      "evidencia": "77 artefactos · esenciales=3/3 · 7 limitaciones"
+    },
+    {
+      "prueba": "Inventario con uso y limitaciones por artefacto",
+      "ruta": "/api/r03/inventario",
+      "estado": "PASA",
+      "evidencia": "77 artefactos, todos con uso y limitaciones"
+    },
+    {
+      "prueba": "Toda métrica declara su artefacto de origen",
+      "ruta": "/api/r03/panel",
+      "estado": "PASA",
+      "evidencia": "3 métricas y 4 bloques, todos con artefacto de origen"
+    },
+    {
+      "prueba": "La leyenda sintética se propaga en las respuestas",
+      "ruta": "/api/r03/panel",
+      "estado": "PASA",
+      "evidencia": "DEMOSTRACIÓN SINTÉTICA — NO REPRESENTA VALIDACIÓN HUMANA REAL NI CALIBRACIÓN EMP"
+    },
+    {
+      "prueba": "Recursos estáticos del módulo servidos",
+      "ruta": "/estaticos/app_r03.js",
+      "estado": "PASA",
+      "evidencia": "34481 bytes"
+    },
+    {
+      "prueba": "Estilos del sprint servidos",
+      "ruta": "/estaticos/estilos.css",
+      "estado": "PASA",
+      "evidencia": "9827 bytes"
+    }
+  ]
+}

@@ -152,3 +152,96 @@ pre {
   overflow: hidden; margin: 6px 0;
 }
 .barra > span { display: block; height: 100%; background: var(--acento); }
+
+/* ------------------------------------------------------------------ */
+/* Sprint 01 — consulta del experimento externo R03 2026-1E            */
+/* Se reutiliza el lenguaje visual existente: mismos colores, mismos   */
+/* radios, misma densidad. No hay rediseño integral (decisión D-10).   */
+/* ------------------------------------------------------------------ */
+
+.menu-interno {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px;
+}
+.menu-interno button {
+  background: var(--panel-2); border: 1px solid var(--borde);
+  color: var(--texto-suave); padding: 6px 14px; cursor: pointer;
+  font-size: 12.5px; border-radius: 16px;
+}
+.menu-interno button:hover { color: var(--texto); border-color: var(--acento-2); }
+.menu-interno button.activo {
+  background: var(--acento-2); border-color: var(--acento); color: #fff; font-weight: 600;
+}
+
+.panel-interno { display: none; }
+.panel-interno.activo { display: block; }
+
+/* Rótulo de dato ausente. Un solo estilo para que sea localizable en toda la interfaz:
+   un cero donde no hay dato sería una afirmación falsa, y este rótulo la impide. */
+.no-disponible {
+  display: inline-block; padding: 2px 8px; border-radius: 10px;
+  background: #2a2a2a; border: 1px dashed #5a5a5a; color: var(--texto-suave);
+  font-size: 11.5px; font-family: Consolas, "Courier New", monospace;
+}
+.no-disponible.motivo { border-style: solid; border-color: var(--borde); }
+
+.estado-artefacto {
+  display: inline-block; padding: 2px 8px; border-radius: 10px;
+  font-size: 11.5px; font-weight: 600; font-family: Consolas, monospace;
+}
+.estado-artefacto.VERIFICADO { background: #12331b; color: var(--ok); border: 1px solid #1f5c2e; }
+.estado-artefacto.ALTERADO { background: #3d1418; color: var(--critico); border: 1px solid #7a2027; }
+.estado-artefacto.NO_REPRODUCIBLE { background: #3a2c0f; color: var(--aviso); border: 1px solid #6b5216; }
+.estado-artefacto.AUSENTE, .estado-artefacto.NO_DECLARADO {
+  background: #2a2a2a; color: var(--texto-suave); border: 1px solid #5a5a5a;
+}
+
+.metrica-tarjeta {
+  background: var(--panel-2); border: 1px solid var(--borde);
+  border-radius: 8px; padding: 12px 14px;
+}
+.metrica-tarjeta .etiqueta {
+  color: var(--texto-suave); font-size: 11.5px; text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.metrica-tarjeta .valor {
+  font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 2px 0;
+}
+.metrica-tarjeta .fuente { color: var(--texto-suave); font-size: 11px; }
+
+.rejilla-metricas {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px; margin: 12px 0;
+}
+
+/* Curva de confiabilidad dibujada con SVG generado en JavaScript: sin dependencias
+   externas y sin paso de compilación. */
+.curva-caja {
+  background: #0b0f13; border: 1px solid var(--borde); border-radius: 8px;
+  padding: 12px; overflow-x: auto;
+}
+.curva-caja svg { display: block; max-width: 100%; height: auto; }
+.curva-leyenda {
+  display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px;
+  color: var(--texto-suave); font-size: 12px;
+}
+.curva-leyenda .muestra {
+  display: inline-block; width: 22px; height: 3px; vertical-align: middle;
+  margin-right: 6px;
+}
+
+.tabla-scroll { overflow-x: auto; max-height: 460px; overflow-y: auto; }
+.ruta-artefacto {
+  font-family: Consolas, "Courier New", monospace; font-size: 11.5px;
+  word-break: break-all;
+}
+.chip {
+  display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 11.5px;
+  background: var(--panel-2); border: 1px solid var(--borde); margin: 2px 4px 2px 0;
+}
+.chip.ok { background: #12331b; color: var(--ok); border-color: #1f5c2e; }
+.chip.aviso { background: #3a2c0f; color: var(--aviso); border-color: #6b5216; }
+.chip.error { background: #3d1418; color: var(--critico); border-color: #7a2027; }
+
+.encabezado-experimento {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px;
+}

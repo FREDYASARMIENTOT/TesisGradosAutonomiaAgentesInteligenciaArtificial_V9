@@ -29,6 +29,10 @@ from .database import (
 from .db_models import Experimento, Proyecto
 from .migraciones import aplicar_migraciones, verificar_esquema
 from ..api import schemas as S
+# El contrato del estado del sistema vive en su propio módulo porque pertenece al cambio
+# `sprint-01-localhost-r03-2026-1e` y no debe mezclarse con los esquemas del flujo de
+# escritura. Se importa con alias para que la ruta lo declare sin ambigüedad.
+from ..api.schemas_r03 import EstadoSistema as SistemaEstadoSalida
 
 # Se importa aquí y no dentro de cada endpoint porque la traducción de errores
 # (`_manejar`) necesita conocer el tipo para devolver el código HTTP correcto.
@@ -777,6 +781,265 @@ def verificar_artefactos(
 ) -> Any:
     """Recalcula los hashes y detecta alteraciones en los artefactos."""
     return svc.verificar_artefactos(experimento_id)
+
+
+# ===========================================================================
+# Experimento externo R03 2026-1E (Sprint 01)
+# ===========================================================================
+#
+# Estas rutas son la **capa 5** de la arquitectura de integración del cambio
+# `sprint-01-localhost-r03-2026-1e`. Consumen el adaptador de sólo lectura
+# (`app/services/r03_reader.py`) a través del modelo de consulta
+# (`app/services/r03_query.py`) y no tocan ninguna de las rutas anteriores.
+#
+# Decisión de diseño: el experimento externo NO se carga en las tablas de escritura. Se
+# lee de su origen en cada consulta, con caché en memoria durante la vida de la petición.
+# Así la procedencia queda intacta y no hay dos fuentes de verdad que puedan divergir.
+#
+# Si el experimento no está disponible, estas rutas responden 503 con el motivo y la
+# evidencia: un 404 sugeriría que la ruta no existe, cuando lo que ocurre es que el
+# experimento no puede servirse.
+
+
+def _consulta_r03() -> Any:
+    """Construye la fachada de consulta del experimento externo.
+
+    Se instancia por petición en lugar de compartirse: el lector cachea en memoria y una
+    instancia de larga vida podría servir cifras de un artefacto que cambió en disco. El
+    coste es bajo porque la caché vive lo que dura la petición.
+    """
+    from ..services.r03_query import ConsultaR03
+    from ..services.r03_reader import LectorR03
+
+    return ConsultaR03(LectorR03())
+
+
+def _exigir_experimento(consulta: Any) -> None:
+    """Aborta con 503 explicativo si el experimento no está disponible.
+
+    Se comprueba la identidad antes de servir cualquier cifra: mostrar datos de una ronda
+    del periodo 2026-1S bajo el rótulo de 2026-1E es el desenlace que este sprint existe
+    para prevenir, de modo que la comprobación es una puerta, no una advertencia.
+    """
+    estado = consulta.lector.estado()
+    if not estado["disponible"]:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "motivo": estado.get("motivo"),
+                "experimento_esperado": estado["experimento_id"],
+                "periodo_esperado": estado["periodo"],
+                "ruta_origen": estado["ruta_origen"],
+                "artefactos_faltantes": estado.get("artefactos_faltantes") or [],
+                "evidencia_identidad": estado.get("evidencia_identidad"),
+            },
+        )
+
+
+@app.get("/api/sistema/estado", response_model=SistemaEstadoSalida, tags=["sistema"])
+def estado_sistema(s: Session = Depends(obtener_sesion)) -> Any:
+    """Estado unificado del sistema para la pantalla de inicio.
+
+    Reúne backend, base de datos, versión y estado de los datos experimentales en una sola
+    respuesta. La pantalla necesita poder decir *por qué* los datos no están disponibles,
+    así que este endpoint nunca falla por esa causa: la informa.
+    """
+    from datetime import datetime, timezone
+
+    from sqlalchemy import func, select
+
+    from ..api.schemas_r03 import EstadoSistema
+
+    consulta = _consulta_r03()
+    datos = consulta.estado_datos()
+
+    n_proyectos = s.execute(select(func.count()).select_from(Proyecto)).scalar_one()
+    n_experimentos = s.execute(
+        select(func.count()).select_from(Experimento)
+    ).scalar_one()
+
+    # El estado del esquema se consulta de verdad (defecto REV-06 de la revisión
+    # independiente: el campo se devolvía codificado como `None`, de modo que la pantalla de
+    # inicio no podía informar lo que el contrato prometía). `verificar_esquema` ya existe y
+    # compara el modelo con las tablas reales.
+    #
+    # Sobre la clave que se lee: el informe usa `veredicto` con valor `PASA`, no un booleano
+    # `al_dia`. La primera versión de esta corrección buscaba `al_dia`, obtenía `None` y
+    # habría publicado `False` —es decir, «esquema desactualizado»— sobre una base que está
+    # al día. Es el mismo error que la corrección pretendía arreglar, cometido un nivel más
+    # abajo; se detectó al comprobar el valor contra `/api/salud/esquema`, que sí informa
+    # `PASA`.
+    try:
+        informe_esquema = verificar_esquema(motor)
+        veredicto = str(informe_esquema.get("veredicto", "")).upper()
+        esquema_al_dia = (
+            veredicto == "PASA" if veredicto else None
+        )
+        detalle_esquema = informe_esquema
+    except Exception as exc:  # noqa: BLE001
+        # No poder verificar el esquema es información, no un fallo de la consulta.
+        esquema_al_dia = None
+        detalle_esquema = {"error": f"{type(exc).__name__}: {exc}"}
+
+    return EstadoSistema(
+        plataforma="Plataforma de Validación Experimental de Tesis",
+        version=VERSION_PLATAFORMA,
+        backend="operativo",
+        base_datos="sqlite",
+        estado_base_datos="operativa",
+        esquema_al_dia=esquema_al_dia,
+        detalle_esquema=detalle_esquema,
+        n_proyectos=n_proyectos,
+        n_experimentos=n_experimentos,
+        datos_experimentales=datos,
+        ts_utc=datetime.now(timezone.utc).isoformat(),
+    )
+
+
+@app.get("/api/experimentos/disponibles", tags=["experimentos"])
+def experimentos_disponibles(incluir_candidatos: bool = Query(True)) -> Any:
+    """Lista los experimentos consultables y los candidatos evaluados.
+
+    Con ``incluir_candidatos`` se publican también los candidatos que la identificación
+    descartó —por ejemplo, una ronda del periodo 2026-1S cuyo nombre contiene `R03`—. Es
+    deliberado: hace visible que la identificación fue un acto de evidencia y no de
+    coincidencia de nombre.
+    """
+    consulta = _consulta_r03()
+    candidatos = None
+    if incluir_candidatos:
+        from ..services.r03_reader import buscar_candidatos, ruta_experimento
+
+        candidatos = buscar_candidatos(ruta_experimento().parents[2])
+    return consulta.listar_experimentos(candidatos)
+
+
+@app.get("/api/r03/estado", tags=["R03 2026-1E"])
+def r03_estado() -> Any:
+    """Estado de disponibilidad e identidad del experimento R03 2026-1E."""
+    return _consulta_r03().estado_datos()
+
+
+@app.get("/api/r03/panel", tags=["R03 2026-1E"])
+def r03_panel() -> Any:
+    """Panel del experimento: resumen, unidades, particiones, métricas e intervalos."""
+    consulta = _consulta_r03()
+    _exigir_experimento(consulta)
+    return consulta.panel()
+
+
+@app.get("/api/r03/metricas", tags=["R03 2026-1E"])
+def r03_metricas() -> Any:
+    """Métricas por partición, intervalos de confianza y objetivos medidos."""
+    consulta = _consulta_r03()
+    _exigir_experimento(consulta)
+    panel = consulta.panel()
+    return {
+        "experimento_id": panel.experimento_id,
+        "metricas_por_particion": [
+            m.model_dump() for m in panel.metricas_por_particion
+        ],
+        "intervalos": [i.model_dump() for i in panel.intervalos],
+        "objetivos": [o.model_dump() for o in panel.objetivos],
+        "metricas_ausentes": [a.model_dump() for a in panel.metricas_ausentes],
+        "fiabilidad": panel.fiabilidad,
+        "concordancia": panel.concordancia,
+        "controles_negativos": panel.controles_negativos,
+        "leyenda_obligatoria": panel.leyenda_obligatoria,
+        "ts_consulta_utc": panel.ts_consulta_utc,
+    }
+
+
+@app.get("/api/r03/corp", tags=["R03 2026-1E"])
+def r03_corp() -> Any:
+    """Panel CORP: curva de confiabilidad, ECE, Brier, LogLoss y AUC por partición."""
+    consulta = _consulta_r03()
+    _exigir_experimento(consulta)
+    return consulta.corp()
+
+
+@app.get("/api/r03/particiones", tags=["R03 2026-1E"])
+def r03_particiones() -> Any:
+    """Particiones del experimento, con la declaración de anidamiento."""
+    consulta = _consulta_r03()
+    _exigir_experimento(consulta)
+    panel = consulta.panel()
+    return {
+        "experimento_id": panel.experimento_id,
+        "particiones": [p.model_dump() for p in panel.particiones],
+        "nota": (
+            "`test_ciego` es subconjunto de `test`: se declara como tal y no se presenta "
+            "como conjunto independiente."
+        ),
+    }
+
+
+@app.get("/api/r03/manifiesto", tags=["R03 2026-1E"])
+def r03_manifiesto() -> Any:
+    """Manifiesto de integridad del experimento y mapa de hashes declarados."""
+    consulta = _consulta_r03()
+    _exigir_experimento(consulta)
+    return consulta.manifiesto_salida()
+
+
+@app.get("/api/r03/integridad", tags=["R03 2026-1E"])
+def r03_integridad(profundo: bool = Query(True)) -> Any:
+    """Verifica la integridad de los artefactos contra el manifiesto.
+
+    Por omisión verifica **el árbol completo** (77 artefactos), que es lo que hace útil la
+    respuesta: una verificación de integridad que responde «íntegro» tras mirar 3 de 77
+    archivos es evidencia engañosa. El auditor adversarial lo demostró (defecto AUD-03): el
+    endpoint somero devolvía `intacto: True` sobre un árbol con 2 artefactos alterados,
+    mientras declaraba `total_declarados: 77`.
+
+    Con `profundo=false` se verifica sólo el subconjunto esencial, para cuando se necesita
+    una respuesta rápida. En ese caso la respuesta declara `es_completa: false`,
+    `integro_global: null` y la lista de lo que quedó sin verificar, de modo que un
+    consumidor no pueda confundir una comprobación parcial con una total.
+    """
+    from datetime import datetime, timezone
+
+    from ..services.r03_reader import ARTEFACTOS_ESENCIALES
+
+    consulta = _consulta_r03()
+    _exigir_experimento(consulta)
+    lector = consulta.lector
+    verificacion = lector.verificar_integridad(
+        None if profundo else ARTEFACTOS_ESENCIALES
+    )
+    return {
+        "experimento_id": consulta.estado_datos().experimento_id,
+        "ruta_origen": str(lector.raiz),
+        "profundo": profundo,
+        "integridad": verificacion.como_diccionario(),
+        "intacto": verificacion.integro,
+        # `intacto_global` es `null` cuando la verificación fue parcial: no se sabe, y
+        # decir `true` sería afirmar más de lo que se comprobó.
+        "intacto_global": verificacion.integro_global,
+        "es_completa": verificacion.es_completa,
+        "ts_utc": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+@app.get("/api/r03/trazabilidad", tags=["R03 2026-1E"])
+def r03_trazabilidad() -> Any:
+    """Trazabilidad: manifiesto, inventario con hashes, pruebas, auditoría y límites."""
+    consulta = _consulta_r03()
+    _exigir_experimento(consulta)
+    return consulta.trazabilidad()
+
+
+@app.get("/api/r03/inventario", tags=["R03 2026-1E"])
+def r03_inventario() -> Any:
+    """Inventario de artefactos con su estado real de verificación."""
+    consulta = _consulta_r03()
+    _exigir_experimento(consulta)
+    lector = consulta.lector
+    return {
+        "experimento_id": consulta.estado_datos().experimento_id,
+        "resumen": lector.resumen_inventario(),
+        "artefactos": [f.como_diccionario() for f in lector.inventario()],
+    }
 
 
 # ===========================================================================

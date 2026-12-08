@@ -2,6 +2,107 @@
 
 Todas las fechas en formato ISO 8601. El proyecto sigue versionado semántico.
 
+## [0.2.0] — 2026-12-08 · Sprint 01 — `SPRINT_01_LOCALHOST_R03_2026_1E`
+
+Primer sprint funcional de consulta de resultados experimentales externos. Cambio OpenSpec
+`sprint-01-localhost-r03-2026-1e`, validado en modo estricto.
+
+**Objetivo alcanzado:** la plataforma se ejecuta en `http://127.0.0.1:8077` y el experimento
+R03 2026-1E es consultable y visualizable desde la interfaz web mediante sus artefactos
+verificables. **Veredicto: `SPRINT_01_COMPLETADO`.**
+
+### Añadido — integración del experimento externo
+
+- `app/services/r03_reader.py` — adaptador de **sólo lectura** del experimento
+  `SPRINT_03_SIMULACION_CORP_2026-1E_R02` (proyecto de origen V8). Identifica por evidencia
+  convergente, verifica hashes SHA-256 contra el manifiesto, tolera artefactos ausentes,
+  ilegibles o con formato inesperado, y construye el inventario.
+- `app/services/r03_query.py` — modelo de consulta. **Transporta las cifras publicadas; no
+  las recalcula**, para que la trazabilidad sea comprobable.
+- `app/api/schemas_r03.py` — contratos Pydantic de salida, con procedencia por cifra.
+- 11 rutas nuevas: `/api/sistema/estado`, `/api/experimentos/disponibles` y `/api/r03/{estado,
+  panel,metricas,corp,particiones,manifiesto,integridad,trazabilidad,inventario}`. Las 44
+  rutas previas quedan intactas.
+
+### Añadido — interfaz
+
+- Vistas **9. Experimentos** y **10. Panel R03 2026-1E**, con pestañas Resumen, Métricas, CORP
+  y Trazabilidad. Se respeta el lenguaje visual existente; sin rediseño integral.
+- `app/frontend/static/app_r03.js` — curva de confiabilidad dibujada con **SVG generado en
+  JavaScript**, sin bibliotecas externas y sin paso de compilación (decisión D-10).
+- Rótulo único `NO_DISPONIBLE_EN_R03` para todo dato que el experimento no publica.
+- Leyenda de entorno sintético propagada desde el propio manifiesto del experimento.
+
+### Añadido — ejecución local
+
+- `scripts/start_local.ps1` — verifica dependencias, detecta puerto ocupado, arranca, comprueba
+  la salud **con contenido** y comprueba el estado del experimento.
+- `scripts/stop_local.ps1` — detiene **sólo** el proceso registrado, verificando su identidad
+  antes de terminar nada.
+- `scripts/status_local.ps1` — estado del servicio y del experimento.
+- Enlace forzado a `127.0.0.1`; se rechaza cualquier otro host.
+
+### Añadido — verificación
+
+- `tests/integration/test_sprint01_r03_localhost.py` — **84 pruebas** de aceptación.
+- `scripts/verificar_sprint01_http.py` — **20 verificaciones HTTP con contenido** (ninguna se
+  supera por recibir un código de éxito).
+- `scripts/generar_inventario_r03.py` y `scripts/generar_evidencia_sprint01.py` — los
+  documentos de evidencia se **generan** desde la ejecución real.
+- `docs/SPRINT_01/` — 8 documentos, incluidos alcance, inventario, guía, matriz, evidencia,
+  cierre y manifiesto de artefactos de la aplicación.
+
+### Corregido durante el sprint (auditoría adversarial y revisión independiente)
+
+14 hallazgos detectados por **dos agentes independientes del constructor**, todos corregidos y
+fijados con prueba de regresión:
+
+| ID | Severidad | Defecto | Corrección |
+|---|---|---|---|
+| `AUD-01` | **CRÍTICO** | La prueba de rechazo del periodo 2026-1S era **vacua**: afirmaba sobre un literal sin llamar al código. El auditor anuló la función de rechazo y la prueba seguía pasando. | Condición `periodo_declarado_en_la_ruta` con extracción y comparación de periodo; prueba reescrita que copia el experimento, lo renombra a 2026-1S y exige la excepción |
+| `REV-01` | **CRÍTICO** | El artefacto CORP publica la **misma** lista de bloques para las tres particiones, y es la de `train`. El panel mostraba la curva de `train` bajo las etiquetas `test` y `test_ciego`. | Puerta de coherencia `_curva_es_coherente`: una curva que no cuadra con su partición **no se publica**; se declara con su motivo y sus cifras |
+| `AUD-02` | **CRÍTICO** | Dos artefactos del origen con hash que no coincide. | **Heredado del origen.** Causa medida por marcas de tiempo (escritos 6 y 7 s después del sello). Documentado; no corregible sin escribir en el origen |
+| `AUD-03` | ALTO | El endpoint de integridad somero devolvía `intacto: True` tras verificar 3 de 77 archivos. | Verifica el árbol completo por omisión; la parcial declara `es_completa: false`, `intacto_global: null` y lo no verificado |
+| `REV-02` | ALTO | La interfaz atribuía `unidades_evaluadas` al manifiesto de predicciones, que no contiene ese dato. | Se declara `origen_unidades_evaluadas` y se marca el valor derivado |
+| `AUD-04` | MEDIO | Valor derivado presentado como publicado; `or 0` silencioso. | Se declara la procedencia y se elimina el cero silencioso |
+| `AUD-05` | MEDIO | Un árbol con 2 artefactos alterados se anunciaba como `VERIFICADO`. | El nivel se calcula sobre el árbol completo y pasa a `CON_DISCREPANCIAS` |
+| `AUD-06` | MEDIO | `MetricasParticion` sin campos de procedencia pese a que el docstring lo afirmaba. | Añadidos `artefacto_origen`, `corte` y `fuente_declarada` |
+| `REV-03` | MEDIO | `esenciales_presentes` nunca podía llegar a 3 por cómo se contaba. | Se cuentan los esenciales presentes, con desglose verificado/no reproducible/alterado |
+| `REV-04` | MEDIO | La «fecha de la ronda» era la del sello del manifiesto, posterior a los resultados. | Fecha y versión tomadas del artefacto de resultados; el sello se conserva aparte |
+| `REV-05` | MEDIO | Trazabilidad por bloque no expuesta en la interfaz. | Resuelto con `AUD-06` |
+| `AUD-07` | BAJO | La nota prometía reportar la cobertura de no clasificables y no se reportaba. | Se publica `cobertura_no_clasificables=263` con su fuente |
+| `AUD-08` | BAJO | La rama `no_declarados` era código muerto. | Se recorre el sistema de archivos en la verificación completa |
+| `REV-06` | BAJO | `esquema_al_dia` se devolvía codificado como `None`. | Se consulta de verdad; al hacerlo se corrigió un segundo error propio (se leía `al_dia` cuando el informe usa `veredicto: PASA`) |
+
+### Verificado
+
+| Verificación | Resultado |
+|---|---|
+| Batería completa | **434 pasan, 0 fallan** (línea base: 350) |
+| Pruebas del Sprint 01 | 84 pasan |
+| Verificación HTTP con contenido | 20 de 20 |
+| Integridad del experimento | 74 verificados, 2 alterados (heredados), 1 no reproducible, 0 ausentes |
+| Origen sin modificar | 77 hashes idénticos antes y después de la ingesta completa |
+| OpenSpec estricto | `sprint-01-localhost-r03-2026-1e` válido |
+| Commits y push | **0** |
+
+### Defectos heredados del experimento de origen (declarados, no corregidos)
+
+- `RESULTADOS_PRUEBAS_R02.json` y `10_PRUEBAS/RESULTADOS_PRUEBAS_SUBAGENTE_3_R02.json`
+  escritos **después** del sellado del manifiesto.
+- `MANIFIESTO_INTEGRIDAD_R02.json` declara su propio hash: paradoja de autorreferencia
+  (22.541 bytes declarados para sí mismo, 23.145 reales). Se clasifica `NO_REPRODUCIBLE`, no
+  `ALTERADO`.
+- El artefacto CORP publica para `test` y `test_ciego` la lista de bloques de `train`
+  (665 unidades, 170 eventos), incoherente con sus propios totales declarados.
+- **No se corrige ninguno:** hacerlo exigiría escribir en el árbol del experimento histórico,
+  que la instrucción del investigador prohíbe. El manifiesto original de R03 **no se tocó**.
+
+### Añadido — propuesta del Sprint 2 (no implementada)
+
+- `docs/SPRINT_02/PROPUESTA_SPRINT_02.md` — `SPRINT_02_CONFIGURABLE_AGENT_WORKFLOWS`.
+  **Documento de propuesta: nada de lo que describe se implementó en el Sprint 1.**
+
 ## [0.1.0] — 2026-12-07
 
 Primera versión funcional. Construida desde cero en
