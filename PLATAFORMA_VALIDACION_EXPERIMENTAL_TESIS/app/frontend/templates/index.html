@@ -35,6 +35,8 @@
   <button data-vista="tesis">8. Construcción de tesis</button>
   <button data-vista="experimentos">9. Experimentos</button>
   <button data-vista="r03">10. Panel R03 2026-1E</button>
+  <button data-vista="rondas">11. Rondas R01–R05</button>
+  <button data-vista="r05">12. Panel R05</button>
 </nav>
 
 <main id="contenido">
@@ -317,6 +319,114 @@
       <div id="r03Limitaciones"></div>
     </div>
   </section>
+
+  <!-- ================================================================
+       Vista 11 — Rondas R01–R05 (Sprint 02)
+       Selector de rondas. Cada ronda carga EXCLUSIVAMENTE sus propios
+       resultados: no se mezclan entre sí.
+       ================================================================ -->
+  <section class="vista" id="vista-rondas">
+    <h2>Rondas experimentales R01–R05</h2>
+    <p class="nota">
+      Cada ronda carga exclusivamente sus propios resultados y artefactos. Los diez
+      identificadores se conservan diferenciados para no atribuir a una ronda las
+      cifras de otra.
+    </p>
+
+    <div class="tarjeta">
+      <h3>Selector de ronda</h3>
+      <div class="campo">
+        <label for="selectorRonda">Ronda</label>
+        <select id="selectorRonda"></select>
+      </div>
+      <div class="campo">
+        <label for="selectorEjecucion">Ejecución</label>
+        <select id="selectorEjecucion"></select>
+      </div>
+      <p id="rondasUnicidad" class="nota"></p>
+    </div>
+
+    <div class="tarjeta">
+      <h3>Ficha de la ronda</h3>
+      <div id="rondaFicha" class="rejilla"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h3>Los diez identificadores diferenciados</h3>
+      <div id="rondaIdentificadores" class="rejilla"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h3>Prerrequisitos</h3>
+      <div id="rondaPrerrequisitos"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h3>Estado de validación</h3>
+      <p class="nota">
+        La validación sintética, agéntica, humana e institucional tiene estados
+        independientes: ninguno se deriva de otro.
+      </p>
+      <div id="rondaValidaciones"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h3>Resultados publicados</h3>
+      <div id="rondaResultados"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h3>Limitaciones declaradas</h3>
+      <ul id="rondaLimitaciones"></ul>
+    </div>
+
+    <div class="tarjeta">
+      <h3>Auditoría</h3>
+      <div id="rondaAuditoria"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       Vista 12 — Panel R05 (Sprint 02)
+       Estado de la ronda, exportaciones generadas y su distribución.
+       ================================================================ -->
+  <section class="vista" id="vista-r05">
+    <h2>Panel R05 — Discernimiento configurable</h2>
+    <p class="nota">
+      R05 construye el algoritmo de discernimiento en dos versiones: un núcleo general
+      independiente del dominio y un perfil especializado en oferta académica.
+    </p>
+
+    <div class="tarjeta">
+      <h3>Estado de la ronda</h3>
+      <div id="r05Estado" class="rejilla"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h3>Archivos Excel generados</h3>
+      <p class="nota">
+        Permanecen en disco y están excluidos del control de versiones: son
+        entregables locales y no se publican en GitHub.
+      </p>
+      <div id="r05Artefactos"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h3>Distribución por etapa</h3>
+      <div id="r05Distribucion"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h3>Declaraciones que no se emiten</h3>
+      <ul>
+        <li><code>VALIDACION_HUMANA_REAL</code> — sin evaluadores humanos autorizados.</li>
+        <li><code>VALIDACION_INSTITUCIONAL_REAL</code> — la fuente es una fotografía de la oferta.</li>
+        <li><code>INSTITUCIONALIZADO_VERIFICADO</code> — sin evidencia institucional autorizada.</li>
+        <li><code>GENERALIZACION_EMPIRICA_ENTRE_DOMINIOS</code> — sin un segundo dominio real.</li>
+        <li><code>SUPERIORIDAD_DE_UN_FLUJO</code> — sin diseño que permita atribuir la diferencia.</li>
+      </ul>
+    </div>
+  </section>
 </main>
 
 <footer class="pie">
@@ -330,5 +440,10 @@
      `mostrarError`: no las redefine, las consume, para que exista una sola implementación
      de cada utilidad y no dos que puedan divergir. -->
 <script src="/estaticos/app_r03.js"></script>
+<!-- Módulo del selector de rondas R01–R05 y del panel R05 (Sprint 02).
+     Se carga al final porque consume las utilidades de app.js (`pedir`, `esc`,
+     `mensaje`, `ocupar`, `mostrarError`) y las de app_r03.js: no redefine
+     ninguna, para que exista una sola implementación de cada utilidad. -->
+<script src="/estaticos/app_r05.js"></script>
 </body>
 </html>

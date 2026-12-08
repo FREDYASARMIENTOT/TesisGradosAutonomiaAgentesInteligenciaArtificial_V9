@@ -245,3 +245,37 @@ pre {
 .encabezado-experimento {
   display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px;
 }
+
+/* ==========================================================================
+   Sprint 02 — Selector de rondas R01–R05 y panel R05
+   ==========================================================================
+   Se añade únicamente el contenedor de campo que el módulo del selector usa.
+   El resto de clases (`tarjeta`, `rejilla`, `metrica`, `nota`, `no-disponible`,
+   `ok`) se REUTILIZAN tal como están: no se redefinen, para que exista una sola
+   definición de cada componente y la identidad visual no derive.
+   ========================================================================== */
+
+.campo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.campo label {
+  margin-bottom: 0;
+  min-width: 190px;
+}
+
+.campo select {
+  flex: 1 1 320px;
+  min-width: 220px;
+}
+
+/* Encabezado de periodo dentro del panel de distribución por etapa. */
+#r05Distribucion h4 {
+  margin: 14px 0 4px 0;
+  font-size: 13px;
+  color: var(--texto);
+}

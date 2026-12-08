@@ -16,6 +16,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+import json
+
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -1050,6 +1052,99 @@ def r03_inventario() -> Any:
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def inicio():
     return HTMLResponse(LEER_INDEX())
+
+
+# ---------------------------------------------------------------------------
+# Registro de rondas R01–R05 (Sprint 02)
+# ---------------------------------------------------------------------------
+
+
+@app.get("/api/rondas", tags=["rondas"])
+def listar_rondas() -> dict[str, Any]:
+    """Listado de rondas para el selector del portal.
+
+    Incluye las rondas no consultables con su motivo: una ronda que existe pero no
+    puede consultarse desde aquí es información, no un vacío que se oculte.
+    """
+    from app.services.registro_rondas import listado_para_selector, verificar_unicidad
+
+    return {
+        "rondas": listado_para_selector(),
+        "verificacion_unicidad": verificar_unicidad(),
+        "nota": (
+            "Cada ronda carga exclusivamente sus propios resultados. Los diez "
+            "identificadores se conservan diferenciados para no atribuir a una "
+            "ronda las cifras de otra."
+        ),
+    }
+
+
+@app.get("/api/rondas/{ronda}", tags=["rondas"])
+def ficha_de_ronda(ronda: str) -> dict[str, Any]:
+    """Ficha completa de una ronda: identificadores, resultados, prerrequisitos.
+
+    Devuelve 404 si el identificador no existe, en lugar de una ficha aproximada:
+    una ronda inventada sería una atribución falsa.
+    """
+    from app.services.registro_rondas import por_ronda
+
+    encontrada = por_ronda(ronda)
+    if encontrada is None:
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                f"La ronda '{ronda}' no existe en el registro. Consulte /api/rondas "
+                "para ver los identificadores disponibles."
+            ),
+        )
+    return encontrada.como_diccionario()
+
+
+@app.get("/api/r05/estado", tags=["R05"])
+def estado_r05() -> dict[str, Any]:
+    """Estado de la ronda R05 y de sus exportaciones.
+
+    Verifica la existencia real de los archivos generados y declara los conjuntos
+    que la fuente no provee, en lugar de presentar la ronda como completa.
+    """
+    from app.services.registro_rondas import R05
+
+    # La raíz del repositorio se resuelve subiendo desde este archivo, sin fijar
+    # una ruta absoluta del equipo del investigador. `app/backend/main.py` está a
+    # tres niveles de la aplicación y cuatro de la raíz del repositorio.
+    raiz_repo = Path(__file__).resolve().parents[3]
+    base = raiz_repo / "BATCH3_1_ACTUALIZACION_V2" / "SPRINT_02_R05_DISCERNIMIENTO"
+    exportaciones = base / "06_EXPORTACIONES"
+    archivos: list[dict[str, Any]] = []
+    if exportaciones.exists():
+        for ruta in sorted(exportaciones.glob("*.xlsx")):
+            archivos.append(
+                {
+                    "archivo": ruta.name,
+                    "bytes": ruta.stat().st_size,
+                    "existe": True,
+                }
+            )
+    manifiestos = []
+    if exportaciones.exists():
+        for ruta in sorted(exportaciones.glob("*_MANIFIESTO.json")):
+            try:
+                manifiestos.append(json.loads(ruta.read_text(encoding="utf-8")))
+            except (json.JSONDecodeError, OSError):
+                manifiestos.append({"archivo": ruta.name, "error": "No se pudo leer."})
+
+    return {
+        "ronda": R05.como_diccionario(),
+        "artefactos_en_disco": archivos,
+        "n_artefactos": len(archivos),
+        "manifiestos": manifiestos,
+        "carpeta_artefactos": str(base),
+        "carpeta_existe": base.exists(),
+        "nota": (
+            "Los archivos Excel permanecen en disco y están excluidos del control "
+            "de versiones: son entregables locales del investigador."
+        ),
+    }
 
 
 def LEER_INDEX() -> str:  # noqa: N802
