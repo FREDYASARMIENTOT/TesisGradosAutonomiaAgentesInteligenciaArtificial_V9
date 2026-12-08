@@ -23,7 +23,7 @@
     "23_EVIDENCIA_INSUFICIENTE": 16
   },
   "suma_distribucion": 7025,
-  "sha256_archivo_generado": "3810f6e7e54cdc95fd873f1bced56c11ff32f1a378982cdd02a0e071a16ebdee",
+  "sha256_archivo_generado": "069bf8ffa6c33602a7f9056de38640b8ed24feee3a30871c9359b22d417c21b9",
   "sha256_fuente_antes": "3902be7614b63357ad7192cd8546ed890a22f85e1e90aa817f5f3becc9701b43",
   "sha256_fuente_despues": "3902be7614b63357ad7192cd8546ed890a22f85e1e90aa817f5f3becc9701b43",
   "fuente_no_modificada": true,
@@ -132,5 +132,31 @@
     "INSTITUCIONALIZADO_VERIFICADO",
     "GENERALIZACION_EMPIRICA_ENTRE_DOMINIOS",
     "SUPERIORIDAD_DE_UN_FLUJO"
-  ]
+  ],
+  "privacidad": {
+    "contiene_datos_personales": true,
+    "columnas_con_datos_personales": [
+      "Doc.Profesor",
+      "Nombre Profesor"
+    ],
+    "celdas_con_datos_personales": 10384,
+    "celdas_por_columna": {
+      "Doc.Profesor": 5192,
+      "Nombre Profesor": 5192
+    },
+    "filas_medidas": 7027,
+    "declaracion": "El archivo exportado contiene datos personales de la fuente porque el requisito exige conservar los registros y valores originales. La protección no es transformar el archivo, sino impedir su publicación.",
+    "no_publicado": {
+      "archivo": "OFERTA_2026_1E_R05_TRAZABILIDAD.xlsx",
+      "existe": true,
+      "ignorado_por_git": true,
+      "regla_de_exclusion": ".gitignore:85:BATCH3_1_ACTUALIZACION_V2/SPRINT_02_R05_DISCERNIMIENTO/06_EXPORTACIONES/\t\"D:\\\\Proyectos\\\\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\\\\BATCH3_1_ACTUALIZACION_V2\\\\SPRINT_02_R05_DISCERNIMIENTO\\\\06_EXPORTACIONES\\\\OFERTA_2026_1E_R05_TRAZABILIDAD.xlsx\"",
+      "rastreado_por_git": false,
+      "veredicto": "PASA",
+      "motivo": "El archivo con datos personales está excluido del control de versiones y Git no lo rastrea: no puede publicarse."
+    },
+    "veredicto": "PASA"
+  },
+  "artefactos_derivados_sin_datos_personales": true,
+  "nota_privacidad": "Los artefactos derivados —este manifiesto, los eventos, los inventarios y los informes— están libres de datos personales y sí son versionables. Solo el archivo Excel los conserva."
 }

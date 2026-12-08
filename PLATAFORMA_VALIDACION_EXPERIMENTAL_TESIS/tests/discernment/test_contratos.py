@@ -155,11 +155,43 @@ class TestNaturalezasDeConclusion:
         assert len(set(CATEGORIAS_NATURALEZA_CONOCIDAS)) == 9
 
     def test_cada_naturaleza_es_distinta_de_las_demas(self):
-        """Ninguna naturaleza puede confundirse con otra."""
-        assert "HECHO_OBSERVADO" != "INFERENCIA_ALGORITMO"
-        assert "INFERENCIA_ALGORITMO" != "DECISION_INSTITUCIONAL_VERIFICADA"
-        assert "PROBABILIDAD_ESTIMADA" != "INCERTIDUMBRE"
-        assert "CONTRADICCION" != "INFORMACION_INSUFICIENTE"
+        """Regresión ADV-IMP-06: se recorre el catálogo real, no literales.
+
+        Una versión anterior comparaba cuatro pares de **literales escritos a
+        mano**, sin tocar el código de producción. No podía fallar por ningún
+        cambio en el catálogo: el nombre de la prueba prometía verificar que las
+        naturalezas son distintas y no lo hacía.
+
+        Ahora se recorren todas las combinaciones del catálogo real y se exige que
+        ningún par coincida. La prueba **falla** si se introduce un duplicado en
+        `CATEGORIAS_NATURALEZA_CONOCIDAS`.
+        """
+        from itertools import combinations
+
+        for a, b in combinations(CATEGORIAS_NATURALEZA_CONOCIDAS, 2):
+            assert a != b, (
+                f"El catálogo de naturalezas contiene un duplicado: {a!r} aparece "
+                "dos veces."
+            )
+
+    def test_el_catalogo_de_naturalezas_es_el_declarado(self):
+        """El catálogo contiene las nueve naturalezas del contrato."""
+        esperadas = {
+            "HECHO_OBSERVADO",
+            "EVIDENCIA_DOCUMENTADA",
+            "INFERENCIA_ALGORITMO",
+            "PROBABILIDAD_ESTIMADA",
+            "INCERTIDUMBRE",
+            "CONTRADICCION",
+            "INFORMACION_INSUFICIENTE",
+            "DECISION_HUMANA",
+            "DECISION_INSTITUCIONAL_VERIFICADA",
+        }
+        assert set(CATEGORIAS_NATURALEZA_CONOCIDAS) == esperadas, (
+            "El catálogo de naturalezas no coincide con el declarado en el "
+            "contrato: una naturaleza nueva o eliminada exige actualizar el "
+            "contrato, no solo la prueba."
+        )
 
 
 class TestResumenDeAusencias:

@@ -59,6 +59,36 @@
 
 ---
 
+## 4.1 Limitación de privacidad del entregable — declaración corregida
+
+| ID | Limitación | Tratamiento |
+|---|---|---|
+| **L28** | **Los Excel exportados CONTIENEN datos personales.** Conservan las columnas `Doc.Profesor` y `Nombre Profesor` de la fuente. Medido: **21.304 filas** con documento y nombre, de 38.969 exportadas (54,7 %); **42.608 celdas** en total, porque las dos columnas describen a la misma persona. | El requisito exige **conservar los registros y los valores originales**: seudonimizar esas columnas rompería la correspondencia con la fuente y haría el archivo inútil para su propósito. La protección **no** consiste en transformar el archivo, sino en **impedir su publicación**. |
+
+**Corrección de una declaración previa.** Una versión anterior de esta limitación acotaba el riesgo
+al «historial de Git» y afirmaba que «en el estado actual no hay ninguno». **Era inexacta:** los dos
+Excel están físicamente en el árbol de trabajo. Una versión anterior del docstring de
+`r05_exportacion.py` llegaba a afirmar que «ningún nombre ni documento de docente llega al archivo de
+salida», lo cual era **falso**. La auditoría adversarial de la implementación lo refutó con
+evidencia, y la afirmación se retira en lugar de matizarse: una garantía de privacidad declarada y no
+cumplida induce a confiar en un control que no existe.
+
+**Protección aplicada, y verificable:**
+
+| Medida | Estado |
+|---|---|
+| El archivo **no se versiona** | ✅ Excluido por regla que cubre la carpeta completa |
+| Git **no lo rastrea** | ✅ Verificado con `git ls-files --error-unmatch` |
+| La comprobación es una **puerta** | ✅ `verificar_no_publicado` informa `PASA` o `NO_CUMPLE` |
+| La cifra se **mide**, no se declara | ✅ `contar_datos_personales` recorre todas las filas |
+| El manifiesto **publica el conteo** | ✅ Campo `privacidad` con la medición |
+| Artefactos derivados **sin datos personales** | ✅ Manifiestos, eventos e informes verificados |
+
+**Distinción que la declaración respeta:** una cosa es «presente en disco» y otra «versionado en
+Git». Los Excel están **presentes** y **no versionados**. Los artefactos derivados están **limpios**.
+
+---
+
 ## 5. Limitaciones estadísticas
 
 | ID | Limitación | Tratamiento |

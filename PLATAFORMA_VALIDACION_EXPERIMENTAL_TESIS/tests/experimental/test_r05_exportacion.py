@@ -130,18 +130,84 @@ def test_las_columnas_originales_conservan_orden_y_nombre(exportacion_1e) -> Non
 
 
 @requiere_fuentes
-def test_los_valores_originales_no_se_sustituyen(exportacion_1e) -> None:
-    """Ninguna celda de las columnas originales cambia de valor."""
+def test_los_valores_originales_no_se_sustituyen(exportacion_1e, tmp_path) -> None:
+    """Regresión ADV-IMP-03: se comparan TODAS las filas, no una muestra.
+
+    Una versión anterior de esta prueba comparaba solo las primeras 200 filas de
+    7.029 —el 2,85 % del archivo— mientras su docstring afirmaba cubrir «ninguna
+    celda». Una exportación que corrompiera un valor a partir de la fila 201
+    habría pasado sin ser detectada.
+
+    La comparación se hace ahora por **huella de todas las filas**: se recorre el
+    archivo completo y se acumula un hash de cada celda de las 28 columnas
+    originales. El costo es lineal y la cobertura es total.
+    """
+    import hashlib
+
     ruta, _, r = exportacion_1e
-    original = openpyxl.load_workbook(ruta, read_only=True)
-    salida = openpyxl.load_workbook(r.archivo_salida, read_only=True)
-    ho = original[original.sheetnames[0]]
-    hs = salida[salida.sheetnames[0]]
-    filas_original = list(ho.iter_rows(min_row=1, max_row=200, max_col=28, values_only=True))
-    filas_salida = list(hs.iter_rows(min_row=1, max_row=200, max_col=28, values_only=True))
-    assert filas_original == filas_salida
-    original.close()
-    salida.close()
+
+    def huella(ruta_archivo):
+        libro = openpyxl.load_workbook(ruta_archivo, read_only=True, data_only=True)
+        hoja = libro[libro.sheetnames[0]]
+        acumulador = hashlib.sha256()
+        filas = 0
+        for fila in hoja.iter_rows(min_row=1, max_col=28, values_only=True):
+            for valor in fila:
+                acumulador.update(repr(valor).encode("utf-8"))
+            filas += 1
+        libro.close()
+        return acumulador.hexdigest(), filas
+
+    huella_origen, filas_origen = huella(ruta)
+    huella_salida, filas_salida = huella(r.archivo_salida)
+
+    assert filas_origen == filas_salida, (
+        f"El número de filas difiere: {filas_origen} frente a {filas_salida}."
+    )
+    assert filas_origen > 7000, (
+        "La comparación debe cubrir el archivo completo, no una muestra."
+    )
+    assert huella_origen == huella_salida, (
+        "Las 28 columnas originales difieren entre la fuente y la exportación: "
+        "algún valor se sustituyó."
+    )
+
+
+@requiere_fuentes
+def test_la_verificacion_detecta_un_valor_alterado(exportacion_1e, tmp_path) -> None:
+    """Control positivo: alterar un valor LEJANO al inicio debe detectarse.
+
+    Es la prueba que la versión anterior no podía pasar: si solo se compararan
+    las primeras 200 filas, una alteración en la fila 5.000 pasaría inadvertida.
+    """
+    import hashlib
+    import shutil
+
+    ruta, _, r = exportacion_1e
+
+    def huella(ruta_archivo):
+        libro = openpyxl.load_workbook(ruta_archivo, read_only=True, data_only=True)
+        hoja = libro[libro.sheetnames[0]]
+        acumulador = hashlib.sha256()
+        for fila in hoja.iter_rows(min_row=1, max_col=28, values_only=True):
+            for valor in fila:
+                acumulador.update(repr(valor).encode("utf-8"))
+        libro.close()
+        return acumulador.hexdigest()
+
+    alterado = tmp_path / "alterado.xlsx"
+    shutil.copy2(r.archivo_salida, alterado)
+    libro = openpyxl.load_workbook(alterado)
+    hoja = libro[libro.sheetnames[0]]
+    # Se altera una celda muy por debajo de la fila 200.
+    hoja.cell(row=min(5000, hoja.max_row - 1), column=5, value="VALOR_ALTERADO")
+    libro.save(alterado)
+    libro.close()
+
+    assert huella(alterado) != huella(r.archivo_salida), (
+        "La verificación no detectó una alteración en la fila 5000: solo estaría "
+        "comparando una muestra inicial."
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -333,3 +399,152 @@ def test_los_nombres_de_salida_no_afirman_un_nivel() -> None:
         assert "POSGRADO" not in nombre
         assert nombre.endswith("_R05_TRAZABILIDAD.xlsx")
 
+
+
+# ---------------------------------------------------------------------------
+# Regresión ADV-IMP-01: datos personales en el entregable
+# ---------------------------------------------------------------------------
+
+
+@requiere_fuentes
+def test_el_entregable_contiene_datos_personales_y_lo_declara(exportacion_1e) -> None:
+    """Regresión ADV-IMP-01: el entregable conserva datos personales y lo declara.
+
+    El requisito exige conservar los registros y valores originales, de modo que
+    las columnas ``Doc.Profesor`` y ``Nombre Profesor`` se copian íntegras. Una
+    versión anterior del módulo afirmaba que «ningún nombre ni documento llega al
+    archivo de salida»: era **falso** y la auditoría lo refutó con evidencia.
+
+    Esta prueba fija la **declaración**, no la ausencia: mide el dato y verifica
+    que se publica en el manifiesto en lugar de ocultarse.
+    """
+    from app.services.r05_exportacion import contar_datos_personales
+
+    _, _, r = exportacion_1e
+    medicion = contar_datos_personales(r.archivo_salida)
+
+    assert medicion["contiene_datos_personales"] is True, (
+        "El entregable conserva los valores originales y por tanto contiene las "
+        "columnas personales. Si esta medición da cero, o la fuente cambió o la "
+        "medición dejó de mirar las columnas correctas."
+    )
+    assert set(medicion["columnas_con_datos_personales"]) == {
+        "Doc.Profesor",
+        "Nombre Profesor",
+    }
+    assert medicion["total_celdas"] > 0
+    # La medición cubre todo el archivo, no una muestra.
+    assert medicion["filas_medidas"] > 7000
+
+    # Y el manifiesto lo declara.
+    priv = r.manifiesto["privacidad"]
+    assert priv["contiene_datos_personales"] is True
+    assert priv["celdas_con_datos_personales"] == medicion["total_celdas"]
+    assert "conservar" in priv["declaracion"]
+
+
+@requiere_fuentes
+def test_el_entregable_no_esta_publicado_en_git() -> None:
+    """Regresión ADV-IMP-01: la protección es que NO se publique, y se verifica.
+
+    El archivo contiene datos personales. La protección no consiste en
+    transformarlo —eso rompería la correspondencia con la fuente— sino en impedir
+    que llegue al repositorio. Esta prueba convierte esa garantía en una puerta.
+
+    **Se comprueba sobre la carpeta real de exportaciones**, no sobre una copia
+    temporal: una copia fuera del repositorio no está cubierta por `.gitignore`, y
+    verificar allí daría un falso negativo que ocultaría el riesgo real.
+    """
+    from app.services.r05_exportacion import verificar_no_publicado
+
+    carpeta = (
+        RAIZ.parent
+        / "BATCH3_1_ACTUALIZACION_V2"
+        / "SPRINT_02_R05_DISCERNIMIENTO"
+        / "06_EXPORTACIONES"
+    )
+    if not carpeta.exists():
+        pytest.skip("La carpeta de exportaciones no existe todavía.")
+
+    archivos = sorted(carpeta.glob("*.xlsx"))
+    if not archivos:
+        pytest.skip("No hay exportaciones generadas todavía.")
+
+    for archivo in archivos:
+        puerta = verificar_no_publicado(archivo)
+        assert puerta["existe"] is True
+        assert puerta["ignorado_por_git"] is True, (
+            f"{archivo.name} contiene datos personales y no está cubierto por "
+            f"ninguna regla de exclusión: podría publicarse. {puerta['motivo']}"
+        )
+        assert puerta["rastreado_por_git"] is False, (
+            f"Git tiene registrado {archivo.name}, que contiene datos personales."
+        )
+        assert puerta["veredicto"] == "PASA", puerta["motivo"]
+
+
+def test_la_puerta_detecta_un_archivo_no_ignorado(tmp_path) -> None:
+    """Control positivo: un archivo fuera de las reglas de exclusión NO pasa.
+
+    Sin este control, la puerta podría estar devolviendo `PASA` por no comprobar
+    nada. Se le da un archivo en una carpeta temporal, que ninguna regla cubre, y
+    debe declarar el riesgo.
+    """
+    from app.services.r05_exportacion import verificar_no_publicado
+
+    ajeno = tmp_path / "archivo_con_datos_personales.xlsx"
+    ajeno.write_bytes(b"contenido de prueba")
+
+    puerta = verificar_no_publicado(ajeno)
+    assert puerta["existe"] is True
+    assert puerta["veredicto"] == "NO_CUMPLE", (
+        "Un archivo no cubierto por ninguna regla de exclusión debe declararse "
+        "en riesgo, no aprobarse."
+    )
+    assert "RIESGO" in puerta["motivo"]
+
+
+def test_archivo_inexistente_se_declara_no_disponible(tmp_path) -> None:
+    """Un archivo que no existe se declara, no se aprueba por omisión."""
+    from app.services.r05_exportacion import verificar_no_publicado
+
+    puerta = verificar_no_publicado(tmp_path / "no_existe.xlsx")
+    assert puerta["existe"] is False
+    assert puerta["veredicto"] == "NO_DISPONIBLE"
+
+
+@requiere_fuentes
+def test_los_artefactos_derivados_no_tienen_datos_personales(exportacion_1e) -> None:
+    """Los manifiestos y artefactos derivados SÍ están libres de datos personales.
+
+    Es la parte de la garantía que sí se cumple: la seudonimización se aplica a
+    todo lo que sale del archivo, y solo el Excel conserva los valores originales
+    porque su requisito es conservarlos.
+    """
+    import json as _json
+
+    _, _, r = exportacion_1e
+    ruta_manifiesto = Path(r.archivo_salida).parent / (
+        Path(r.archivo_salida).stem + "_MANIFIESTO.json"
+    )
+    texto = ruta_manifiesto.read_text(encoding="utf-8")
+
+    # El manifiesto declara el conteo, no los valores.
+    assert "GARCIA" not in texto.upper()
+    assert "PARDO" not in texto.upper()
+    datos = _json.loads(texto)
+    assert datos["artefactos_derivados_sin_datos_personales"] is True
+
+    # Y declara la cifra medida, que es lo que permite auditarlo.
+    assert datos["privacidad"]["celdas_con_datos_personales"] > 0
+
+
+def test_la_medicion_de_privacidad_cubre_todas_las_filas(exportacion_1e) -> None:
+    """La medición declara cuántas filas recorrió: una muestra no es una garantía."""
+    from app.services.r05_exportacion import contar_datos_personales
+
+    _, _, r = exportacion_1e
+    medicion = contar_datos_personales(r.archivo_salida)
+    assert medicion["filas_medidas"] == r.exportacion["filas_salida"] - 2, (
+        "La medición no recorrió todas las filas de datos del archivo."
+    )

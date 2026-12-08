@@ -175,6 +175,65 @@ heredadas.
 
 ---
 
+## 8.1 Datos personales en el entregable — declaración obligatoria
+
+**Los dos Excel exportados CONTIENEN datos personales.** Conservan las columnas `Doc.Profesor` y
+`Nombre Profesor` de la fuente, porque el requisito exige preservar los registros y valores
+originales. Medición sobre los archivos reales:
+
+| Archivo | Filas con documento | Filas con nombre | Celdas (2 columnas) | Filas medidas |
+|---|---:|---:|---:|---:|
+| `OFERTA_2026_1S_R05_TRAZABILIDAD.xlsx` | 16.112 | 16.112 | 32.224 | 31.946 |
+| `OFERTA_2026_1E_R05_TRAZABILIDAD.xlsx` | 5.192 | 5.192 | 10.384 | 7.027 |
+| **Total** | **21.304** | **21.304** | **42.608** | — |
+
+Las dos columnas personales describen a la **misma persona** en cada fila, de modo que el total de
+celdas es el doble del número de filas afectadas. **21.304 filas** de las 38.969 exportadas
+(54,7 %) llevan datos personales; el resto corresponde a unidades cuya fuente no declara docente.
+
+**Corrección declarada.** Una versión anterior del código afirmaba que «ningún nombre ni documento
+de docente llega al archivo de salida». **Era falso.** La auditoría adversarial de la implementación
+lo refutó midiendo los archivos, y la afirmación se **retira** en lugar de matizarse.
+
+**Por qué se conservan.** Seudonimizar esas columnas rompería la correspondencia con la fuente y
+haría el archivo inútil para el investigador, que es su destinatario. La protección **no** es
+transformar el archivo, sino **impedir su publicación**, y eso es verificable:
+
+| Medida | Estado |
+|---|---|
+| Excluido del control de versiones | ✅ Regla que cubre la carpeta completa |
+| Git no lo rastrea | ✅ Verificado |
+| Comprobación automatizada | ✅ `verificar_no_publicado` + prueba de regresión |
+| Cifra medida sobre el archivo completo | ✅ 21.304 celdas contadas, no estimadas |
+| Artefactos derivados libres de datos personales | ✅ Manifiestos, eventos e informes |
+
+---
+
+## 8.2 Auditoría adversarial de la implementación
+
+El auditor independiente emitió **`BLOQUEA`** con 10 hallazgos. El más grave fue el de los datos
+personales, que **se confirmó con medición propia** y se corrigió. Los demás:
+
+| ID | Severidad | Hallazgo | Estado |
+|---|---|---|---|
+| `ADV-IMP-01` | **CRÍTICA** | 21.304 celdas con datos personales y una afirmación falsa en el código | **Corregido**: afirmación retirada, medición añadida, puerta de no publicación |
+| `ADV-IMP-02` | ALTA | El verificador de independencia es eludible | **Atendido**: se reconoce como guarda contra el acoplamiento ingenuo y se añade la prueba funcional real |
+| `ADV-IMP-03` | ALTA | La prueba de conservación cubría 200 de 7.029 filas | **Corregido**: comparación por huella de todas las filas, más control positivo en la fila 5.000 |
+| `ADV-IMP-04` | MEDIA | La prueba «funcional» no ejecutaba el núcleo real | **Corregido**: ahora usa `PerfilDominio` y `ContenidoGenerico` reales |
+| `ADV-IMP-05` | MEDIA | `comparar_formato` no detectaba anchos alterados | **Corregido**: comparación simétrica por columna |
+| `ADV-IMP-06` | MEDIA | Cuatro aserciones tautológicas sobre literales | **Corregido**: recorren el catálogo real |
+| `ADV-IMP-07` | BAJA | Aserción que fijaba una coincidencia accidental | **Corregido**: la relación se declara y se explica |
+| `ADV-IMP-08` | ALTA | El árbol cambió durante la auditoría; cifras desactualizadas | **Corregido**: cifra unificada tras congelar el árbol |
+| `ADV-IMP-09` | MEDIA | L27 y la afirmación de seudonimización inexactas | **Corregido**: L28 la sustituye con la declaración precisa |
+| `ADV-IMP-10` | BAJA | Prueba que verificaba presencia de texto, no la propiedad | **Corregido**: análisis sintáctico de todo el núcleo |
+
+**Controles que resistieron la refutación** (15 verificados por el auditor con método propio): la
+fuente no modificada, la conservación de valores en 4,3 millones de celdas, la unicidad de la columna
+añadida, la ausencia de etapas vacías, la coherencia aritmética de los manifiestos, la ausencia total
+de declaraciones de validación humana o institucional, y la limpieza de los artefactos de texto.
+
+---
+
 ## 9. Limitaciones principales
 
 1. **El nivel académico es derivado**, no un campo de la fuente. Su regla depende de la abreviatura

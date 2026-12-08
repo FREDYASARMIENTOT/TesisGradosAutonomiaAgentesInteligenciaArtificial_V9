@@ -330,6 +330,10 @@ def huella_de_formato(ruta: str | Path, *, max_filas: int | None = None) -> dict
                 "formatos_de_numero_distintos": len(formatos),
                 "anchos_distintos": len(anchos),
                 "suma_anchos": round(sum(anchos.values()), 3),
+                # Los anchos por columna se conservan para compararlos uno a uno:
+                # comparar solo el conteo no detecta un ancho ALTERADO, únicamente
+                # uno perdido (defecto señalado en ADV-IMP-05).
+                "anchos_por_columna": dict(sorted(anchos.items())),
                 "rangos_combinados": len(list(hoja.merged_cells.ranges)),
                 "n_columnas": hoja.max_column,
             }
@@ -367,15 +371,42 @@ def comparar_formato(
                         "salida": hb[clave],
                     }
                 )
-        # Los anchos preexistentes deben conservarse en las columnas originales.
-        if ha["anchos_distintos"] and hb["anchos_distintos"] < ha["anchos_distintos"]:
+        # Regresión ADV-IMP-05: la comparación es SIMÉTRICA y por columna. La
+        # versión anterior usaba `<`, que solo detectaba anchos PERDIDOS, nunca
+        # alterados, y no comparaba el valor de cada ancho.
+        anchos_a = ha.get("anchos_por_columna", {})
+        anchos_b = hb.get("anchos_por_columna", {})
+        for letra, valor in anchos_a.items():
+            if letra not in anchos_b:
+                diferencias.append(
+                    {
+                        "hoja": nombre,
+                        "campo": "ancho_de_columna",
+                        "columna": letra,
+                        "entrada": valor,
+                        "salida": None,
+                        "motivo": f"Se perdió el ancho de la columna {letra}.",
+                    }
+                )
+            elif abs(float(anchos_b[letra]) - float(valor)) > 0.01:
+                diferencias.append(
+                    {
+                        "hoja": nombre,
+                        "campo": "ancho_de_columna",
+                        "columna": letra,
+                        "entrada": valor,
+                        "salida": anchos_b[letra],
+                        "motivo": f"El ancho de la columna {letra} cambió.",
+                    }
+                )
+        if abs(float(hb.get("suma_anchos", 0)) - float(ha.get("suma_anchos", 0))) > 0.01:
             diferencias.append(
                 {
                     "hoja": nombre,
-                    "campo": "anchos_de_columna",
-                    "entrada": ha["anchos_distintos"],
-                    "salida": hb["anchos_distintos"],
-                    "motivo": "Se perdieron definiciones de ancho de columna.",
+                    "campo": "suma_anchos",
+                    "entrada": ha.get("suma_anchos"),
+                    "salida": hb.get("suma_anchos"),
+                    "motivo": "La suma de anchos de columna cambió.",
                 }
             )
 

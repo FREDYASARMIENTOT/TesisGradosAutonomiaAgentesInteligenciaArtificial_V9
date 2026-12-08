@@ -253,12 +253,21 @@ def test_evidencia_ausente_y_negativa_son_distintas(ejecucion_1s) -> None:
     """
     _, r = ejecucion_1s
     assert r.evidencias_ausentes > 0, "Se esperaban ausencias de dato."
-    # La evidencia negativa solo existe cuando hay una afirmación contraria
-    # verificable; en 2026-1S la hay (sobrecupo), de modo que no puede ser un
-    # contador permanentemente cero.
-    assert r.evidencias_negativas == r.contradicciones_detectadas
+    # Regresión ADV-IMP-07: los dos contadores provienen de rutas de código
+    # independientes —evidencia negativa es un booleano por unidad; la
+    # contradicción se detecta recorriendo las filas—. Se verifican por separado
+    # en lugar de fijar su igualdad como si fuera un contrato del diseño.
     assert r.evidencias_negativas > 0, (
         "El contador de evidencias negativas volvió a ser código muerto."
+    )
+    assert r.contradicciones_detectadas > 0
+    # La relación esperada se declara: en esta fuente, cada unidad con sobrecupo
+    # produce exactamente una contradicción y una evidencia negativa. Si un
+    # refactor cambiara alguna de las dos rutas, esta aserción lo señala.
+    assert r.evidencias_negativas == r.contradicciones_detectadas, (
+        "La relación entre evidencia negativa y contradicción cambió. No es "
+        "necesariamente un defecto: revise si el cambio es intencional y "
+        "actualice la expectativa declarada."
     )
 
 

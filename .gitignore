@@ -77,3 +77,9 @@ PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/data/database/
 # para el investigador. Se generan de forma reproducible y no se publican.
 PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/artifacts/exports/*.xlsx
 *_TRAZABILIDAD.xlsx
+# Se excluye la CARPETA COMPLETA de exportaciones de R05, no solo el patrón del
+# nombre: así cualquier archivo generado allí queda protegido aunque su nombre no
+# siga la convención. Los Excel de R05 CONTIENEN DATOS PERSONALES (conservan
+# `Doc.Profesor` y `Nombre Profesor` de la fuente porque el requisito exige
+# preservar los valores originales); la protección es impedir su publicación.
+BATCH3_1_ACTUALIZACION_V2/SPRINT_02_R05_DISCERNIMIENTO/06_EXPORTACIONES/

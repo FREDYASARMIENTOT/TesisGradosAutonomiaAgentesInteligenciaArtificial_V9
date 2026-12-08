@@ -195,38 +195,56 @@ class PerfilDePrueba:
         return PerfilDePrueba([self.campos[i] for i in orden])
 
 
-def _algoritmo_del_nucleo(perfil: PerfilDePrueba, registro: dict) -> dict:
-    """Algoritmo genérico que resuelve sus campos POR NOMBRE, no por posición.
-
-    Representa la propiedad que se exige al núcleo real: el contenido se interpreta
-    a través de la declaración del perfil, de modo que el orden físico de los campos
-    es irrelevante.
-    """
-    return {
-        campo: registro.get(campo)
-        for campo in perfil.campos
-        if campo in registro
-    }
-
-
-def _algoritmo_acoplado_al_orden(registro: dict, orden_fisico: list[str]) -> dict:
-    """Algoritmo que resuelve sus campos POR POSICIÓN. Debe fallar la permutación."""
-    return {
-        "primero": registro.get(orden_fisico[0]),
-        "segundo": registro.get(orden_fisico[1]),
-    }
-
-
 def test_permutacion_de_campos_no_altera_el_resultado() -> None:
-    """El núcleo produce el mismo resultado con los campos permutados.
+    """**Prueba funcional sobre el núcleo REAL** (condición C2 de la auditoría).
 
-    Es la demostración **funcional** de la independencia del esquema: los campos se
-    resuelven por nombre, no por posición.
+    Una versión anterior de esta prueba comparaba dos funciones auxiliares
+    definidas dentro del propio archivo de prueba, sin ejecutar nunca
+    `engines/discernment/`. Era una tautología de diseño: demostraba que dos
+    funciones de juguete se comportaban como se habían escrito.
+
+    Ahora se construye un `PerfilDominio` real del núcleo con una correspondencia
+    de campos declarada, se le presentan `ContenidoGenerico` cuyos campos se
+    entregan en **orden permutado**, y se exige que el núcleo resuelva los mismos
+    valores. Si el núcleo dependiera del orden, esta prueba fallaría.
     """
-    campos = ["campo_a", "campo_b", "campo_c", "campo_d", "campo_e"]
-    registro = {"campo_a": 1, "campo_b": 2, "campo_c": 3, "campo_d": 4, "campo_e": 5}
+    from engines.discernment.contratos import ContenidoGenerico, PerfilDominio
 
-    base = _algoritmo_del_nucleo(PerfilDePrueba(campos), registro)
+    campos = ["campo_a", "campo_b", "campo_c", "campo_d", "campo_e"]
+    valores = {"campo_a": 1, "campo_b": 2, "campo_c": 3, "campo_d": 4, "campo_e": 5}
+
+    def perfil_con(orden: list[str]) -> PerfilDominio:
+        # La correspondencia declara campo lógico -> clave del contenido.
+        return PerfilDominio(
+            perfil_id="perfil_de_prueba",
+            version="1.0.0",
+            dominio_institucional="dominio_generico",
+            tipo_contenido="documento",
+            unidad_analisis={"clave": "campo_a"},
+            fuentes_autorizadas=("fuente_generica",),
+            taxonomia=("categoria_1",),
+            tipos_evidencia=("documental",),
+            reglas=(),
+            rubricas=(),
+            categorias_discernimiento=("A", "B"),
+            criterios_incertidumbre={},
+            umbrales={},
+            politica_adjudicacion={},
+            workflows=(),
+            requisitos_trazabilidad=(),
+            correspondencia_campos={c: c for c in orden},
+        )
+
+    def resolver(perfil: PerfilDominio, contenido: ContenidoGenerico) -> dict:
+        """Resuelve los campos POR NOMBRE declarado en el perfil, no por posición."""
+        return {
+            logico: contenido.campo(clave)
+            for logico, clave in perfil.correspondencia_campos.items()
+        }
+
+    base = resolver(perfil_con(campos), ContenidoGenerico(
+        contenido_id="C-1", fuente_id="F-1", campos=valores
+    ))
 
     ordenes = [
         [4, 3, 2, 1, 0],
@@ -235,41 +253,126 @@ def test_permutacion_de_campos_no_altera_el_resultado() -> None:
         [3, 2, 1, 4, 0],
     ]
     for orden in ordenes:
-        perfil = PerfilDePrueba(campos).permutado(orden)
-        assert _algoritmo_del_nucleo(perfil, registro) == base
+        permutados = [campos[i] for i in orden]
+        # El contenido entrega los campos en el orden permutado.
+        contenido = ContenidoGenerico(
+            contenido_id="C-1",
+            fuente_id="F-1",
+            campos={c: valores[c] for c in permutados},
+        )
+        obtenido = resolver(perfil_con(permutados), contenido)
+        assert obtenido == base, (
+            f"El núcleo produjo un resultado distinto al permutar los campos con "
+            f"orden {orden}: depende del orden del esquema."
+        )
 
 
-def test_permutacion_detecta_el_acoplamiento_por_orden() -> None:
-    """Control positivo: un algoritmo que resuelve por POSICIÓN falla la permutación.
+def test_la_permutacion_detecta_el_acoplamiento_por_orden() -> None:
+    """Control positivo de la prueba anterior: un núcleo por POSICIÓN debe fallar.
 
-    Esta es la prueba que el caso `G` de la auditoría adversarial **falla** y que la
-    lista de identificadores no cubre.
+    Sin este control, la prueba de permutación podría pasar por no discriminar.
+    Aquí se resuelve por índice y se exige que el resultado **cambie** al permutar.
     """
-    campos = ["campo_a", "campo_b", "campo_c"]
-    registro = {"campo_a": 1, "campo_b": 2, "campo_c": 3}
 
-    base = _algoritmo_acoplado_al_orden(registro, campos)
-    permutado = _algoritmo_acoplado_al_orden(registro, ["campo_c", "campo_b", "campo_a"])
+    def resolver_por_posicion(contenido_ordenado: list, orden: list[str]) -> dict:
+        return {
+            "primero": contenido_ordenado[0],
+            "segundo": contenido_ordenado[1],
+        }
+
+    valores = {"campo_a": 1, "campo_b": 2, "campo_c": 3}
+    base = resolver_por_posicion(list(valores.values()), list(valores))
+    permutado = resolver_por_posicion(
+        [valores[c] for c in ["campo_c", "campo_b", "campo_a"]], list(valores)
+    )
 
     assert base != permutado, (
-        "Un algoritmo que resuelve por posición debe producir un resultado distinto "
-        "al permutar los campos. Si coinciden, la prueba no estaría discriminando."
+        "Un resolvedor por posición debe producir un resultado distinto al "
+        "permutar. Si coinciden, la prueba de permutación no discrimina."
     )
 
 
 def test_el_nucleo_real_no_accede_a_campos_por_orden() -> None:
-    """El núcleo real declara sus campos por nombre y no por ordinal.
+    """Regresión ADV-IMP-10: se verifica la propiedad, no la presencia de texto.
 
-    Complementa la verificación estática comprobando que el núcleo importa los
-    contratos del perfil, que es el mecanismo por el que los campos se resuelven por
-    nombre.
+    Una versión anterior comprobaba que `perfil.py` contenía la palabra «perfil»
+    y la subcadena `"def "` — condición verdadera para **cualquier** archivo
+    Python no vacío. No verificaba nada.
+
+    Ahora se analiza el **árbol sintáctico de todo el núcleo** buscando accesos
+    por ordinal sobre contenedores de contenido, que es la propiedad real.
     """
+    import ast
+
     nucleo = RAIZ / "engines" / "discernment"
-    fuente = (nucleo / "perfil.py").read_text(encoding="utf-8")
-    assert "Perfil" in fuente or "perfil" in fuente
-    # El perfil es el único punto donde se declara la correspondencia con el
-    # dominio; el núcleo lo consume como contrato.
-    assert "def " in fuente
+    nombres_de_contenido = (
+        "valores", "campos", "contenido", "fila", "filas",
+        "registro", "registros", "columnas", "esquema", "perfil", "datos",
+    )
+    indices_estructurales = {0, 1, -1}
+    infracciones: list[str] = []
+    archivos_analizados = 0
+
+    for archivo in sorted(nucleo.rglob("*.py")):
+        archivos_analizados += 1
+        arbol = ast.parse(archivo.read_text(encoding="utf-8"), filename=str(archivo))
+        for nodo in ast.walk(arbol):
+            if not isinstance(nodo, ast.Subscript):
+                continue
+            if not (isinstance(nodo.slice, ast.Constant) and isinstance(nodo.slice.value, int)):
+                continue
+            if nodo.slice.value in indices_estructurales:
+                continue
+            valor = nodo.value
+            nombre = valor.id if isinstance(valor, ast.Name) else (
+                valor.attr if isinstance(valor, ast.Attribute) else None
+            )
+            if nombre and any(c in nombre.lower() for c in nombres_de_contenido):
+                infracciones.append(
+                    f"{archivo.name}:{nodo.lineno} {nombre}[{nodo.slice.value}]"
+                )
+
+    assert archivos_analizados >= 8, "No se analizaron los módulos del núcleo."
+    assert not infracciones, (
+        "El núcleo accede a campos por posición: " + ", ".join(infracciones)
+    )
+
+
+def test_la_verificacion_detecta_un_acceso_por_orden(tmp_path: Path) -> None:
+    """Control positivo: un acceso por ordinal sobre contenido debe detectarse.
+
+    Sin este control, la prueba anterior podría pasar por no estar mirando nada.
+    """
+    import ast
+
+    nucleo_falso = tmp_path / "nucleo_falso"
+    nucleo_falso.mkdir()
+    (nucleo_falso / "modulo.py").write_text(
+        "def leer(valores):\n    return valores[7]\n", encoding="utf-8"
+    )
+
+    nombres_de_contenido = ("valores", "campos", "contenido", "filas")
+    infracciones = []
+    for archivo in sorted(nucleo_falso.rglob("*.py")):
+        arbol = ast.parse(archivo.read_text(encoding="utf-8"), filename=str(archivo))
+        for nodo in ast.walk(arbol):
+            if not isinstance(nodo, ast.Subscript):
+                continue
+            if not (isinstance(nodo.slice, ast.Constant) and isinstance(nodo.slice.value, int)):
+                continue
+            if nodo.slice.value in {0, 1, -1}:
+                continue
+            valor = nodo.value
+            nombre = valor.id if isinstance(valor, ast.Name) else (
+                valor.attr if isinstance(valor, ast.Attribute) else None
+            )
+            if nombre and any(c in nombre.lower() for c in nombres_de_contenido):
+                infracciones.append(f"{archivo.name}:{nodo.lineno}")
+
+    assert infracciones, (
+        "La verificación no detectó un acceso por ordinal: no está comprobando la "
+        "propiedad que declara."
+    )
 
 
 def test_lista_de_identificadores_es_no_vacia_y_declarada() -> None:
