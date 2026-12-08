@@ -1,0 +1,32 @@
+{
+  "documento": "PROBABILIDADES_RT01",
+  "ts_utc": "2026-12-08T15:48:09.000258+00:00",
+  "n_expedientes": 4274,
+  "eventos": {
+    "Y_REQUIERE_DEVOLUCION_INICIAL": {
+      "definicion": "La versión inicial contiene una novedad que obliga a devolverla.",
+      "prevalencia": 0.722742,
+      "n_positivos": 3089
+    },
+    "Y_OFERTA_LISTA_PARA_PUBLICACION": {
+      "definicion": "La versión final no conserva novedades bloqueantes.",
+      "prevalencia": 0.909219,
+      "n_positivos": 3886
+    }
+  },
+  "variables_de_probabilidad": {
+    "p_dev_A": "P(requiere devolución) según rúbrica A",
+    "p_dev_B": "P(requiere devolución) según rúbrica B",
+    "p_dev_FLUJO": "media log-odds de A y B",
+    "p_raw_A": "señal cruda de A antes de umbral",
+    "p_raw_B": "señal cruda de B antes de umbral"
+  },
+  "fuga_entre_particiones": 0,
+  "particiones": {
+    "TRAIN": 2564,
+    "TEST": 641,
+    "VALIDATION": 641,
+    "TEST_CIEGO": 428
+  },
+  "advertencia": "Ninguna probabilidad se interpreta como frecuencia observada. Cada una representa un evento declarado arriba."
+}

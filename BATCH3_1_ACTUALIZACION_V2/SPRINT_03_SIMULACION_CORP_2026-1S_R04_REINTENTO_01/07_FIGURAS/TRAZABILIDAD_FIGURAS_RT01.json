@@ -1,0 +1,50 @@
+{
+  "documento": "TRAZABILIDAD_FIGURAS_RT01",
+  "ts_utc": "2026-12-08T15:51:02.780117+00:00",
+  "n_figuras": 7,
+  "figuras": [
+    {
+      "archivo": "distribucion_escenarios.png",
+      "fuente": "02_ESCENARIOS_SINTETICOS/ORACULO_SINTETICO_OCULTO.json",
+      "titulo": "Distribución de escenarios sintéticos",
+      "sha256": "fd19fd6c4e0ca242a8c8cb44053b765bc6c9b2e393cdfe77d0a15abff674a752"
+    },
+    {
+      "archivo": "divergencia_dimension.png",
+      "fuente": "06_ESTADISTICA/acuerdo/ACUERDO_RT01.json",
+      "titulo": "Divergencia de criterio por dimensión",
+      "sha256": "a208078d3b4423a261dc03c4e37f7957d1b142c9d69a00f3ce5f2d1b08da9925"
+    },
+    {
+      "archivo": "matriz_acuerdo_AB.png",
+      "fuente": "06_ESTADISTICA/acuerdo/ACUERDO_RT01.json",
+      "titulo": "Matriz de acuerdo A vs B",
+      "sha256": "70b24eecd527bee7284826e569807e0d7e75de048f43213eb05c61bb3c699ec4"
+    },
+    {
+      "archivo": "corp_confiabilidad_evento1_TEST.png",
+      "fuente": "06_ESTADISTICA/corp/CORP_RT01.json",
+      "titulo": "Confiabilidad CORP evento 1 (TEST)",
+      "sha256": "39f187635154e74ae728ef5f5139d2578f5a38a5ee8f2228a82fa16a8cc8d09a"
+    },
+    {
+      "archivo": "auc_por_rol.png",
+      "fuente": "06_ESTADISTICA/corp/CORP_RT01.json",
+      "titulo": "AUC por rol y partición",
+      "sha256": "ba7fae50bb7ab20219692501a9be75606882c88e9e80122465cbaa7a1af64e61"
+    },
+    {
+      "archivo": "ciclo_oferta.png",
+      "fuente": "06_ESTADISTICA/comparacion_flujos/ANALISIS_CICLO_OFERTA_RT01.json",
+      "titulo": "Ciclo de revisión de la oferta",
+      "sha256": "3dea62a6b3aedfc4de41723a73a6e43deabee194f31fe0e6b15082fac3651985"
+    },
+    {
+      "archivo": "comparacion_flujos.png",
+      "fuente": "06_ESTADISTICA/comparacion_flujos/COMPARACION_FLUJOS_RT01.json",
+      "titulo": "Comparación de flujos",
+      "sha256": "d4f72a643aef1343e282b825a548ffdff94b5c3bc0bf8d3f259428221f0c0701"
+    }
+  ],
+  "regla": "El conjunto de PNG en disco debe coincidir con el declarado."
+}

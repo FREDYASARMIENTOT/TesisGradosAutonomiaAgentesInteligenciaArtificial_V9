@@ -1,0 +1,8 @@
+{
+  "id": "D",
+  "nombre": "MULTIAGENTE",
+  "contratos_entrada_salida": true,
+  "conserva_diferencias_de_criterio": true,
+  "salida": "resultado consolidado con incertidumbre",
+  "ts_utc": "2026-12-08T15:47:12.479239+00:00"
+}

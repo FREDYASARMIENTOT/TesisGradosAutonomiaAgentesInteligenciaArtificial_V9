@@ -1,0 +1,138 @@
+{
+  "documento": "REGLAS_GENERACION_ESCENARIOS",
+  "ts_utc": "2026-12-08T14:44:53.735344+00:00",
+  "semilla": 20260104,
+  "advertencia": "La fuente 2026-1S es una fotografía de la oferta, no un historial de devoluciones. TODOS los ciclos, correcciones y enmiendas de este banco son SIMULACIONES declaradas y no representan hechos institucionales ocurridos.",
+  "escenarios": {
+    "E01_SIN_NOVEDAD": {
+      "descripcion": "Oferta correcta sin novedad.",
+      "novedad": false,
+      "dimension": null,
+      "requiere_devolucion": false,
+      "corregible": null,
+      "peso": 0.22
+    },
+    "E02_NOVEDAD_ACADEMICA": {
+      "descripcion": "Falta declaración de créditos; afecta coherencia académica.",
+      "novedad": true,
+      "dimension": "academica",
+      "requiere_devolucion": true,
+      "corregible": true,
+      "peso": 0.11,
+      "regla": "REGLA_SIMULADA_NO_VERIFICADA: la propuesta debe declarar créditos."
+    },
+    "E03_NOVEDAD_OPERATIVA": {
+      "descripcion": "Capacidad ausente; afecta viabilidad de registro.",
+      "novedad": true,
+      "dimension": "operativa",
+      "requiere_devolucion": true,
+      "corregible": true,
+      "peso": 0.11,
+      "regla": "REGLA_SIMULADA_NO_VERIFICADA: el grupo debe declarar capacidad."
+    },
+    "E04_NOVEDAD_SIMULTANEA": {
+      "descripcion": "Novedad académica y operativa a la vez.",
+      "novedad": true,
+      "dimension": "ambas",
+      "requiere_devolucion": true,
+      "corregible": true,
+      "peso": 0.08
+    },
+    "E05_INFORMACION_INCOMPLETA": {
+      "descripcion": "Sin horario declarado; expediente insuficiente.",
+      "novedad": true,
+      "dimension": "academica",
+      "requiere_devolucion": true,
+      "corregible": true,
+      "peso": 0.08
+    },
+    "E06_INFORMACION_CONTRADICTORIA": {
+      "descripcion": "Inscritos superan la capacidad declarada.",
+      "novedad": true,
+      "dimension": "ambas",
+      "requiere_devolucion": true,
+      "corregible": true,
+      "peso": 0.08
+    },
+    "E07_NOVEDAD_HORARIO_GRUPO": {
+      "descripcion": "Horario fuera del rango declarado del período.",
+      "novedad": true,
+      "dimension": "operativa",
+      "requiere_devolucion": true,
+      "corregible": true,
+      "peso": 0.07
+    },
+    "E08_INCONSISTENCIA_DOCENTE": {
+      "descripcion": "Unidad sin docente asignado.",
+      "novedad": true,
+      "dimension": "operativa",
+      "requiere_devolucion": true,
+      "corregible": true,
+      "peso": 0.07
+    },
+    "E09_DIFERENCIA_VERSION": {
+      "descripcion": "La versión ajustada difiere de la inicial en más de un campo.",
+      "novedad": true,
+      "dimension": "academica",
+      "requiere_devolucion": false,
+      "corregible": true,
+      "peso": 0.05
+    },
+    "E10_CAMBIO_POST_CIERRE": {
+      "descripcion": "Cambio de aula o grupo después del cierre.",
+      "novedad": true,
+      "dimension": "operativa",
+      "requiere_devolucion": true,
+      "corregible": true,
+      "peso": 0.05
+    },
+    "E11_AFECTA_INSCRIPCION": {
+      "descripcion": "Modificación que impide la inscripción del grupo.",
+      "novedad": true,
+      "dimension": "operativa",
+      "requiere_devolucion": true,
+      "corregible": true,
+      "peso": 0.04
+    },
+    "E12_CASO_LIMITROFE": {
+      "descripcion": "Evidencia insuficiente para decisión categórica.",
+      "novedad": true,
+      "dimension": "indeterminada",
+      "requiere_devolucion": false,
+      "corregible": null,
+      "peso": 0.03
+    },
+    "E13_ASIMETRICO": {
+      "descripcion": "Novedad relevante para registro pero marginal para secretaría.",
+      "novedad": true,
+      "dimension": "operativa_sutil",
+      "requiere_devolucion": true,
+      "corregible": true,
+      "peso": 0.04
+    },
+    "E14_CORRECCION_PARCIAL": {
+      "descripcion": "El coordinador corrige solo una parte de lo observado.",
+      "novedad": true,
+      "dimension": "ambas",
+      "requiere_devolucion": true,
+      "corregible": "parcial",
+      "peso": 0.04
+    },
+    "E15_REINCIDENCIA": {
+      "descripcion": "La novedad reaparece tras una primera corrección.",
+      "novedad": true,
+      "dimension": "operativa",
+      "requiere_devolucion": true,
+      "corregible": "reincide",
+      "peso": 0.03
+    }
+  },
+  "n_escenarios": 15,
+  "asignacion": "muestreo ponderado con semilla fija; pesos declarados arriba",
+  "prohibiciones": [
+    "No se afirma que los escenarios correspondan a infracciones reales.",
+    "No se usan nombres de personas reales.",
+    "No se modificó el Excel original.",
+    "No se introducen errores aleatorios sin escenario declarado."
+  ]
+}

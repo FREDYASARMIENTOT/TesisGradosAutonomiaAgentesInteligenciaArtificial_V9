@@ -1,0 +1,25 @@
+{
+  "n_expedientes": 4274,
+  "prevalencia_dev": 0.7227,
+  "prevalencia_lista": 0.9385,
+  "fuga_entre_particiones": 0,
+  "particiones": {
+    "TRAIN": 2564,
+    "TEST": 641,
+    "VALIDATION": 641,
+    "TEST_CIEGO": 428
+  },
+  "AUC_TEST_A": 0.732467,
+  "AUC_TEST_B": 0.625981,
+  "AUC_TEST_FLUJO": 0.771422,
+  "ECE_TEST_FLUJO_antes": 0.409696,
+  "ECE_TEST_FLUJO_despues": 0.017487,
+  "ECE_TRAIN_FLUJO_antes": 0.382744,
+  "ECE_TRAIN_FLUJO_despues": 0.0,
+  "contraste_valor_p": 0.004975,
+  "contraste_rechaza_H0": true,
+  "pav_invariante": false,
+  "pav_n_bloques": 4
+}
+
+---- STDERR ----

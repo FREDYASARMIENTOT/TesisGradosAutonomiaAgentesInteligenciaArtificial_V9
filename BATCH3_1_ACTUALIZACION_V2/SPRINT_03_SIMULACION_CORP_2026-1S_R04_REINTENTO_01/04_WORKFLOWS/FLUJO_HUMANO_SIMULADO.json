@@ -1,0 +1,23 @@
+{
+  "id": "A",
+  "nombre": "HUMANO SIMULADO",
+  "naturaleza": "SIMULACION_SINTETICA_DE_ROLES",
+  "secuencia": [
+    "coordinador construye",
+    "secretaría académica evalúa",
+    "registro y control evalúa",
+    "devolución si procede",
+    "coordinador ajusta",
+    "revalidación",
+    "cierre",
+    "enmienda post-cierre si procede",
+    "publicación"
+  ],
+  "evaluadores": [
+    "EVALUADOR_A_SECRETARIA_ACADEMICA",
+    "EVALUADOR_B_REGISTRO_CONTROL"
+  ],
+  "ciego_cruzado": true,
+  "advertencia": "Roles SIMULADOS. NO es validación humana real ni institucional, y no representa a funcionarios.",
+  "ts_utc": "2026-12-08T15:47:12.479239+00:00"
+}

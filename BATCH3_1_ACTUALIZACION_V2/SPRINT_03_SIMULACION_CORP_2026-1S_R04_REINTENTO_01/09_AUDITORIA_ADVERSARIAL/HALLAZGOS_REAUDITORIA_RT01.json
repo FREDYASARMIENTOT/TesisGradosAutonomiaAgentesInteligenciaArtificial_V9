@@ -1,0 +1,599 @@
+{
+  "documento": "HALLAZGOS_REAUDITORIA_RT01",
+  "agente": "AGENTE_ADVERSARIAL_R04_REINTENTO_01",
+  "oleada": "SEGUNDA_OLEADA_REAUDITORIA",
+  "ronda": "SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01",
+  "ts_utc": "2026-12-08T15:45:00+00:00",
+  "idioma": "es-CO",
+  "veredicto": "BLOQUEA",
+  "oleada_previa": {
+    "veredicto": "BLOQUEA",
+    "n_hallazgos": 17,
+    "n_criticos": 4
+  },
+  "resumen": {
+    "criticos_previos_cerrados": 2,
+    "criticos_previos_cerrados_parcialmente": 2,
+    "criticos_previos_abiertos": 0,
+    "hallazgos_nuevos": 11,
+    "nuevos_criticos": 2,
+    "nuevos_altos": 4,
+    "nuevos_medios": 5,
+    "regresiones": 0
+  },
+  "criticos_previos": [
+    {
+      "id": "ADV-RT01-01",
+      "hallazgo": "sensibilidad_por_dimension era codigo muerto (declarado en rubricas sin uso)",
+      "alegato_constructor": "_sensible() y _aplicar_sensibilidad() la usan; los evaluadores reciben la dimension del escenario; M6 verifica la inversion",
+      "estado": "CERRADO_PARCIALMENTE",
+      "verificado": true,
+      "evidencia": [
+        {
+          "id_registro": "corpus completo 4274 expedientes",
+          "columna": "sensibilidad_aplicada",
+          "valor": "coincide 1:1 con dimension del escenario: academica=0.95, operativa=0.55, ambas=0.85, indeterminada=0.40, operativa_sutil=0.30",
+          "archivo": "EVIDENCIAS/R2_m6corpus.py"
+        },
+        {
+          "id_registro": "mutacion sensibilidad=0.5 constante",
+          "columna": "p_requiere_devolucion",
+          "valor": "todos los valores colapsan al neutro 0.6875 (A) / 0.7906 (B); la tabla gobierna el calculo",
+          "archivo": "EVIDENCIAS/R2_sensibilidad.py"
+        },
+        {
+          "id_registro": "M6 expediente con defecto",
+          "columna": "p_requiere_devolucion",
+          "valor": "A acad=1.0000 oper=0.7375; B acad=0.7906 oper=1.0000",
+          "archivo": "EVIDENCIAS/R2_m6.py"
+        }
+      ],
+      "motivo_parcial": "El codigo muerto esta CERRADO: la sensibilidad participa y modula. Pero la prueba M6 que lo acredita es fragil: la inversion de A es saturacion (x_c+0.45=1.1375 recortado a 1.0), no proporcionalidad. Con novedad NO bloqueante la inversion de A desaparece (acad=0.0 oper=0.0). Ver H-03.",
+      "refutacion_codigo_muerto": "REFUTADA - la acusacion de decoracion no se sostiene"
+    },
+    {
+      "id": "ADV-RT01-02",
+      "hallazgo": "El ECE calibrado del Evento 2 era peor que una constante trivial (PAV colapsaba a 1 bloque)",
+      "alegato_constructor": "evaluar_calibracion() compara contra la senal sin calibrar y exige conservar el AUC; si colapsa o pierde discriminacion marca NO_UTILIZABLE",
+      "estado": "CERRADO_PARCIALMENTE",
+      "verificado": true,
+      "evidencia": [
+        {
+          "id_registro": "6 escenarios de colapso forzado",
+          "columna": "veredicto",
+          "valor": "senal constante -> NO_UTILIZABLE; un solo valor -> NO_UTILIZABLE; invertida -> NO_UTILIZABLE; decreciente -> NO_UTILIZABLE; n=30 pierde AUC -> NO_UTILIZABLE",
+          "archivo": "EVIDENCIAS/R2_pav_colapso.py"
+        },
+        {
+          "id_registro": "TRAIN sin eventos",
+          "columna": "n_bloques / valores distintos de salida / veredicto",
+          "valor": "n_bloques=20, salida distintos=1, veredicto=UTILIZABLE",
+          "archivo": "EVIDENCIAS/R2_pav_defectos.py"
+        },
+        {
+          "id_registro": "40 senales aleatorias independientes de y",
+          "columna": "calibracion_utilizable",
+          "valor": "39/40 declaradas UTILIZABLE",
+          "archivo": "EVIDENCIAS/R2_pav_defectos.py"
+        }
+      ],
+      "motivo_parcial": "Detecta el colapso por reduccion de bloques, pero NO el colapso por salida constante con multiples bloques. Ademas mejora_vs_crudo casi nunca es falso. Ver H-04."
+    },
+    {
+      "id": "ADV-RT01-03",
+      "hallazgo": "El AUC 0,5000 del Evento 2 era artefacto del colapso, no falta de discriminacion",
+      "alegato_constructor": "Retirada la afirmacion es_resultado_negativo_genuino; el AUC se reporta sobre la senal de referencia",
+      "estado": "CERRADO",
+      "verificado": true,
+      "evidencia": [
+        {
+          "id_registro": "06_ESTADISTICA/corp/DIAGNOSTICO_EVENTO2_RT01.json",
+          "columna": "es_resultado_negativo_genuino",
+          "valor": "AUSENTE del artefacto; sustituido por version_anterior_refutada.estado=REFUTADA_Y_RETIRADA",
+          "archivo": "lectura directa del artefacto"
+        },
+        {
+          "id_registro": "EVENTO_2 FLUJO_COMBINADO TEST",
+          "columna": "auc / auc_de_referencia",
+          "valor": "auc=0.515601, calibracion UTILIZABLE, referencia=calibrado; AUC calibrado=0.515601 vs crudo=0.408426",
+          "archivo": "EVIDENCIAS/R2_tmp_corp.py (integrado en R2_salidas.txt)"
+        },
+        {
+          "id_registro": "EVENTO_2 EVALUADOR_A TEST",
+          "columna": "n_bloques / colapsa_a_constante / auc_de_referencia",
+          "valor": "n_bloques=1, colapsa=True, referencia=sin_calibrar, AUC crudo reportado=0.372132 (no 0.5)",
+          "archivo": "EVIDENCIAS/R2_salidas.txt"
+        }
+      ],
+      "nota": "El AUC exactamente 0,5 ya no se publica como resultado: A colapsa y reporta la senal cruda 0,3721; el flujo no colapsa y reporta 0,5156."
+    },
+    {
+      "id": "ADV-RT01-04",
+      "hallazgo": "El oraculo se contradecia en 125 expedientes E12 (None serializado como SIN_DATO fuera de la tupla de la regla)",
+      "alegato_constructor": "Regla reescrita como funcion es_residual(); la ausencia de dato NO se presume correccion; control ORACULO_SIN_DATO_ES_RESIDUAL",
+      "estado": "CERRADO",
+      "verificado": true,
+      "evidencia": [
+        {
+          "id_registro": "125 expedientes E12_CASO_LIMITROFE",
+          "columna": "novedad_residual",
+          "valor": "125/125 = True (antes 0/125)",
+          "archivo": "EVIDENCIAS/R2_tmp_oraculo.py (en R2_salidas.txt)"
+        },
+        {
+          "id_registro": "Y_ORACULO_SINTETICO_R04.parquet",
+          "columna": "novedad_residual (total)",
+          "valor": "388 (transicion declarada 263 -> 388 CONFIRMADA)",
+          "archivo": "EVIDENCIAS/R2_salidas.txt"
+        },
+        {
+          "id_registro": "control_sin_dato en ORACULO_SINTETICO_OCULTO.json",
+          "columna": "coincide / veredicto",
+          "valor": "coincide=true, veredicto=PASA",
+          "archivo": "02_ESCENARIOS_SINTETICOS/ORACULO_SINTETICO_OCULTO.json"
+        }
+      ],
+      "matiz": "Los 388 residuales del oraculo NO coinciden con los 1136 'residuales' del flujo. Ver H-06 y H-08."
+    }
+  ],
+  "otros_hallazgos_previos": [
+    {
+      "id": "ADV-RT01-05",
+      "hallazgo": "M2 era tautologico",
+      "estado": "CERRADO",
+      "evidencia": {
+        "id_registro": "sabotajes reales del motor",
+        "columna": "veredicto de evaluar_calibracion",
+        "valor": "pav_aplicar=identidad -> NO_UTILIZABLE; pav_ajustar=1 bloque -> NO_UTILIZABLE; escalera invertida -> NO_UTILIZABLE (AUC 0.7540 -> 0.2460)",
+        "archivo": "EVIDENCIAS/R2_m2_sabotaje.py"
+      }
+    },
+    {
+      "id": "ADV-RT01-06",
+      "hallazgo": "P21 era return True literal",
+      "estado": "CERRADO",
+      "evidencia": {
+        "id_registro": "P21_umbrales",
+        "columna": "detalle",
+        "valor": "A umbral=0.45 B umbral=0.55 | bueno: pA=0.0000 pB=0.0000 | malo: pA=1.0000 pB=1.0000 | discrimina=True",
+        "archivo": "08_PRUEBAS/RESULTADO_PRUEBAS_RT01.json (reproducido por ejecucion propia)"
+      }
+    },
+    {
+      "id": "ADV-RT01-07",
+      "hallazgo": "M5 no verificaba sensibilidad",
+      "estado": "CERRADO_PARCIALMENTE",
+      "evidencia": {
+        "id_registro": "M6_sensibilidad_por_dimension_activa",
+        "columna": "detalle",
+        "valor": "A: acad=1.0000 oper=0.7375 (acad>oper=True) | B: acad=0.7906 oper=1.0000 (oper>acad=True)",
+        "archivo": "08_PRUEBAS/RESULTADO_PRUEBAS_RT01.json"
+      },
+      "motivo_parcial": "M6 existe y pasa, pero mide saturacion, no proporcionalidad. Ver H-03."
+    },
+    {
+      "id": "ADV-RT01-08",
+      "hallazgo": "Escalamiento determinista, ciclos 2 y 3 inalcanzables",
+      "estado": "CERRADO",
+      "evidencia": {
+        "id_registro": "DEVOLUCIONES.jsonl / AJUSTES_COORDINADOR.jsonl",
+        "columna": "ciclo",
+        "valor": "devoluciones por ciclo 3602/1458/1171; tasa de correccion efectiva 0.6863/0.4239/0.3245 (declarada 0.88, degradada por escenarios no corregibles)",
+        "archivo": "EVIDENCIAS/R2_ciclo.py"
+      },
+      "contra_evidencia": "La afirmacion 'los ciclos 2 y 3 ya no coinciden' es FALSA para E05. Ver H-02."
+    },
+    {
+      "id": "ADV-RT01-10",
+      "hallazgo": "Contraste H0 sobre senal sin calibrar",
+      "estado": "CERRADO",
+      "evidencia": {
+        "id_registro": "TEST particion, 641 expedientes",
+        "columna": "valor_p_empirico",
+        "valor": "senal de referencia (calibrada) = 0.004975; senal CRUDA = 0.004975 -> IDENTICOS",
+        "archivo": "EVIDENCIAS/R2_h0.py"
+      },
+      "observacion": "Cierre cosmetico sin efecto: el AUC es invariante bajo una transformacion monotona creciente y el PAV lo es por construccion (P20: monotona=True). Ver H-07."
+    },
+    {
+      "id": "RT01-05",
+      "hallazgo": "PROPIO - el sesgo de sensibilidad se aplicaba incluso a expedientes sin novedad",
+      "estado": "CERRADO",
+      "evidencia": {
+        "id_registro": "expediente con evidencia limpia (score 1.0, cero hallazgos)",
+        "columna": "p_requiere_devolucion",
+        "valor": "0.0000 en las CINCO dimensiones para A y para B (antes 0.475 para A)",
+        "archivo": "EVIDENCIAS/R2_sensibilidad.py seccion 5"
+      }
+    },
+    {
+      "id": "RT01-06",
+      "hallazgo": "PROPIO - la rubrica de B trataba la ausencia de capacidad como fallo bloqueante",
+      "estado": "CERRADO",
+      "evidencia": {
+        "id_registro": "RUBRICA_B aplicada al corpus",
+        "columna": "p_dev_B",
+        "valor": "30 valores distintos; la ausencia de capacidad da D3=0.45 (no bloqueante); el exceso da D3=0.40",
+        "archivo": "actores_rt01.py:323-333 y 08_PRUEBAS/RESULTADO_PRUEBAS_RT01.json"
+      }
+    }
+  ],
+  "hallazgos_nuevos": [
+    {
+      "id": "H-01",
+      "severidad": "CRITICO",
+      "objeto": "Falso avance / conclusion no sostenida por la evidencia",
+      "titulo": "El escalamiento NO se explica por la ausencia de docente: 41,64 % obedece al diseno del ciclo",
+      "afirmacion_atacada": "DIAGNOSTICO_ESCALAMIENTO_RT01.json: 'es_defecto_del_ciclo': false, 'es_consecuencia_de_la_fuente': true, y 'la tasa de escalamiento es muy superior entre unidades SIN docente ... lo que confirma que el escalamiento se explica por la ausencia real de datos y no por el comportamiento arbitrario del simulador'",
+      "evidencia": [
+        {
+          "id_registro": "4274 expedientes",
+          "columna": "corregible in {parcial, reincide}",
+          "valor": "263 de 263 escalan (100 %) porque efectiva=False SIEMPRE (workflow_rt01.py:168-169)",
+          "archivo": "EVIDENCIAS/R2_escal_final.py"
+        },
+        {
+          "id_registro": "275 expedientes E05_INFORMACION_INCOMPLETA",
+          "columna": "escalamiento",
+          "valor": "275 de 275 escalan (100 %) por bucle de correccion inoperante",
+          "archivo": "EVIDENCIAS/R2_escal_final.py"
+        },
+        {
+          "id_registro": "125 expedientes E12_CASO_LIMITROFE",
+          "columna": "escalamiento",
+          "valor": "125 escalan (100 %) porque corregible=='SIN_DATO' -> efectiva=False",
+          "archivo": "EVIDENCIAS/R2_escal_final.py"
+        },
+        {
+          "id_registro": "1136 escalamientos",
+          "columna": "n_docentes (fuente)",
+          "valor": "689 (60,65 %) sin docente / 447 (39,35 %) CON docente -- cifra que el informe NO reporta",
+          "archivo": "EVIDENCIAS/R2_escal_final.py"
+        },
+        {
+          "id_registro": "447 escalamientos con docente",
+          "columna": "corregible",
+          "valor": "{'True': 192, 'parcial': 99, 'SIN_DATO': 90, 'reincide': 66}",
+          "archivo": "EVIDENCIAS/R2_escal_final.py"
+        }
+      ],
+      "calculo": "Techo estructuralmente forzado = 263 + 275 + 125 = 663 de 4274 = 15,51 %. Escalamiento observado = 1136 = 26,58 %. Diferencia = 473 escalamientos = 41,64 % del total que NO obedecen a la fuente.",
+      "propuesta": "Recalcular el escalamiento excluyendo el forzado por diseno y reescribir RESULTADOS.md seccion 2.1 y RESUMEN_EJECUTIVO.md seccion 5. La afirmacion actual no se sostiene."
+    },
+    {
+      "id": "H-02",
+      "severidad": "CRITICO",
+      "objeto": "Error critico / bucle de correccion inoperante",
+      "titulo": "El bucle de correccion de E05 es inutil: 275 expedientes escalan por un desajuste de nombres entre rubrica y contenido",
+      "evidencia": [
+        {
+          "id_registro": "EXP_1bad949dc5fefc66 (E05)",
+          "columna": "cambios[].campo / correccion_efectiva",
+          "valor": "ciclo1 hora_max 12:00->12:00 (false); ciclo2 12:00->18:00 (true); ciclo3 18:00->18:00 (true)",
+          "archivo": "EVIDENCIAS/R2_e05.py"
+        },
+        {
+          "id_registro": "EXP_1bad949dc5fefc66",
+          "columna": "REEVALUACION_1/2/3 . score / p_requiere_devolucion / novedades",
+          "valor": "score=0.85, p_dev=1.0, novedades=['horario'] en los TRES ciclos: invariante",
+          "archivo": "EVIDENCIAS/R2_e05.py"
+        },
+        {
+          "id_registro": "actores_rt01.py D1",
+          "columna": "etiqueta de novedad emitida",
+          "valor": "faltan_doc.append('horario') -- etiqueta de rubrica, no clave del contenido",
+          "archivo": "actores_rt01.py:236"
+        },
+        {
+          "id_registro": "workflow_rt01.py",
+          "columna": "for campo in cons['novedades_union']",
+          "valor": "'horario' no es clave de cont_nuevo -> if campo in cont_nuevo es falso -> ninguna correccion efectiva sobre la novedad academica de E05",
+          "archivo": "workflow_rt01.py:157-163"
+        }
+      ],
+      "causa_raiz": "El overlay (escenarios_rt01.py:178-180) modifica n_dias_distintos y hora_min. La rubrica A no evalua esos campos: evalua ev['horario_presente'] y emite la etiqueta 'horario'. El coordinador itera sobre etiquetas de rubrica y busca claves de contenido: el mapeo no existe.",
+      "contradice": "CORRECCIONES_RT01.md seccion 3: 'los ciclos 2 y 3 ya no coinciden ... el desenlace depende de la secuencia de intentos'. Para E05 la secuencia es irrelevante.",
+      "propuesta": "Mapear etiquetas de rubrica a campos reales de contenido, o hacer que la rubrica emita el campo en lugar de la etiqueta."
+    },
+    {
+      "id": "H-03",
+      "severidad": "ALTO",
+      "objeto": "Evidencia que no sostiene la afirmacion",
+      "titulo": "La 'inversion' de M6 es saturacion, no sensibilidad proporcional",
+      "evidencia": [
+        {
+          "id_registro": "calculos de _aplicar_sensibilidad con gravedad=0.75",
+          "columna": "x_c + sesgo",
+          "valor": "x_c=0.6875; academica 0.6875+0.45=1.1375 -> RECORTADO a 1.0; operativa 0.6875+0.05=0.7375",
+          "archivo": "EVIDENCIAS/R2_m6.py"
+        },
+        {
+          "id_registro": "expediente con novedad NO bloqueante (solo capacidad ausente)",
+          "columna": "p_requiere_devolucion de A",
+          "valor": "academica=0.0, operativa=0.0 -> acad>oper = FALSE (la inversion desaparece)",
+          "archivo": "EVIDENCIAS/R2_m6.py"
+        }
+      ],
+      "analisis": "M6 solo pasa gracias al suelo p_dev = max(p_dev, _aplicar_sensibilidad(..., 0.75)) que se aplica cuando bloqueante_falla es cierto. La prueba no demuestra lo que su nombre afirma.",
+      "propuesta": "Reescribir M6 con un expediente cuya novedad no sea bloqueante y comprobar proporcionalidad, no solo desigualdad."
+    },
+    {
+      "id": "H-04",
+      "severidad": "ALTO",
+      "objeto": "Reapertura parcial de ADV-RT01-02",
+      "titulo": "evaluar_calibracion() declara UTILIZABLE una salida constante",
+      "evidencia": [
+        {
+          "id_registro": "TRAIN con prevalencia 1 (y todo unos)",
+          "columna": "n_bloques / valores distintos de salida / veredicto",
+          "valor": "20 bloques, 1 valor distinto, UTILIZABLE",
+          "archivo": "EVIDENCIAS/R2_pav_defectos.py"
+        },
+        {
+          "id_registro": "TRAIN sin eventos (y todo ceros)",
+          "columna": "n_bloques / valores distintos de salida / veredicto",
+          "valor": "20 bloques, 1 valor distinto, UTILIZABLE",
+          "archivo": "EVIDENCIAS/R2_pav_defectos.py"
+        },
+        {
+          "id_registro": "40 senales aleatorias independientes de y (AUC~0.5)",
+          "columna": "calibracion_utilizable",
+          "valor": "39/40 UTILIZABLE",
+          "archivo": "EVIDENCIAS/R2_pav_defectos.py"
+        }
+      ],
+      "causa_raiz": "colapsa = n_bloques <= 1 cuenta BLOQUES, no valores distintos de salida. Y mejora_vs_crudo se evalua in-sample: el PAV ajustado sobre los mismos datos casi siempre reduce el ECE, de modo que el criterio (b) no es falsable.",
+      "propuesta": "colapsa debe ser len(set(round(p_con, 9))) <= 1. mejora_vs_crudo debe evaluarse fuera de muestra."
+    },
+    {
+      "id": "H-05",
+      "severidad": "ALTO",
+      "objeto": "Integridad no verificable",
+      "titulo": "El sello de cierre no se verifica: 2 de 102 hashes no reproducen",
+      "evidencia": [
+        {
+          "id_registro": "06_ESTADISTICA/corp/DIAGNOSTICO_EVENTO2_RT01.json",
+          "columna": "sha256",
+          "valor": "sellado c71d4b16698e... / actual 2eba193227d1... -- ALTERADO ANTES de mi ejecucion (mtime 10:34:48, sello 10:34:33)",
+          "archivo": "EVIDENCIAS/R2_manifiesto2.py, R2_manifiesto3.py"
+        },
+        {
+          "id_registro": "06_ESTADISTICA/probabilidades/INFORME_PROBABILIDADES_RT01.json",
+          "columna": "sha256",
+          "valor": "sellado eb67095524cb... / actual 781c07ffd9e2... -- ALTERADO POR EL AUDITOR al re-ejecutar estadistica_rt01.py",
+          "archivo": "EVIDENCIAS/R2_manifiesto3.py"
+        },
+        {
+          "id_registro": "08_REGISTROS/MANIFIESTOS/MANIFIESTO_INTEGRIDAD_RT01.json",
+          "columna": "n_archivos",
+          "valor": "102 declarados; 100 verifican, 0 faltantes, 2 no reproducen",
+          "archivo": "EVIDENCIAS/R2_manifiesto2.py"
+        }
+      ],
+      "declaracion_auditor": "La divergencia de INFORME_PROBABILIDADES_RT01.json la introduje YO al re-ejecutar el script ordenado en el encargo. La de DIAGNOSTICO_EVENTO2_RT01.json es PREVIA y del constructor. Ambas se reportan.",
+      "propuesta": "Volver a sellar tras la ultima escritura y anadir una prueba que verifique los 102 hashes en cada corrida."
+    },
+    {
+      "id": "H-06",
+      "severidad": "ALTO",
+      "objeto": "Contradiccion entre artefactos",
+      "titulo": "748 expedientes con novedad_residual=False terminan en ESCALAMIENTO_REQUERIDO",
+      "evidencia": [
+        {
+          "id_registro": "tabla de contingencia escalamiento x novedad_residual",
+          "columna": "novedad_residual=False & escalamiento=True",
+          "valor": "748",
+          "archivo": "EVIDENCIAS/R2_contradiccion.py"
+        },
+        {
+          "id_registro": "los 748",
+          "columna": "escenario / corregible / n_ciclos",
+          "valor": "12 escenarios distintos; corregible {True: 381, SIN_DATO: 367}; n_ciclos=3 en los 748",
+          "archivo": "EVIDENCIAS/R2_contradiccion.py"
+        }
+      ],
+      "analisis": "El Evento 2 se define como 'not novedad_residual'. El oraculo dice que la oferta quedo lista; el flujo dice escalamiento requerido. Ningun artefacto declara la discrepancia.",
+      "propuesta": "Reconciliar ambas definiciones de residualidad o renombrar una de las dos."
+    },
+    {
+      "id": "H-07",
+      "severidad": "MEDIO",
+      "objeto": "Correccion cosmetica",
+      "titulo": "ADV-RT01-10 se cierra sin efecto real: el valor-p es identico con senal cruda y calibrada",
+      "evidencia": [
+        {
+          "id_registro": "TEST, 641 expedientes",
+          "columna": "valor_p_empirico",
+          "valor": "senal de referencia (calibrada) = 0.004975 / senal cruda = 0.004975",
+          "archivo": "EVIDENCIAS/R2_h0.py"
+        },
+        {
+          "id_registro": "P20_pav",
+          "columna": "monotona",
+          "valor": "True -- el PAV es monotono por construccion, luego el AUC es invariante",
+          "archivo": "08_PRUEBAS/RESULTADO_PRUEBAS_RT01.json"
+        }
+      ],
+      "analisis": "El hallazgo original no podia tener efecto sobre el estadistico. Se cierra por vacuidad, no por merito.",
+      "propuesta": "Declararlo como cambio inocuo en lugar de presentarlo como correccion sustantiva."
+    },
+    {
+      "id": "H-08",
+      "severidad": "MEDIO",
+      "objeto": "Cifra mal rotulada",
+      "titulo": "'Con novedades residuales 26,58 %' cuenta escalamientos, no residualidad del oraculo",
+      "evidencia": [
+        {
+          "id_registro": "ANALISIS_CICLO_OFERTA_RT01.json",
+          "columna": "porcentajes.con_novedades_residuales",
+          "valor": "26.5793 -- calculado como (rf['novedades_residuales'].map(len) > 0), es decir escalamiento",
+          "archivo": "acuerdo_rt01.py:180,215"
+        },
+        {
+          "id_registro": "comparacion residual==escalamiento sobre 4274 expedientes",
+          "columna": "igualdad",
+          "valor": "True (1136 == 1136 == 26.5793 %)",
+          "archivo": "EVIDENCIAS/R2_contradiccion.py"
+        },
+        {
+          "id_registro": "Y_ORACULO_SINTETICO_R04.parquet",
+          "columna": "novedad_residual",
+          "valor": "388 = 9,08 % -- cifra distinta bajo el mismo nombre",
+          "archivo": "EVIDENCIAS/R2_contradiccion.py"
+        }
+      ],
+      "propuesta": "Rotular explicitamente como 'escalamientos' o unificar con la definicion del oraculo."
+    },
+    {
+      "id": "H-09",
+      "severidad": "MEDIO",
+      "objeto": "Cifra sin respaldo en artefacto",
+      "titulo": "IC95 [0,9183; 0,9564] en RESULTADOS.md no existe en ningun artefacto",
+      "evidencia": [
+        {
+          "id_registro": "11_TESIS/RESULTADOS.md linea 100",
+          "columna": "IC95 Evento 1 flujo TEST",
+          "valor": "[0,9183; 0,9564] -- transcrito a mano",
+          "archivo": "lectura directa"
+        },
+        {
+          "id_registro": "06_ESTADISTICA/corp/CORP_RT01.json",
+          "columna": "evento_1...FLUJO_COMBINADO.TEST.auc.ic95_agrupado",
+          "valor": "[0.908482, 0.947516] -- el valor real, tambien impreso por P22",
+          "archivo": "EVIDENCIAS/R2_tesis.py"
+        }
+      ],
+      "contradice": "RESULTADOS.md seccion 9: 'Ninguna cifra se transcribe a mano'."
+    },
+    {
+      "id": "H-10",
+      "severidad": "MEDIO",
+      "objeto": "Metodologia de comparacion",
+      "titulo": "Umbral 0,5 no declarado en la comparacion de flujos, distinto de los umbrales de rubrica (0,45/0,55)",
+      "evidencia": [
+        {
+          "id_registro": "acuerdo_rt01.py:250",
+          "columna": "pred = (p >= 0.5)",
+          "valor": "un unico umbral 0,5 para los CUATRO flujos, frente a los umbrales declarados A=0.45 y B=0.55",
+          "archivo": "acuerdo_rt01.py"
+        },
+        {
+          "id_registro": "132 expedientes con p_A en [0.45, 0.50)",
+          "columna": "clasificacion",
+          "valor": "A los devuelve por su umbral declarado; la comparacion los cuenta como no devueltos",
+          "archivo": "EVIDENCIAS/R2_contradiccion.py"
+        },
+        {
+          "id_registro": "COMPARACION_FLUJOS_RT01.json",
+          "columna": "umbral_decision",
+          "valor": "AUSENTE -- el artefacto no declara el umbral usado (ADV-RT01-14 sigue sin resolverse)",
+          "archivo": "lectura directa del artefacto"
+        },
+        {
+          "id_registro": "flujo D_MULTIAGENTE",
+          "columna": "construccion de la senal",
+          "valor": "max(p_A, p_B) * 0.85 + ruido -- contra un objetivo que es dev_A OR dev_B: el AUC 0.924866 mide en parte la propia definicion",
+          "archivo": "acuerdo_rt01.py:238-239"
+        }
+      ]
+    },
+    {
+      "id": "H-11",
+      "severidad": "MEDIO",
+      "objeto": "Cobertura de la bateria sobreestimada",
+      "titulo": "4 pruebas vacuas y 2 mutantes que no mutan el motor",
+      "evidencia": [
+        {
+          "id_registro": "P03_ausencia_no_identidad",
+          "columna": "implementacion",
+          "valor": "solo comprueba inventario['control_ausencia_docente']['veredicto'] == 'PASA': un veredicto AUTODECLARADO por el constructor",
+          "archivo": "pruebas_rt01.py:101-104"
+        },
+        {
+          "id_registro": "P17_control_negativo",
+          "columna": "implementacion",
+          "valor": "solo exige valor_p is not None y que exista vector_nulo_crudo; PASA con senal aleatoria (valor_p=0.39604, no rechaza H0)",
+          "archivo": "EVIDENCIAS/R2_pruebas_vacuas.py"
+        },
+        {
+          "id_registro": "P19 / P23 / P24",
+          "columna": "implementacion",
+          "valor": "validan EXISTENCIA de claves, ningun valor",
+          "archivo": "EVIDENCIAS/R2_pruebas_vacuas.py"
+        },
+        {
+          "id_registro": "M3_ausencia_vs_identidad",
+          "columna": "implementacion",
+          "valor": "cuenta DOCENTE_TOKEN=='DOC_SIN_ASIGNAR' en el parquet: comprobacion de DATOS, no muta el motor",
+          "archivo": "EVIDENCIAS/R2_pruebas_vacuas.py"
+        },
+        {
+          "id_registro": "M4_oraculo_sin_prediccion",
+          "columna": "implementacion",
+          "valor": "comprueba que el parquet no tiene columnas de prediccion: comprobacion de ESQUEMA, no muta el motor",
+          "archivo": "EVIDENCIAS/R2_pruebas_vacuas.py"
+        }
+      ],
+      "contrapartida": "M2 SI resiste sabotajes reales (EVIDENCIAS/R2_m2_sabotaje.py): 3/3 detectados.",
+      "propuesta": "Reescribir P03/P17/P19/P23/P24 para que validen valores, y declarar M3/M4 como comprobaciones de datos y no como mutantes."
+    }
+  ],
+  "verificacion_cifras": {
+    "total_verificadas": 21,
+    "correctas": 19,
+    "incorrectas_o_mal_rotuladas": 2,
+    "detalle": [
+      {"cifra": "exptes", "declarado": 4274, "recalculado": 4274, "estado": "OK"},
+      {"cifra": "versiones", "declarado": 15859, "recalculado": 15859, "estado": "OK"},
+      {"cifra": "devoluciones", "declarado": 6231, "recalculado": 6231, "estado": "OK"},
+      {"cifra": "ajustes", "declarado": 6231, "recalculado": 6231, "estado": "OK"},
+      {"cifra": "revalidaciones", "declarado": 6231, "recalculado": 6231, "estado": "OK"},
+      {"cifra": "enmiendas", "declarado": 341, "recalculado": 341, "estado": "OK"},
+      {"cifra": "escalamientos", "declarado": 1136, "recalculado": 1136, "estado": "OK"},
+      {"cifra": "aprobados_primera_pct", "declarado": 15.7, "recalculado": 15.72, "estado": "OK"},
+      {"cifra": "corregidos_tras_devolucion_pct", "declarado": 84.3, "recalculado": 84.28, "estado": "OK"},
+      {"cifra": "residuales_pct", "declarado": 26.6, "recalculado": 26.5793, "estado": "MAL_ROTULADO", "nota": "es escalamiento, no residualidad; el oraculo da 9,08 % (ver H-08)"},
+      {"cifra": "AUC_TEST_E1_A", "declarado": 0.7254, "recalculado": 0.725434, "estado": "OK"},
+      {"cifra": "AUC_TEST_E1_B", "declarado": 0.8414, "recalculado": 0.841447, "estado": "OK"},
+      {"cifra": "AUC_TEST_E1_FLUJO", "declarado": 0.9289, "recalculado": 0.928872, "estado": "OK"},
+      {"cifra": "ECE_TEST_E1", "declarado": "0.2848 -> 0.0156", "recalculado": "0.284817 -> 0.015613", "estado": "OK"},
+      {"cifra": "AUC_TEST_E2_FLUJO", "declarado": 0.5156, "recalculado": 0.515601, "estado": "OK"},
+      {"cifra": "ECE_E2", "declarado": "0.5365 -> 0.0194", "recalculado": "0.536529 -> 0.019419", "estado": "OK"},
+      {"cifra": "valor_p_H0", "declarado": 0.004975, "recalculado": 0.004975, "estado": "OK"},
+      {"cifra": "replicas", "declarado": 200, "recalculado": 200, "estado": "OK"},
+      {"cifra": "pruebas", "declarado": "31/31", "recalculado": "31/31", "estado": "OK_CON_RESERVA", "nota": "4 pruebas vacuas (H-11)"},
+      {"cifra": "mutantes", "declarado": "6/6", "recalculado": "6/6", "estado": "ENGAÑOSO", "nota": "2 no mutan el motor (H-11)"},
+      {"cifra": "manifiesto", "declarado": "102/102", "recalculado": "100/102", "estado": "FALLA", "nota": "ver H-05"}
+    ]
+  },
+  "reproducibilidad": {
+    "script": "scripts/estadistica_rt01.py",
+    "exit_code": 0,
+    "duracion_seg": 65.67,
+    "resultado": "EXACTA en las 10 cifras criticas",
+    "cifras_reproducidas": {
+      "n_expedientes": 4274,
+      "prevalencia_dev": 0.7227,
+      "prevalencia_lista": 0.9092,
+      "fuga_entre_particiones": 0,
+      "AUC_TEST_A": 0.725434,
+      "AUC_TEST_B": 0.841447,
+      "AUC_TEST_FLUJO": 0.928872,
+      "ECE_TEST_FLUJO_antes": 0.284817,
+      "ECE_TEST_FLUJO_despues": 0.015613,
+      "contraste_valor_p": 0.004975,
+      "pav_n_bloques": 8
+    },
+    "observaciones": [
+      "pav_invariante = false: la estructura del PAV NO es invariante al submuestreo (n_bloques_min=5, n_bloques_max=9). Es una limitacion no declarada en LIMITACIONES.md.",
+      "La re-ejecucion reescribio INFORME_PROBABILIDADES_RT01.json y PROBABILIDADES_RT01.parquet con ts_utc nuevo, rompiendo el sello. Declarado en H-05."
+    ]
+  },
+  "no_verificable": [
+    "Intactitud del Excel original mas alla del SHA-256 declarado: no se re-hasheo el .xlsx en esta pasada.",
+    "Contenido de la boveda cifrada: no se abrio.",
+    "Cobertura total de P01 frente a formatos binarios: la prueba excluye scripts/, tests/ y binarios por diseno declarado.",
+    "Comportamiento del ciclo ANTES de las correcciones RT01-05/RT01-06: los artefactos previos fueron sobrescritos; solo se dispone de las cifras citadas en CORRECCIONES_RT01.md, no verificables de forma independiente."
+  ],
+  "declaracion_de_alcance": "El auditor no modifico ningun archivo fuera de 09_AUDITORIA_ADVERSARIAL/, con una excepcion declarada: la re-ejecucion de scripts/estadistica_rt01.py ordenada en el encargo reescribio dos artefactos con ts_utc nuevo, rompiendo el sello (ver H-05). Los valores no cambiaron. No se modifico el Excel ni la boveda."
+}

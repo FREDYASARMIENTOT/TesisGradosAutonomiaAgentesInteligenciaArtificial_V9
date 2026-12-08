@@ -1,0 +1,65 @@
+{
+  "documento": "DIAGNOSTICO_ESCALAMIENTO_RT01",
+  "ts_utc": "2026-12-08T15:47:59.763521+00:00",
+  "pregunta": "¿Por qué escalan expedientes?",
+  "respuesta_corregida": "El escalamiento tiene TRES causas, no una. (a) 389 expedientes (52.07 %) están forzados por el diseño: escenarios cuyo oráculo declara la novedad como NO corregible o como indeterminada (parcial, reincide, E05, E12). (b) 503 escalamientos ocurren en unidades sin docente, donde el dato falta en la fuente. (c) 32.66 % de los escalamientos ocurren CON docente y no se explican por ausencia de datos. Presentar solo la causa (b) era una SOBREINTERPRETACIÓN.",
+  "afirmacion_anterior_refutada": {
+    "afirmacion": "es_consecuencia_de_la_fuente: true (única causa)",
+    "estado": "REFUTADA",
+    "motivo": "Solo el 58,36 % del escalamiento es forzado por diseño y un 39,35 % ocurre CON docente. La afirmación original atribuía a la fuente un fenómeno multicausal.",
+    "detectado_por": "H-01 (reauditoría adversarial)"
+  },
+  "es_defecto_del_ciclo": false,
+  "es_multicausal": true,
+  "evidencia": {
+    "total": 4274,
+    "escalan": 747,
+    "escalan_sin_docente": 503,
+    "escalan_con_docente": 244,
+    "pct_escalan_con_docente": 32.66,
+    "sin_docente_total": 1721,
+    "tasa_escalamiento_sin_docente": 0.292272,
+    "tasa_escalamiento_con_docente": 0.095574,
+    "escalan_por_parcial_reincide": 263,
+    "escalan_por_E05": 1,
+    "escalan_por_E12": 125,
+    "forzados_por_diseno": 389,
+    "pct_forzados_por_diseno": 52.07,
+    "explicados_por_ausencia_de_docente": 350,
+    "sin_explicacion_clasificada": 8
+  },
+  "evidencia_e01": {
+    "n": 836,
+    "escalan": 353,
+    "de_los_que_escalan_sin_docente": 348,
+    "de_los_que_escalan_con_horario_ausente": 24
+  },
+  "por_corregible": [
+    {
+      "corregible": "SIN_DATO",
+      "n": 961,
+      "escalan": 478,
+      "pct": 49.74
+    },
+    {
+      "corregible": "True",
+      "n": 3050,
+      "escalan": 6,
+      "pct": 0.2
+    },
+    {
+      "corregible": "parcial",
+      "n": 153,
+      "escalan": 153,
+      "pct": 100.0
+    },
+    {
+      "corregible": "reincide",
+      "n": 110,
+      "escalan": 110,
+      "pct": 100.0
+    }
+  ],
+  "verificacion": "La tasa de escalamiento es superior entre unidades SIN docente que entre unidades con docente, lo que confirma que la ausencia de datos CONTRIBUYE. Pero la desagregación muestra que NO es la única causa.",
+  "consecuencia_para_el_informe": "El escalamiento se reporta desagregado por causa. La autoridad competente para resolver los casos forzados por diseño se declara NO_VERIFICABLE en lugar de inventarse."
+}

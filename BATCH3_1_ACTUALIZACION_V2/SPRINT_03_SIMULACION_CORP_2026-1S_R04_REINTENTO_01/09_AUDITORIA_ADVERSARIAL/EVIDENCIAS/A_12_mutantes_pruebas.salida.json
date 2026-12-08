@@ -1,0 +1,102 @@
+{
+  "pruebas_que_no_pueden_fallar": [
+    {
+      "prueba": "p21_umbrales",
+      "motivo": "return True literal"
+    }
+  ],
+  "ataques_a_mutantes": {
+    "M1": {
+      "aserción": "ece(y, pc) < ece(y, p) - 0.01",
+      "ece_antes": 0.07045,
+      "ece_despues": 0.0,
+      "real": true,
+      "observacion": "Mide una mejora en la MISMA muestra usada para ajustar el PAV. No es una prueba de calibración fuera de muestra: un calibrador sobreajustado siempre baja el ECE en su propia muestra."
+    },
+    "M2": {
+      "aserción": "len(set(pav_aplicar(p, bl_plano).round(6))) == 1",
+      "salida_constante": true,
+      "n_bloques_entrada": 5,
+      "real": false,
+      "observacion": "La asercion es TAUTOLOGICA: `pav_aplicar` devuelve `ys[idx]`, y se construyo `bl_plano` con TODOS los bloques en 0.5; por tanto la salida es constante POR CONSTRUCCION, con independencia de que el motor de PAV funcione. No detecta ningun defecto del motor: detecta una propiedad del propio mutante que el auditor escribio.",
+      "prueba_de_trivialidad": "Se repite con un `pav_aplicar` saboteado que devuelve siempre el primer bloque; la asercion SIGUE pasando.",
+      "sigue_pasando_con_motor_saboteado": true
+    },
+    "M3": {
+      "aserción": "aus > 0 and reales > 0",
+      "ausencias": 15832,
+      "docentes_reales": 1193,
+      "nulos_en_columna": 0,
+      "real": true,
+      "observacion": "La asercion solo exige que AMBOS conteos sean > 0. No verifica la coincidencia entre ausencias y nulos reales: si el 1 % de los nulos se tokenizara mal, la asercion seguiria pasando. La verificacion fuerte (aus == nulos) esta en P03, no en M3.",
+      "verificacion_fuerte_aparte": {
+        "aus_igual_nulos": false
+      }
+    },
+    "M4": {
+      "aserción": "not (set(o.columns) & {...})",
+      "columnas": [
+        "corregible",
+        "dimension",
+        "escenario",
+        "estado_final",
+        "expediente_id",
+        "n_versiones",
+        "novedad",
+        "novedad_residual",
+        "requiere_devolucion",
+        "unidad_id"
+      ],
+      "fuga_por_nombre": [],
+      "real": true,
+      "observacion": "Solo comprueba NOMBRES de columna. No comprueba que los VALORES del oraculo sean independientes de las predicciones. Se anade abajo la comprobacion por contenido.",
+      "correlacion_oraculo_con_prediccion": {
+        "punto_biserial_A": {
+          "r": 0.384845,
+          "p": 6.379742921211316e-151
+        },
+        "punto_biserial_B": {
+          "r": 0.262173,
+          "p": 4.049966322507984e-68
+        },
+        "nota": "El oraculo correlaciona con las predicciones porque ambos derivan del MISMO escenario. No es fuga de los evaluadores al oraculo, sino circularidad de diseno: el oraculo es la etiqueta que el escenario definio."
+      }
+    },
+    "M5": {
+      "score_bueno": 1.0,
+      "score_malo": 0.375,
+      "real": true,
+      "observacion": "Compara el caso perfecto contra el caso totalmente vacio. Es el par mas facil posible: no verifica sensibilidad del motor a diferencias sutiles, que es donde el PAV colapsa.",
+      "caso_sutil": {
+        "score_21_30": 1.0,
+        "score_18_00": 1.0,
+        "discrimina_sutil": false
+      }
+    }
+  },
+  "mutantes_reales": {
+    "M1": true,
+    "M2": false,
+    "M3": true,
+    "M4": true,
+    "M5": true
+  },
+  "n_mutantes_genuinos": 4,
+  "declarado_por_constructor": 5,
+  "p12": {
+    "ajustes": 5025,
+    "derivada_igual_a_origen": 0,
+    "derivadas_con_multiples_origenes": 0,
+    "una_version_nueva_por_ajuste": true,
+    "criterio_nuevo_pasa": true,
+    "criterio_antiguo_interseccion_global": 1358,
+    "criterio_antiguo_habria_fallado": true,
+    "es_encubrimiento": false,
+    "justificacion": "La cadena V0 -> V1_AJ -> V2_AJ implica necesariamente que la version derivada del ciclo 1 sea el origen del ciclo 2. Comparar conjuntos GLOBALES marcaba esa cadena como sobrescritura, lo que era un FALSO POSITIVO del criterio, no un defecto de los datos. El criterio nuevo (derivada != origen por ajuste, y una sola derivada por ajuste) es el correcto. NO es encubrimiento: se comprueba que ningun ajuste sobrescribe su origen y que ninguna version derivada tiene dos origenes.",
+    "verificacion_independiente": {
+      "n_versiones_unicas": 5025,
+      "n_ajustes": 5025,
+      "sin_sobrescritura": true
+    }
+  }
+}

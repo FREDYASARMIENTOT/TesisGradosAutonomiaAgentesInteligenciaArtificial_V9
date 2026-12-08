@@ -1,0 +1,203 @@
+{
+  "pav": {
+    "n_bloques": 4,
+    "ajuste_unicamente_en": "TRAIN",
+    "bloques": [
+      {
+        "n_obs": 238,
+        "n_eventos": 34.0,
+        "n_no_eventos": 204.0,
+        "p_bloque": 0.14285714285714285,
+        "p_min": 1.0000000000000008e-06,
+        "p_max": 1.0000000000000008e-06,
+        "interpretable": true
+      },
+      {
+        "n_obs": 129,
+        "n_eventos": 72.0,
+        "n_no_eventos": 57.0,
+        "p_bloque": 0.5581395348837209,
+        "p_min": 0.0004611509695326715,
+        "p_max": 0.0004611509695326715,
+        "interpretable": true
+      },
+      {
+        "n_obs": 1003,
+        "n_eventos": 668.0,
+        "n_no_eventos": 335.0,
+        "p_bloque": 0.6660019940179461,
+        "p_min": 0.001729056857770688,
+        "p_max": 0.001996008980044651,
+        "interpretable": true
+      },
+      {
+        "n_obs": 1194,
+        "n_eventos": 1079.0,
+        "n_no_eventos": 115.0,
+        "p_bloque": 0.9036850921273032,
+        "p_min": 0.444168077980849,
+        "p_max": 0.7759907622602041,
+        "interpretable": true
+      }
+    ],
+    "monotona": true,
+    "rangos_disjuntos": true,
+    "invariante_submuestreo": false,
+    "n_bloques_min": 3,
+    "n_bloques_max": 6,
+    "bloques_recalculados": [
+      {
+        "n_obs": 238,
+        "n_eventos": 34.0,
+        "n_no_eventos": 204.0,
+        "p_bloque": 0.14285714285714285,
+        "p_min": 1.0000000000000008e-06,
+        "p_max": 1.0000000000000008e-06,
+        "interpretable": true
+      },
+      {
+        "n_obs": 129,
+        "n_eventos": 72.0,
+        "n_no_eventos": 57.0,
+        "p_bloque": 0.5581395348837209,
+        "p_min": 0.0004611509695326715,
+        "p_max": 0.0004611509695326715,
+        "interpretable": true
+      },
+      {
+        "n_obs": 1003,
+        "n_eventos": 668.0,
+        "n_no_eventos": 335.0,
+        "p_bloque": 0.6660019940179461,
+        "p_min": 0.001729056857770688,
+        "p_max": 0.001996008980044651,
+        "interpretable": true
+      },
+      {
+        "n_obs": 1194,
+        "n_eventos": 1079.0,
+        "n_no_eventos": 115.0,
+        "p_bloque": 0.9036850921273032,
+        "p_min": 0.444168077980849,
+        "p_max": 0.7759907622602041,
+        "interpretable": true
+      }
+    ],
+    "coincide_con_publicado": true
+  },
+  "calibrado_por_particion": {
+    "TRAIN": {
+      "n": 2564,
+      "n_valores_unicos_sin": 8,
+      "n_valores_unicos_con": 4,
+      "ece_sin": 0.382744,
+      "ece_con": 0.0,
+      "brier_sin": 0.362359,
+      "brier_con": 0.151323,
+      "logloss_con": 0.469354,
+      "auc_con": 0.767807,
+      "auc_sin": 0.754551,
+      "solo_4_valores_distintos": true
+    },
+    "VALIDATION": {
+      "n": 641,
+      "n_valores_unicos_sin": 8,
+      "n_valores_unicos_con": 4,
+      "ece_sin": 0.443111,
+      "ece_con": 0.037576,
+      "brier_sin": 0.414488,
+      "brier_con": 0.159418,
+      "logloss_con": 0.488354,
+      "auc_con": 0.741892,
+      "auc_sin": 0.721752,
+      "solo_4_valores_distintos": true
+    },
+    "TEST": {
+      "n": 641,
+      "n_valores_unicos_sin": 8,
+      "n_valores_unicos_con": 4,
+      "ece_sin": 0.409696,
+      "ece_con": 0.017487,
+      "brier_sin": 0.384318,
+      "brier_con": 0.156588,
+      "logloss_con": 0.479515,
+      "auc_con": 0.771422,
+      "auc_sin": 0.752392,
+      "solo_4_valores_distintos": true
+    },
+    "TEST_CIEGO": {
+      "n": 428,
+      "n_valores_unicos_sin": 8,
+      "n_valores_unicos_con": 4,
+      "ece_sin": 0.392802,
+      "ece_con": 0.018334,
+      "brier_sin": 0.39086,
+      "brier_con": 0.164608,
+      "logloss_con": 0.504214,
+      "auc_con": 0.74448,
+      "auc_sin": 0.735279,
+      "solo_4_valores_distintos": true
+    }
+  },
+  "calibrador_trivial_constante": {
+    "prevalencia_TRAIN": 0.722699,
+    "ece_constante_TEST": 0.00819,
+    "brier_constante_TEST": 0.204053,
+    "auc_constante_TEST": 0.5,
+    "ece_pav_TEST": 0.017487,
+    "el_pav_mejora_sobre_constante": false,
+    "nota": "Un calibrador constante trivial alcanza un ECE bajo. Si el ECE del PAV es del mismo orden, la mejora de calibración no es evidencia de nada."
+  },
+  "metricas_TEST_recalculadas": {
+    "auc_sin_calibrar_FLUJO": 0.752392,
+    "auc_calibrado_FLUJO": 0.771422,
+    "brier_calibrado": 0.156588,
+    "logloss_calibrado": 0.479515,
+    "ece_calibrado": 0.017487,
+    "publicado": {
+      "auc_TEST": 0.771422,
+      "brier_TEST": 0.156588,
+      "logloss_TEST": 0.479515,
+      "ece_TEST": 0.017487,
+      "ece_sin_TEST": 0.409696
+    }
+  },
+  "auc_empates": {
+    "auc_sobre_escalera": 0.771422,
+    "auc_sobre_senal_cruda": 0.752392,
+    "delta": 0.01903,
+    "nota": "La escalera PAV es una funcion NO ESTRICTA del score: introduce empates masivos. Si el AUC de TEST publicado es el de la escalera calibrada, esta SUBESTIMADO respecto de la senal cruda."
+  },
+  "h0": {
+    "auc_observado_publicado": 0.752392,
+    "auc_observado_recalculado": 0.752392,
+    "n_vector_nulo": 200,
+    "n_permutaciones_fijadas": 200,
+    "valor_p_publicado": 0.004975,
+    "media_nula_publicada": 0.497394,
+    "criterio": "valor_p < 0.05",
+    "rechaza_H0": true,
+    "valor_p_recalculado": 0.004975,
+    "n_nulos_mayores_o_iguales_que_obs": 0,
+    "valor_p_coincide": false,
+    "media_nula_recalculada": 0.497394,
+    "el_vector_nulo_permite_recalcular": true,
+    "vector_nulo_reproducible_con_semilla": true,
+    "media_nula_reproducida": 0.497394,
+    "maximo_nulo": 0.557276,
+    "criterio_antiguo_maximo_rechazaria": true,
+    "nota_adv_r04_07": "El vector nulo SI permite recalcular el valor-p. El criterio actual usa la distribucion nula completa (no el maximo), de modo que ADV-R04-07 esta efectivamente corregido en el CODIGO; se comprueba abajo si el artefacto publicado conserva el maximo solo como informacion descriptiva."
+  },
+  "acuerdo_recalculado": {
+    "kappa": 0.091002,
+    "acuerdo_observado": 0.512869,
+    "acuerdo_esperado": 0.464101,
+    "n_discrepancias": 2082,
+    "n": 4274,
+    "publicado_kappa": 0.091002,
+    "publicado_acuerdo": 0.512869,
+    "publicado_n": 4274,
+    "A_devuelve_pct": 43.8231,
+    "B_devuelve_pct": 79.0594
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "returncode": 0,
+  "stdout": "{\n  \"n_expedientes\": 4274,\n  \"prevalencia_dev\": 0.7227,\n  \"prevalencia_lista\": 0.9385,\n  \"fuga_entre_particiones\": 0,\n  \"particiones\": {\n    \"TRAIN\": 2564,\n    \"TEST\": 641,\n    \"VALIDATION\": 641,\n    \"TEST_CIEGO\": 428\n  },\n  \"AUC_TEST_A\": 0.732467,\n  \"AUC_TEST_B\": 0.625981,\n  \"AUC_TEST_FLUJO\": 0.771422,\n  \"ECE_TEST_FLUJO_antes\": 0.409696,\n  \"ECE_TEST_FLUJO_despues\": 0.017487,\n  \"ECE_TRAIN_FLUJO_antes\": 0.382744,\n  \"ECE_TRAIN_FLUJO_despues\": 0.0,\n  \"contraste_valor_p\": 0.004975,\n  \"contraste_rechaza_H0\": true,\n  \"pav_invariante\": false,\n  \"pav_n_bloques\": 4\n}\n",
+  "stderr_tail": "",
+  "arbol_temporal": "C:\\Users\\FREDYA~1.SAR\\AppData\\Local\\Temp\\audit_rt01_09nygdia",
+  "comparacion_metricas": {
+    "A": {
+      "AUC_TEST": {
+        "publicado": 0.732467,
+        "reproducido": 0.732467,
+        "coincide": true
+      },
+      "AUC_TEST_IC95": {
+        "publicado": [
+          0.700637,
+          0.764397
+        ],
+        "reproducido": [
+          0.700637,
+          0.764397
+        ],
+        "coincide": true
+      },
+      "AUC_TRAIN": {
+        "publicado": 0.731594,
+        "reproducido": 0.731594,
+        "coincide": true
+      },
+      "ECE_TEST_sin": {
+        "publicado": 0.401794,
+        "reproducido": 0.401794,
+        "coincide": true
+      },
+      "ECE_TEST_con": {
+        "publicado": 0.008174,
+        "reproducido": 0.008174,
+        "coincide": true
+      },
+      "ECE_TRAIN_sin": {
+        "publicado": 0.372855,
+        "reproducido": 0.372855,
+        "coincide": true
+      },
+      "ECE_TRAIN_con": {
+        "publicado": 0.0,
+        "reproducido": 0.0,
+        "coincide": true
+      },
+      "Brier_TEST": {
+        "publicado": 0.167778,
+        "reproducido": 0.167778,
+        "coincide": true
+      },
+      "LogLoss_TEST": {
+        "publicado": 0.499795,
+        "reproducido": 0.499795,
+        "coincide": true
+      },
+      "n_TEST": {
+        "publicado": 641,
+        "reproducido": 641,
+        "coincide": true
+      }
+    },
+    "B": {
+      "AUC_TEST": {
+        "publicado": 0.625981,
+        "reproducido": 0.625981,
+        "coincide": true
+      },
+      "AUC_TEST_IC95": {
+        "publicado": [
+          0.587341,
+          0.662685
+        ],
+        "reproducido": [
+          0.587341,
+          0.662685
+        ],
+        "coincide": true
+      },
+      "AUC_TRAIN": {
+        "publicado": 0.632137,
+        "reproducido": 0.632137,
+        "coincide": true
+      },
+      "ECE_TEST_sin": {
+        "publicado": 0.102587,
+        "reproducido": 0.102587,
+        "coincide": true
+      },
+      "ECE_TEST_con": {
+        "publicado": 0.02385,
+        "reproducido": 0.02385,
+        "coincide": true
+      },
+      "ECE_TRAIN_sin": {
+        "publicado": 0.106095,
+        "reproducido": 0.106095,
+        "coincide": true
+      },
+      "ECE_TRAIN_con": {
+        "publicado": 0.0,
+        "reproducido": 0.0,
+        "coincide": true
+      },
+      "Brier_TEST": {
+        "publicado": 0.187835,
+        "reproducido": 0.187835,
+        "coincide": true
+      },
+      "LogLoss_TEST": {
+        "publicado": 0.561612,
+        "reproducido": 0.561612,
+        "coincide": true
+      },
+      "n_TEST": {
+        "publicado": 641,
+        "reproducido": 641,
+        "coincide": true
+      }
+    },
+    "FLUJO": {
+      "AUC_TEST": {
+        "publicado": 0.771422,
+        "reproducido": 0.771422,
+        "coincide": true
+      },
+      "AUC_TEST_IC95": {
+        "publicado": [
+          0.735231,
+          0.807143
+        ],
+        "reproducido": [
+          0.735231,
+          0.807143
+        ],
+        "coincide": true
+      },
+      "AUC_TRAIN": {
+        "publicado": 0.767807,
+        "reproducido": 0.767807,
+        "coincide": true
+      },
+      "ECE_TEST_sin": {
+        "publicado": 0.409696,
+        "reproducido": 0.409696,
+        "coincide": true
+      },
+      "ECE_TEST_con": {
+        "publicado": 0.017487,
+        "reproducido": 0.017487,
+        "coincide": true
+      },
+      "ECE_TRAIN_sin": {
+        "publicado": 0.382744,
+        "reproducido": 0.382744,
+        "coincide": true
+      },
+      "ECE_TRAIN_con": {
+        "publicado": 0.0,
+        "reproducido": 0.0,
+        "coincide": true
+      },
+      "Brier_TEST": {
+        "publicado": 0.156588,
+        "reproducido": 0.156588,
+        "coincide": true
+      },
+      "LogLoss_TEST": {
+        "publicado": 0.479515,
+        "reproducido": 0.479515,
+        "coincide": true
+      },
+      "n_TEST": {
+        "publicado": 641,
+        "reproducido": 641,
+        "coincide": true
+      }
+    }
+  },
+  "cifras_declaradas": {
+    "AUC_TEST_A": 0.7325,
+    "AUC_TEST_B": 0.626,
+    "AUC_TEST_FLUJO": 0.7714,
+    "AUC_TEST_FLUJO_IC95": [
+      0.7352,
+      0.8071
+    ],
+    "ECE_TEST_FLUJO_sin": 0.4097,
+    "ECE_TEST_FLUJO_con": 0.0175,
+    "ECE_TRAIN_FLUJO_sin": 0.3827,
+    "ECE_TRAIN_FLUJO_con": 0.0,
+    "valor_p": 0.004975,
+    "_contraste_publicado": {
+      "auc_observado": 0.752392,
+      "valor_p": 0.004975,
+      "rechaza_H0": true
+    },
+    "_contraste_reproducido": {
+      "auc_observado": 0.752392,
+      "valor_p": 0.004975,
+      "rechaza_H0": true
+    }
+  },
+  "contraste_h0_vector_publicado_n": 200,
+  "contraste_h0_vector_reproducido_n": 200,
+  "hash_parquet_publicado": "f6760277b2b9db9780384d298621cfc787b523e4e84e89e3a3947e9c3afcd99d",
+  "hash_parquet_reproducido": "f6760277b2b9db9780384d298621cfc787b523e4e84e89e3a3947e9c3afcd99d",
+  "estado": "OK"
+}

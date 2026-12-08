@@ -1,0 +1,98 @@
+{
+  "documento": "COMPARACION_FLUJOS_RT01",
+  "ts_utc": "2026-12-08T15:49:00.829258+00:00",
+  "condiciones_controladas": {
+    "mismas_unidades": true,
+    "misma_evidencia_sintetica": true,
+    "misma_referencia": "Y_ORACULO_SINTETICO_R04",
+    "n_unidades": 4274
+  },
+  "flujos": {
+    "A_HUMANO_SIMULADO": {
+      "n": 4274,
+      "auc": 0.736414,
+      "brier": 0.348816,
+      "ece": 0.368203,
+      "sensibilidad": 0.508903,
+      "especificidad": 0.857384,
+      "precision": 0.902929,
+      "recall": 0.508903,
+      "f1": 0.650932,
+      "matriz_confusion": [
+        [
+          1016,
+          169
+        ],
+        [
+          1517,
+          1572
+        ]
+      ]
+    },
+    "B_AGENTICO": {
+      "n": 4274,
+      "auc": 0.696288,
+      "brier": 0.238715,
+      "ece": 0.22802,
+      "sensibilidad": 0.558757,
+      "especificidad": 0.833755,
+      "precision": 0.897556,
+      "recall": 0.558757,
+      "f1": 0.688747,
+      "matriz_confusion": [
+        [
+          988,
+          197
+        ],
+        [
+          1363,
+          1726
+        ]
+      ]
+    },
+    "C_HIBRIDO": {
+      "n": 4274,
+      "auc": 0.885644,
+      "brier": 0.176216,
+      "ece": 0.222529,
+      "sensibilidad": 0.555843,
+      "especificidad": 0.904641,
+      "precision": 0.938251,
+      "recall": 0.555843,
+      "f1": 0.698109,
+      "matriz_confusion": [
+        [
+          1072,
+          113
+        ],
+        [
+          1372,
+          1717
+        ]
+      ]
+    },
+    "D_MULTIAGENTE": {
+      "n": 4274,
+      "auc": 0.924866,
+      "brier": 0.103505,
+      "ece": 0.168638,
+      "sensibilidad": 0.956944,
+      "especificidad": 0.571308,
+      "precision": 0.853349,
+      "recall": 0.956944,
+      "f1": 0.902182,
+      "matriz_confusion": [
+        [
+          677,
+          508
+        ],
+        [
+          133,
+          2956
+        ]
+      ]
+    }
+  },
+  "advertencia": "El flujo humano es una SIMULACIÓN DE ROLES, no evaluación humana real. No se declara ganador sin evidencia: las diferencias se reportan con su tamaño y su incertidumbre.",
+  "declaracion": "No se declara superioridad de ningún flujo. Los cuatro se evalúan bajo condiciones sintéticas comunes y las diferencias observadas son descriptivas."
+}

@@ -1,0 +1,124 @@
+===== R2_ciclo.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_ciclo.py", line 4, in <module>
+    from actores_rt01 import RUBRICA_A, RUBRICA_B, evaluar_A, evaluar_B, evidencias_de, PERFIL_COORDINADOR
+ModuleNotFoundError: No module named 'actores_rt01'
+===== R2_contradiccion.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_contradiccion.py", line 11, in <module>
+    rf=pd.DataFrame(jl(D05/"RESULTADOS_FINALES.jsonl"))
+                    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_contradiccion.py", line 5, in jl
+    with open(p,encoding="utf-8") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '..\\05_EJECUCIONES\\RESULTADOS_FINALES.jsonl'
+===== R2_e05.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_e05.py", line 4, in <module>
+    from workflow_rt01 import consolidar
+ModuleNotFoundError: No module named 'workflow_rt01'
+===== R2_e05b.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_e05b.py", line 3, in <module>
+    from actores_rt01 import evaluar_A, evaluar_B, evidencias_de
+ModuleNotFoundError: No module named 'actores_rt01'
+===== R2_escal_final.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_escal_final.py", line 10, in <module>
+    rf=pd.DataFrame(jl(Path("..")/"05_EJECUCIONES"/"RESULTADOS_FINALES.jsonl"))
+                    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_escal_final.py", line 5, in jl
+    with open(p,encoding="utf-8") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '..\\05_EJECUCIONES\\RESULTADOS_FINALES.jsonl'
+===== R2_escal2.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_escal2.py", line 10, in <module>
+    rf=pd.DataFrame(jl(Path("..")/"05_EJECUCIONES"/"RESULTADOS_FINALES.jsonl"))
+                    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_escal2.py", line 5, in jl
+    with open(p,encoding="utf-8") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '..\\05_EJECUCIONES\\RESULTADOS_FINALES.jsonl'
+===== R2_h0.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_h0.py", line 4, in <module>
+    from estadistica_rt01 import auc, contraste_permutacion, pav_ajustar, pav_aplicar, evaluar_calibracion
+ModuleNotFoundError: No module named 'estadistica_rt01'
+===== R2_m2_sabotaje.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_m2_sabotaje.py", line 3, in <module>
+    import estadistica_rt01 as E
+ModuleNotFoundError: No module named 'estadistica_rt01'
+===== R2_m6.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_m6.py", line 3, in <module>
+    import actores_rt01 as A
+ModuleNotFoundError: No module named 'actores_rt01'
+===== R2_m6corpus.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_m6corpus.py", line 10, in <module>
+    ea=pd.DataFrame(jl(Path("..")/"05_EJECUCIONES"/"EVALUACIONES_A.jsonl"))
+                    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_m6corpus.py", line 5, in jl
+    with open(p,encoding="utf-8") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '..\\05_EJECUCIONES\\EVALUACIONES_A.jsonl'
+===== R2_manifiesto.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_manifiesto.py", line 4, in <module>
+    m=json.loads((RT/"08_REGISTROS"/"MANIFIESTOS"/"MANIFIESTO_INTEGRIDAD_RT01.json").read_text(encoding="utf-8"))
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 792, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Proyectos\\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\\BATCH3_1_ACTUALIZACION_V2\\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\\09_AUDITORIA_ADVERSARIAL\\EVIDENCIAS\\08_REGISTROS\\MANIFIESTOS\\MANIFIESTO_INTEGRIDAD_RT01.json'
+===== R2_manifiesto2.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_manifiesto2.py", line 4, in <module>
+    m=json.loads((RT/"08_REGISTROS"/"MANIFIESTOS"/"MANIFIESTO_INTEGRIDAD_RT01.json").read_text(encoding="utf-8"))
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 792, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Proyectos\\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\\BATCH3_1_ACTUALIZACION_V2\\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\\09_AUDITORIA_ADVERSARIAL\\EVIDENCIAS\\08_REGISTROS\\MANIFIESTOS\\MANIFIESTO_INTEGRIDAD_RT01.json'
+===== R2_pav_colapso.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_pav_colapso.py", line 4, in <module>
+    from estadistica_rt01 import pav_ajustar, pav_aplicar, evaluar_calibracion, auc, ece, brier
+ModuleNotFoundError: No module named 'estadistica_rt01'
+===== R2_pav_defectos.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_pav_defectos.py", line 3, in <module>
+    from estadistica_rt01 import pav_ajustar, pav_aplicar, evaluar_calibracion, auc, ece
+ModuleNotFoundError: No module named 'estadistica_rt01'
+===== R2_pruebas_vacuas.py =====
+=== P03 depende de un veredicto AUTODECLARADO en INVENTARIO ===
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_pruebas_vacuas.py", line 5, in <module>
+    inv=json.loads(open("../01_FUENTE_SEUDONIMIZADA/INVENTARIO_2026_1S.json",encoding="utf-8").read())
+                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../01_FUENTE_SEUDONIMIZADA/INVENTARIO_2026_1S.json'
+===== R2_sensibilidad.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_sensibilidad.py", line 4, in <module>
+    import actores_rt01 as A
+ModuleNotFoundError: No module named 'actores_rt01'
+===== R2_tesis.py =====
+Traceback (most recent call last):
+  File "D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01\09_AUDITORIA_ADVERSARIAL\EVIDENCIAS\R2_tesis.py", line 3, in <module>
+    c=json.loads((Path("06_ESTADISTICA")/"corp"/"CORP_RT01.json").read_text(encoding="utf-8"))
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 792, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '06_ESTADISTICA\\corp\\CORP_RT01.json'

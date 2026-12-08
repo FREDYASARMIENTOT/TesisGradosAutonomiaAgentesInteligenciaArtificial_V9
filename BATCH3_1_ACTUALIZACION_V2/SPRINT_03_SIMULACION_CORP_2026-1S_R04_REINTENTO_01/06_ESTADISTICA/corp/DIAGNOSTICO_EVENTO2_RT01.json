@@ -1,0 +1,64 @@
+{
+  "documento": "DIAGNOSTICO_EVENTO2_RT01",
+  "ts_utc": "2026-12-08T15:51:46.391519+00:00",
+  "evento": "Y_OFERTA_LISTA_PARA_PUBLICACION",
+  "version_anterior_refutada": {
+    "afirmacion": "es_resultado_negativo_genuino: true",
+    "auc_publicado": 0.5,
+    "estado": "REFUTADA_Y_RETIRADA",
+    "motivo": "El AUC de 0.5000 era un ARTEFACTO: la escalera PAV colapsaba a un solo bloque, la salida quedaba constante y el AUC caía a 0.5 por EMPATE TOTAL. No era falta de discriminación.",
+    "detectado_por": "ADV-RT01-03 (auditoría adversarial)"
+  },
+  "resultado_corregido": {
+    "auc_test_flujo": 0.515601,
+    "auc_test_ciego_flujo": 0.495477,
+    "ece_test_flujo": 0.019419,
+    "ece_sin_calibrar_test": 0.536529,
+    "ic95_test": [
+      0.459905,
+      0.564067
+    ],
+    "ic95_contiene_azar": true,
+    "interpretacion": "Con la calibración aplicada correctamente y el AUC medido sobre la señal de referencia, el Evento 2 NO puede distinguirse del azar: su IC95 CONTIENE 0,5. No se declara discriminación demostrada.",
+    "comparacion_con_evento_1": "El Evento 1 alcanza AUC 0.928872 con IC95 muy por encima de 0,5, y el Evento 2 queda indistinguible del azar. La diferencia confirma que la publicabilidad final NO es predecible desde la evaluación inicial."
+  },
+  "explicacion_estructural": "La publicabilidad final depende del RESULTADO DEL CICLO DE CORRECCIÓN, no solo de la DETECCIÓN INICIAL. El evento sólo es falso cuando el coordinador no logra corregir. La señal del evaluador inicial mide detección, de modo que su capacidad de anticipar el desenlace del ciclo es limitada —no nula, pero modesta.",
+  "evidencia": {
+    "correlacion_p_dev_con_devolucion": 0.607886,
+    "correlacion_p_dev_con_publicabilidad": -0.079583,
+    "por_corregible": [
+      {
+        "corregible": "SIN_DATO",
+        "n": 961,
+        "novedad_residual": 125,
+        "y_lista": 836,
+        "p_dev_FLUJO_media": 0.08126728454942148
+      },
+      {
+        "corregible": "True",
+        "n": 3050,
+        "novedad_residual": 0,
+        "y_lista": 3050,
+        "p_dev_FLUJO_media": 0.5963820337074004
+      },
+      {
+        "corregible": "parcial",
+        "n": 153,
+        "novedad_residual": 153,
+        "y_lista": 0,
+        "p_dev_FLUJO_media": 0.999543379769828
+      },
+      {
+        "corregible": "reincide",
+        "n": 110,
+        "novedad_residual": 110,
+        "y_lista": 0,
+        "p_dev_FLUJO_media": 0.2145728347208684
+      }
+    ]
+  },
+  "por_que_no_se_optimiza": "Elevar el AUC del Evento 2 exigiría usar información del ciclo de corrección como predictor —que el evaluador inicial no posee— o redefinir el evento. Ambas opciones manipularían el experimento para obtener una métrica favorable. La regla de honestidad lo prohíbe.",
+  "consecuencia_metodologica": "Se reportan POR SEPARADO la calibración y la discriminación de cada evento. El Evento 2 se calibra bien (ECE 0.38 -> 0.02) pero discrimina poco (~0.58). Calibrar NO crea discriminación.",
+  "leccion_registrada": "Un AUC de exactamente 0.5000 en TODAS las particiones y TODOS los roles es una SEÑAL DE ALARMA, no un hallazgo: debe disparar la comprobación de si la señal tiene varianza. La prueba M2 lo detecta automáticamente.",
+  "estado": "CORREGIDO_Y_REDECLARADO"
+}

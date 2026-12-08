@@ -1,0 +1,267 @@
+{
+  "documento": "ACUERDO_RT01",
+  "ts_utc": "2026-12-08T15:49:00.829258+00:00",
+  "n_par_evaluado": 4274,
+  "acuerdo_A_B": {
+    "n": 4274,
+    "matriz_confusion": [
+      [
+        672,
+        1729
+      ],
+      [
+        568,
+        1305
+      ]
+    ],
+    "cohen_kappa": -0.021882,
+    "kappa_ponderada_lineal": -0.021882,
+    "acuerdo_observado": 0.462564,
+    "acuerdo_esperado": 0.474073,
+    "n_discrepancias": 2297,
+    "porcentaje_discrepancia": 0.537436,
+    "interpretacion": "La divergencia es una variable experimental. NO se fuerza ninguna cuota de desacuerdo ni se ajustan umbrales para alterar el kappa."
+  },
+  "umbrales": {
+    "A_devolucion": 0.45,
+    "B_devolucion": 0.55
+  },
+  "divergencia_por_escenario": {
+    "E01_SIN_NOVEDAD": {
+      "n": 836,
+      "acuerdo": 0.589713,
+      "devuelve_A_pct": 0.045455,
+      "devuelve_B_pct": 0.422249,
+      "solo_A": 14,
+      "solo_B": 329,
+      "ambos": 24,
+      "ninguno": 469,
+      "dimension": "nan"
+    },
+    "E02_NOVEDAD_ACADEMICA": {
+      "n": 414,
+      "acuerdo": 0.359903,
+      "devuelve_A_pct": 1.0,
+      "devuelve_B_pct": 0.359903,
+      "solo_A": 265,
+      "solo_B": 0,
+      "ambos": 149,
+      "ninguno": 0,
+      "dimension": "academica"
+    },
+    "E03_NOVEDAD_OPERATIVA": {
+      "n": 426,
+      "acuerdo": 0.046948,
+      "devuelve_A_pct": 0.046948,
+      "devuelve_B_pct": 1.0,
+      "solo_A": 0,
+      "solo_B": 406,
+      "ambos": 20,
+      "ninguno": 0,
+      "dimension": "operativa"
+    },
+    "E04_NOVEDAD_SIMULTANEA": {
+      "n": 349,
+      "acuerdo": 1.0,
+      "devuelve_A_pct": 1.0,
+      "devuelve_B_pct": 1.0,
+      "solo_A": 0,
+      "solo_B": 0,
+      "ambos": 349,
+      "ninguno": 0,
+      "dimension": "ambas"
+    },
+    "E05_INFORMACION_INCOMPLETA": {
+      "n": 275,
+      "acuerdo": 0.44,
+      "devuelve_A_pct": 1.0,
+      "devuelve_B_pct": 0.44,
+      "solo_A": 154,
+      "solo_B": 0,
+      "ambos": 121,
+      "ninguno": 0,
+      "dimension": "academica"
+    },
+    "E06_INFORMACION_CONTRADICTORIA": {
+      "n": 322,
+      "acuerdo": 1.0,
+      "devuelve_A_pct": 1.0,
+      "devuelve_B_pct": 1.0,
+      "solo_A": 0,
+      "solo_B": 0,
+      "ambos": 322,
+      "ninguno": 0,
+      "dimension": "ambas"
+    },
+    "E07_NOVEDAD_HORARIO_GRUPO": {
+      "n": 275,
+      "acuerdo": 0.032727,
+      "devuelve_A_pct": 0.032727,
+      "devuelve_B_pct": 1.0,
+      "solo_A": 0,
+      "solo_B": 266,
+      "ambos": 9,
+      "ninguno": 0,
+      "dimension": "operativa"
+    },
+    "E08_INCONSISTENCIA_DOCENTE": {
+      "n": 277,
+      "acuerdo": 0.043321,
+      "devuelve_A_pct": 0.043321,
+      "devuelve_B_pct": 1.0,
+      "solo_A": 0,
+      "solo_B": 265,
+      "ambos": 12,
+      "ninguno": 0,
+      "dimension": "operativa"
+    },
+    "E09_DIFERENCIA_VERSION": {
+      "n": 224,
+      "acuerdo": 0.633929,
+      "devuelve_A_pct": 0.026786,
+      "devuelve_B_pct": 0.392857,
+      "solo_A": 0,
+      "solo_B": 82,
+      "ambos": 6,
+      "ninguno": 136,
+      "dimension": "academica"
+    },
+    "E10_CAMBIO_POST_CIERRE": {
+      "n": 183,
+      "acuerdo": 0.398907,
+      "devuelve_A_pct": 0.043716,
+      "devuelve_B_pct": 0.644809,
+      "solo_A": 0,
+      "solo_B": 110,
+      "ambos": 8,
+      "ninguno": 65,
+      "dimension": "operativa"
+    },
+    "E11_AFECTA_INSCRIPCION": {
+      "n": 158,
+      "acuerdo": 0.044304,
+      "devuelve_A_pct": 0.044304,
+      "devuelve_B_pct": 1.0,
+      "solo_A": 0,
+      "solo_B": 151,
+      "ambos": 7,
+      "ninguno": 0,
+      "dimension": "operativa"
+    },
+    "E12_CASO_LIMITROFE": {
+      "n": 125,
+      "acuerdo": 0.44,
+      "devuelve_A_pct": 1.0,
+      "devuelve_B_pct": 0.44,
+      "solo_A": 70,
+      "solo_B": 0,
+      "ambos": 55,
+      "ninguno": 0,
+      "dimension": "indeterminada"
+    },
+    "E13_ASIMETRICO": {
+      "n": 147,
+      "acuerdo": 0.469388,
+      "devuelve_A_pct": 0.897959,
+      "devuelve_B_pct": 0.544218,
+      "solo_A": 65,
+      "solo_B": 13,
+      "ambos": 67,
+      "ninguno": 2,
+      "dimension": "operativa_sutil"
+    },
+    "E14_CORRECCION_PARCIAL": {
+      "n": 153,
+      "acuerdo": 1.0,
+      "devuelve_A_pct": 1.0,
+      "devuelve_B_pct": 1.0,
+      "solo_A": 0,
+      "solo_B": 0,
+      "ambos": 153,
+      "ninguno": 0,
+      "dimension": "ambas"
+    },
+    "E15_REINCIDENCIA": {
+      "n": 110,
+      "acuerdo": 0.027273,
+      "devuelve_A_pct": 0.027273,
+      "devuelve_B_pct": 1.0,
+      "solo_A": 0,
+      "solo_B": 107,
+      "ambos": 3,
+      "ninguno": 0,
+      "dimension": "operativa"
+    }
+  },
+  "divergencia_por_dimension": {
+    "academica": {
+      "n": 913,
+      "acuerdo": 0.45126,
+      "devuelve_A_pct": 0.761227,
+      "devuelve_B_pct": 0.392114,
+      "solo_A": 419,
+      "solo_B": 82
+    },
+    "ambas": {
+      "n": 824,
+      "acuerdo": 1.0,
+      "devuelve_A_pct": 1.0,
+      "devuelve_B_pct": 1.0,
+      "solo_A": 0,
+      "solo_B": 0
+    },
+    "indeterminada": {
+      "n": 125,
+      "acuerdo": 0.44,
+      "devuelve_A_pct": 1.0,
+      "devuelve_B_pct": 0.44,
+      "solo_A": 70,
+      "solo_B": 0
+    },
+    "nan": {
+      "n": 836,
+      "acuerdo": 0.589713,
+      "devuelve_A_pct": 0.045455,
+      "devuelve_B_pct": 0.422249,
+      "solo_A": 14,
+      "solo_B": 329
+    },
+    "operativa": {
+      "n": 1429,
+      "acuerdo": 0.086774,
+      "devuelve_A_pct": 0.041288,
+      "devuelve_B_pct": 0.954514,
+      "solo_A": 0,
+      "solo_B": 1305
+    },
+    "operativa_sutil": {
+      "n": 147,
+      "acuerdo": 0.469388,
+      "devuelve_A_pct": 0.897959,
+      "devuelve_B_pct": 0.544218,
+      "solo_A": 65,
+      "solo_B": 13
+    }
+  },
+  "contra_oraculo": {
+    "A": {
+      "falsos_positivos": 169,
+      "falsos_negativos": 1385,
+      "sensibilidad": 0.551635,
+      "especificidad": 0.857384
+    },
+    "B": {
+      "falsos_positivos": 496,
+      "falsos_negativos": 551,
+      "sensibilidad": 0.821625,
+      "especificidad": 0.581435
+    },
+    "FLUJO": {
+      "falsos_positivos": 580,
+      "falsos_negativos": 67,
+      "sensibilidad": 0.97831,
+      "especificidad": 0.510549
+    }
+  },
+  "advertencia": "El oráculo es una referencia SINTÉTICA. Los falsos positivos y negativos se miden contra él, no contra verdad institucional."
+}

@@ -1,0 +1,27 @@
+{
+  "actor_id": "EVALUADOR_A_SECRETARIA_ACADEMICA",
+  "perspectiva": "coherencia académica e integridad de la propuesta",
+  "umbral_devolucion": 0.45,
+  "umbral_aprobacion": 0.7,
+  "banda_incertidumbre": [
+    0.45,
+    0.7
+  ],
+  "penalizacion_falso_positivo": 1.2,
+  "penalizacion_falso_negativo": 1.0,
+  "sensibilidad_por_dimension": {
+    "academica": 0.95,
+    "operativa": 0.55,
+    "ambas": 0.85,
+    "indeterminada": 0.4,
+    "operativa_sutil": 0.3
+  },
+  "modelo": "DeepSeek-V4.1-Flash",
+  "temperatura": 0.0,
+  "semilla": 20260104,
+  "ciego_a": [
+    "decisión del evaluador B",
+    "referencia del oráculo",
+    "probabilidades del flujo agéntico"
+  ]
+}

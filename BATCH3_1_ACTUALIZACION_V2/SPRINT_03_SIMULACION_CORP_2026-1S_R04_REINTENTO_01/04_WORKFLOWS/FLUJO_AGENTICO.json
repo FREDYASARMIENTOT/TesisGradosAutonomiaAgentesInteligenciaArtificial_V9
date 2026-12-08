@@ -1,0 +1,10 @@
+{
+  "id": "B",
+  "nombre": "AGÉNTICO",
+  "componentes": [
+    "roles F1-F5",
+    "coordinador agéntico log-odds"
+  ],
+  "salida": "probabilidad y trazabilidad por unidad",
+  "ts_utc": "2026-12-08T15:47:12.479239+00:00"
+}

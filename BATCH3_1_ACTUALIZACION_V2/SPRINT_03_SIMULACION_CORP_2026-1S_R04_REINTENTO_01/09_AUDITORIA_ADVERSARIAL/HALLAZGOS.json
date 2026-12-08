@@ -1,0 +1,357 @@
+{
+  "documento": "HALLAZGOS_AUDITORIA_ADVERSARIAL_R04_REINTENTO01",
+  "agente": "AGENTE_ADVERSARIAL_R04_REINTENTO",
+  "ronda": "SPRINT_03_SIMULACION_CORP_2026-1S_R04_REINTENTO_01",
+  "ts_utc": "2026-12-08T14:40:00+00:00",
+  "idioma": "es-CO",
+  "politica": "DSH-ES-GLOBAL-001",
+  "veredicto": "BLOQUEA",
+  "resumen": {
+    "n_hallazgos": 17,
+    "por_severidad": {
+      "CRITICA": 4,
+      "ALTA": 6,
+      "MEDIA": 5,
+      "BAJA": 2
+    },
+    "controles_que_resistieron": [
+      "PII sin fugas (barrido independiente de 83 archivos, 17 binarios)",
+      "Seudonimizacion de ausencia correcta (15832 = nulos reales)",
+      "Overlay marcado y Excel original intacto (SHA-256 verificado)",
+      "Fuga entre particiones y entre versiones = 0 (triple verificacion)",
+      "Reproducibilidad bit a bit (hash de parquet identico)",
+      "Conteos declarados exactos (7/7)",
+      "P12 correccion legitima, no encubrimiento",
+      "ADV-R04-07 realmente corregido (valor-p recalculado desde vector nulo)"
+    ],
+    "declaraciones_refutadas": [
+      "5/5 mutantes detectados por asercion -> son 4 genuinos (M2 es tautologico)",
+      "La calibracion generaliza fuera de muestra -> el ECE no supera a una constante trivial",
+      "Evento 2 con AUC 0,5000 es resultado negativo genuino -> es un artefacto de calibracion degenerada",
+      "La divergencia coincide con sensibilidad_por_dimension -> esa sensibilidad es codigo muerto"
+    ]
+  },
+  "hallazgos": [
+    {
+      "codigo": "ADV-RT01-01",
+      "severidad": "CRITICA",
+      "componente_afectado": "scripts/actores_rt01.py",
+      "descripcion": "El informe presenta la tabla sensibilidad_por_dimension (A academica 0,95/operativa 0,55; B academica 0,50/operativa 0,95) como la prediccion falsable central y afirma que la asimetria observada coincide exactamente con ella. Esa sensibilidad NUNCA se evalua: evaluar_A y evaluar_B no la leen, ni leen el escenario ni el umbral. La funcion tiene firma evaluar_A(ev: dict) -> dict, sin parametro de escenario.",
+      "evidencia": "Inyeccion AST/inspect sobre el codigo: sensibilidad_usada_en_evaluar_A=false, sensibilidad_usada_en_evaluar_B=false, escenario_usado_en_evaluar_A=false, umbral_usado_en_evaluar_A=false. Barrido del umbral de A de 0,30 a 0,70 (9 valores) devuelve kappa=0,091002 IDENTICO en los 9 casos, porque p_dev_A solo toma 3 valores (0,0 · 0,2 · 0,75). La divergencia real proviene de que cada rubrica consulta CAMPOS DE EVIDENCIA distintos (A: creditos/hora_min; B: n_docentes/capacidad_max).",
+      "ruta_ubicacion": "scripts/actores_rt01.py:71-74 y :112-115 (declaracion) · scripts/actores_rt01.py:168-277 (funciones que no las leen)",
+      "riesgo_metodologico": "El capitulo de validez de constructo de la tesis se apoya en una prediccion que el motor no implementa. Un jurado que solicite la traza 'sensibilidad declarada -> decision' no la encontrara. El resultado puede ser correcto por otras razones, pero la evidencia citada no lo sostiene.",
+      "ejemplo_reproducible": "python -c \"import sys; sys.path.insert(0,'scripts'); from actores_rt01 import evaluar_A, evidencias_de; import inspect; print('sensibilidad_por_dimension' in inspect.getsource(evaluar_A))\" -> imprime False",
+      "correccion_exigida": "O bien (a) implementar la sensibilidad como factor real en el calculo del score de cada rubrica, o bien (b) eliminar la tabla del informe y reformular la prediccion como 'campos de evidencia disjuntos por rol', que es lo que el codigo efectivamente hace.",
+      "prueba_de_aceptacion": "El informe no puede afirmar correspondencia con sensibilidad_por_dimension mientras el barrido del umbral de A (0,30 a 0,70) siga devolviendo kappa identico. Si se opta por (b), la afirmacion de coincidencia con las sensibilidades debe desaparecer de INFORME_CORP_COMPLETO.md seccion 8 y de COMPARACION_EVALUADORES.md seccion 3.2.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-02",
+      "severidad": "CRITICA",
+      "componente_afectado": "scripts/estadistica_rt01.py (corp_evento, pav_ajustar, pav_aplicar)",
+      "descripcion": "El titular 'ECE TEST 0,4097 -> 0,0175' se presenta como prueba de que la calibracion generaliza fuera de muestra. Un calibrador CONSTANTE que predice la prevalencia de TRAIN (0,722699) para todo TEST alcanza un ECE de 0,008190, es decir MENOS DE LA MITAD que el PAV. El ECE bajo no acredita calibracion cuando la prevalencia es 0,72 y la escalera produce solo 4 valores discretos.",
+      "evidencia": "Recalculo independiente sobre PROBABILIDADES_RT01.parquet: ECE crudo TEST=0,409696; ECE PAV TEST=0,017487; ECE constante trivial TEST=0,008190. El PAV SI mejora el Brier (0,156588 frente a 0,204053 de la constante), pero el ECE del PAV es 2,1 veces el de la constante.",
+      "ruta_ubicacion": "06_ESTADISTICA/calibracion/CALIBRACION_RT01.json · scripts/estadistica_rt01.py:405-426 · 10_INFORMES/INFORME_CORP_COMPLETO.md:99-100",
+      "riesgo_metodologico": "El ECE esta premiando la granularidad de la escalera, no su calibracion. Con prevalencia alta, predecir cerca de la media acierta mucho sin discriminar nada. El informe usa el ECE como 'condicion de exito CORP' (seccion 12.5) sin este contraste de linea base.",
+      "ejemplo_reproducible": "python 09_AUDITORIA_ADVERSARIAL/EVIDENCIAS/A_10_pav_h0.py -> campo 'calibrador_trivial_constante' con ece_constante_TEST=0.00819 y 'el_pav_mejora_sobre_constante': false",
+      "correccion_exigida": "Reportar el ECE de la constante trivial como linea base obligatoria junto a cada ECE calibrado, y anadir el Brier Skill Score frente a esa base. Bajo esa vara el PAV si gana en Brier, pero debe declararse por Brier, no por ECE.",
+      "prueba_de_aceptacion": "Todo ECE calibrado publicado viene acompanado del ECE de la constante y de la afirmacion explicita de si lo supera.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-03",
+      "severidad": "CRITICA",
+      "componente_afectado": "06_ESTADISTICA/corp/CORP_RT01.json (evento_2_lista_publicacion) · 10_INFORMES/INFORME_CORP_COMPLETO.md seccion 6",
+      "descripcion": "El informe declara AUC=0,5000 exacto en las 4 particiones y 3 roles, y lo interpreta como 'discriminacion nula ... resultado negativo genuino'. El 0,5000 no mide la senal: mide el colapso del calibrador PAV a una CONSTANTE. auc() devuelve 0,5 cuando todas las predicciones empatan. La senal cruda da 0,364716.",
+      "evidencia": "Al ajustar el PAV sobre el Evento 2 en TRAIN los bloques salen [0.933697] (UN SOLO BLOQUE). Aplicado a TEST produce un unico valor calibrado 0,933697. AUC calibrado=0,5 por empate total. AUC con la senal cruda=0,364716. ECE publicado 0,013261 frente a 0,642146 sin calibrar. n_positivos=607 de 641 en TEST. El constructor declara EXPLICITAMENTE en DIAGNOSTICO_EVENTO2_RT01.json los campos 'es_defecto_de_calculo': false y 'es_resultado_negativo_genuino': true, ademas de 'estado': 'DECLARADO_COMO_RESULTADO'. Ambos campos son refutados por el recalculo.",
+      "ruta_ubicacion": "06_ESTADISTICA/corp/CORP_RT01.json · 06_ESTADISTICA/corp/DIAGNOSTICO_EVENTO2_RT01.json:6-7,46 · scripts/estadistica_rt01.py:430-431 · 10_INFORMES/INFORME_CORP_COMPLETO.md:158-203",
+      "riesgo_metodologico": "Es el defecto mas grave del reintento: una metrica degenerada se presenta como resultado cientifico. Sobre ese 0,5000 se construye una seccion completa de interpretacion estructural (seccion 6) y la limitacion formal L6. La honestidad declarada en la seccion 6.3 se apoya en un numero que no mide lo que se dice. Ademas, 0,3647 < 0,5 es una afirmacion DISTINTA y mas informativa: la senal va en direccion contraria al evento.",
+      "ejemplo_reproducible": "python -c \"import sys; sys.path.insert(0,'scripts'); from estadistica_rt01 import auc,pav_ajustar,pav_aplicar; import pandas as pd; d=pd.read_parquet('06_ESTADISTICA/probabilidades/PROBABILIDADES_RT01.parquet'); tr=d.particion=='TRAIN'; te=d.particion=='TEST'; bl=pav_ajustar(d.loc[tr,'p_dev_FLUJO'].values,d.loc[tr,'y_lista'].astype(int).values); print('bloques',bl); print('auc crudo',auc(d.loc[te,'y_lista'].astype(int).values,d.loc[te,'p_dev_FLUJO'].values))\"",
+      "correccion_exigida": "Publicar el AUC del Evento 2 sobre la senal cruda (0,364716) y declarar explicitamente que el PAV colapsa a una constante. Si la escalera de un evento degenera, debe reportarse NO_CALIBRABLE en lugar de publicar 0,5.",
+      "prueba_de_aceptacion": "CORP_RT01.json no puede contener un AUC de 0,5 exacto sin un campo adyacente que declare calibrador_degenerado=true y el AUC crudo. La seccion 6 del informe debe reescribirse sobre 0,3647.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-04",
+      "severidad": "CRITICA",
+      "componente_afectado": "scripts/escenarios_rt01.py:400-402 · 02_ESCENARIOS_SINTETICOS/Y_ORACULO_SINTETICO_R04.parquet",
+      "descripcion": "La regla declarada de novedad_residual es True si corregible in (False,'parcial','reincide',None) y no es True. Pero 'corregible' se serializo a texto antes (linea 360-363), de modo que E12_CASO_LIMITROFE (que declara corregible=None, NO corregible) llega a la regla como el string 'SIN_DATO', que NO esta en la tupla. Resultado: los 125 expedientes E12 obtienen novedad_residual=False cuando la regla declarada exige True.",
+      "evidencia": "Distribucion de corregible en el parquet: {True: 3050, 'SIN_DATO': 961, 'parcial': 153, 'reincide': 110}. E12 tiene n=125 y residual=True en 0 casos. Verificacion de la funcion regla(): regla('SIN_DATO')=False, regla(None)=True. Coincidencia oraculo-vs-escalamiento por expediente: 3858 de 4274 (no coinciden 416).",
+      "ruta_ubicacion": "scripts/escenarios_rt01.py:360-363 (serializacion) y :400-402 (regla) · 02_ESCENARIOS_SINTETICOS/Y_ORACULO_SINTETICO_R04.parquet",
+      "riesgo_metodologico": "El oraculo es la referencia de verdad de todo el CORP. Una regla que no se cumple en 125 de 4274 expedientes (2,9%) contamina las etiquetas del Evento 2. Que el error sea SISTEMATICO (un escenario completo) y no aleatorio lo hace peor: sesga en una direccion conocida, inflando los 'listos para publicar'. Ademas E12 genera 123 devoluciones reales en la ejecucion pese a declarar requiere_devolucion=False, revelando discrepancia entre oraculo y flujo.",
+      "ejemplo_reproducible": "python 09_AUDITORIA_ADVERSARIAL/EVIDENCIAS/A_08_fuga.py -> campo 'oraculo_novedad_residual_incoherencias': 125, con ejemplos listados",
+      "correccion_exigida": "Comparar 'corregible' con su valor ORIGINAL (no serializado) o normalizar 'SIN_DATO' de vuelta a None antes de aplicar la regla. Re-emitir Y_ORACULO_SINTETICO_R04.parquet y recalcular el Evento 2.",
+      "prueba_de_aceptacion": "Un test que verifique, para los 15 escenarios, que novedad_residual del parquet coincide con ESCENARIOS[esc].corregible is not True sobre el valor tipado. Debe cubrir E12 explicitamente.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-05",
+      "severidad": "ALTA",
+      "componente_afectado": "scripts/pruebas_rt01.py:352-359 (mutante M2_escalera_plana)",
+      "descripcion": "El mutante 'escalera plana' construye bloques TODOS en 0,5 y luego afirma que la salida es constante. Es cierto por construccion: pav_aplicar devuelve ys[idx], asi que si todos los ys valen 0,5 la salida es constante aunque el motor este roto. Lo demostre saboteando pav_aplicar para que ignore los bloques: la asercion SIGUE pasando.",
+      "evidencia": "Con pav_aplicar_saboteado (que devuelve siempre 0.5 ignorando los bloques): salida_constante=True y 'sigue_pasando_con_motor_saboteado': true. El mutante mide una propiedad del propio mutante, no del motor.",
+      "ruta_ubicacion": "scripts/pruebas_rt01.py:352-359 · 08_PRUEBAS/RESULTADO_PRUEBAS_RT01.json:28-33",
+      "riesgo_metodologico": "La declaracion '5/5 mutantes detectados por asercion' es falsa: son 4 genuinos. El mutante tautologico infla artificialmente la cobertura de la bateria de pruebas y da una falsa sensacion de verificacion del motor de calibracion, que es precisamente el componente con defectos criticos.",
+      "ejemplo_reproducible": "python 09_AUDITORIA_ADVERSARIAL/EVIDENCIAS/A_12_mutantes_pruebas.py -> ataques_a_mutantes.M2.sigue_pasando_con_motor_saboteado = true",
+      "correccion_exigida": "El mutante debe mutar el MOTOR: p. ej. reemplazar la fusion PAVA por 'no fusionar nunca' y exigir que la monotonia se rompa, sobre datos donde la violacion existe realmente.",
+      "prueba_de_aceptacion": "Todo mutante debe FALLAR cuando se sabotea la funcion vigilada. La bateria debe declarar 4/4, no 5/5.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-06",
+      "severidad": "ALTA",
+      "componente_afectado": "scripts/pruebas_rt01.py:288-290 (P21_umbrales)",
+      "descripcion": "P21 es literalmente 'return True'. Detectada por analisis AST como la UNICA prueba con return True literal. No puede fallar bajo ninguna circunstancia; el json.loads que ejecuta no se usa para nada. Cuenta dentro del '30/30 PASA'.",
+      "evidencia": "AST sobre pruebas_rt01.py: pruebas_que_no_pueden_fallar = [{prueba: 'p21_umbrales', motivo: 'return True literal'}]. Salida publicada: RESULTADO_PRUEBAS_RT01.json:176-180 con detalle puramente descriptivo.",
+      "ruta_ubicacion": "scripts/pruebas_rt01.py:288-290 · 08_PRUEBAS/RESULTADO_PRUEBAS_RT01.json:176-180",
+      "riesgo_metodologico": "Una prueba vacua cuenta como evidencia de que los umbrales no se ajustaron post-hoc. El control declarado en el informe (seccion 8: 'No se derivan de los datos ni se ajustan despues de ver el resultado') queda sin respaldo verificable.",
+      "ejemplo_reproducible": "python 09_AUDITORIA_ADVERSARIAL/EVIDENCIAS/A_12_mutantes_pruebas.py -> pruebas_que_no_pueden_fallar",
+      "correccion_exigida": "Verificar de verdad: que los umbrales usados en workflow_rt01.py y acuerdo_rt01.py coincidan con los declarados en las rubricas y que no se hayan ajustado tras ver resultados (comparar contra SENSIBILIDAD_PERFILES.json).",
+      "prueba_de_aceptacion": "Ninguna prueba puede tener return True literal; un test AST automatizado debe rechazarlo en la bateria.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-07",
+      "severidad": "ALTA",
+      "componente_afectado": "scripts/pruebas_rt01.py:378-391 (mutante M5) · scripts/actores_rt01.py:238",
+      "descripcion": "M5 compara el caso perfecto (score 1,0000) contra el caso totalmente vacio (score 0,3750): el par mas facil posible. Probado con un par sutil sobre el mismo motor, NO discrimina: B con hora_max='21:30' da score 1.0 y con hora_max='18:00' da score 1.0. El motor no distingue un horario operable de uno fuera de rango, pese a que D2_consistencia_operativa existe para eso.",
+      "evidencia": "ataques_a_mutantes.M5.caso_sutil = {score_21_30: 1.0, score_18_00: 1.0, discrimina_sutil: false}. La comparacion en actores_rt01.py:238 es ev['hora_max'] < '22:00', comparacion LEXICOGRAFICA de strings, no temporal. Con hora_max='' el resultado es '' < '22:00' = True.",
+      "ruta_ubicacion": "scripts/actores_rt01.py:238 · scripts/pruebas_rt01.py:378-391",
+      "riesgo_metodologico": "El hallazgo E07 (novedad de horario) depende de una comparacion de cadenas fragil. Si los datos reales trajeran horas en otro formato, la deteccion cambiaria silenciosamente. La cobertura declarada de M5 no verifica sensibilidad del motor a diferencias sutiles, que es donde el PAV colapsa.",
+      "ejemplo_reproducible": "python 09_AUDITORIA_ADVERSARIAL/EVIDENCIAS/A_12_mutantes_pruebas.py -> ataques_a_mutantes.M5.caso_sutil",
+      "correccion_exigida": "M5 debe usar pares que difieran en UN SOLO campo y verificar discriminacion. hora_max debe compararse como hora parseada, no como string.",
+      "prueba_de_aceptacion": "Existe un mutante que altera solo hora_max de 18:00 a 21:30 y la asercion detecta el cambio de score.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-08",
+      "severidad": "ALTA",
+      "componente_afectado": "scripts/workflow_rt01.py · 05_EJECUCIONES/RESULTADOS_FINALES.jsonl",
+      "descripcion": "Los 679 escalamientos NO son un resultado conductual: son exactamente la suma de tres escenarios que nunca se corrigen. E05 (275), E14 (153) y E15 (110) agotan SIEMPRE los 3 ciclos: su n_ciclos medio es 3,000 exacto y el 100% de sus casos escala. Ademas n_ciclos solo toma valores {0, 1, 3}: el ciclo 2 es INALCANZABLE.",
+      "evidencia": "E05_INFORMACION_INCOMPLETA: n=275, ciclos=[3], escalamiento=275. E14_CORRECCION_PARCIAL: n=153, ciclos=[3], escalamiento=153. E15_REINCIDENCIA: n=110, ciclos=[3], escalamiento=110. Total 538. Distribucion global de n_ciclos: {0: 607, 1: 2988, 3: 679}. No existe el valor 2.",
+      "ruta_ubicacion": "scripts/workflow_rt01.py:120-221 · 05_EJECUCIONES/RESULTADOS_FINALES.jsonl",
+      "riesgo_metodologico": "La cifra '15,89% con novedades residuales' se presenta como hallazgo del ciclo institucional cuando es una TAUTOLOGIA del diseno: E14 y E15 estan definidos para no corregir y E05 no logra corregirse. Estimar con ella cualquier tasa institucional seria invalido. El ciclo 2 ausente revela que la maquina de estados no modela el ciclo intermedio.",
+      "ejemplo_reproducible": "python -c \"import json,pandas as pd; r=pd.DataFrame([json.loads(l) for l in open('05_EJECUCIONES/RESULTADOS_FINALES.jsonl',encoding='utf-8') if l.strip()]); print(r[r.escenario.str.startswith(('E05','E14','E15'))].groupby('escenario')['n_ciclos'].agg(['size','mean'])); print(sorted(r.n_ciclos.unique()))\"",
+      "correccion_exigida": "Declarar que el escalamiento de E05/E14/E15 es determinista por construccion y no estimar con el ninguna tasa institucional. Investigar por que el ciclo 2 es inalcanzable.",
+      "prueba_de_aceptacion": "El informe separa 'escalamiento forzado por diseno' (538) de 'escalamiento emergente' (141) y explica el ciclo 2 ausente.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-09",
+      "severidad": "ALTA",
+      "componente_afectado": "scripts/actores_rt01.py:205 y :265 · 06_ESTADISTICA/probabilidades/",
+      "descripcion": "p_dev_A toma solo 3 valores distintos (0,0: 2229 · 0,75: 1873 · 0,2: 172) y p_dev_B solo 4. La variable se presenta como 'probabilidad' en todo el CORP, la calibracion y las figuras de confiabilidad. Con 3 valores, un diagrama de confiabilidad de 10 bins es ininterpretable, y pav_ajustar colapsa por esa razon.",
+      "evidencia": "valores_unicos_p_dev_A=3, valores_unicos_p_dev_B=4. P16 del constructor reporta 'distintos: 3' para p_dev_A sin marcarlo como problema. Correlacion A-B de Pearson=0,1523 y Spearman=0,1587, coherente con senales casi ortogonales.",
+      "ruta_ubicacion": "scripts/actores_rt01.py:205, :213, :265, :273 · 08_PRUEBAS/RESULTADO_PRUEBAS_RT01.json:146-150",
+      "riesgo_metodologico": "El aparato estadistico del CORP (ECE, Brier, curvas de confiabilidad, PAV) presupone una probabilidad continua. Con 3-4 niveles, el ECE mide granularidad y el PAV degenera (ver ADV-RT01-03). Toda interpretacion de calibracion queda comprometida en su base.",
+      "ejemplo_reproducible": "python -c \"import pandas as pd; d=pd.read_parquet('06_ESTADISTICA/probabilidades/PROBABILIDADES_RT01.parquet'); print(d.p_dev_A.value_counts()); print(d.p_dev_A.nunique())\"",
+      "correccion_exigida": "Renombrar como 'senal ordinal de rubrica' o producir una probabilidad continua. Si se mantiene el nombre, el informe debe advertir que solo hay 3-4 niveles.",
+      "prueba_de_aceptacion": "INFORME_PROBABILIDADES_RT01.json declara n_valores_distintos por variable y el informe no usa la palabra 'probabilidad' sin esa salvedad.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-10",
+      "severidad": "ALTA",
+      "componente_afectado": "scripts/estadistica_rt01.py:474-477 · 10_INFORMES/INFORME_CORP_COMPLETO.md seccion 0 y 7",
+      "descripcion": "El contraste H0 se ejecuta sobre la senal SIN calibrar: contraste_permutacion usa df.loc[m_te,'p_dev_FLUJO'] directamente. El AUC observado del contraste es 0,752392 (crudo), mientras el titular del informe es 0,771422 (calibrado). Son dos numeros distintos presentados como uno.",
+      "evidencia": "h0.auc_observado_publicado=0,752392. El resumen ejecutivo y la conclusion (secciones 0 y 14) citan 0,7714 como el resultado del contraste. La tabla de la seccion 7 si declara 0,7524, generando contradiccion interna.",
+      "ruta_ubicacion": "scripts/estadistica_rt01.py:474-477 · 10_INFORMES/INFORME_CORP_COMPLETO.md:20, :220, :387",
+      "riesgo_metodologico": "Un lector que compare el resumen con la tabla encuentra dos cifras para el mismo contraste. Es un defecto de coherencia de informes que erosiona la confianza en el resto de las cifras, aunque el contraste en si este bien calculado.",
+      "ejemplo_reproducible": "python 09_AUDITORIA_ADVERSARIAL/EVIDENCIAS/A_10_pav_h0.py -> h0.auc_observado_publicado vs metricas_TEST_recalculadas.auc_calibrado_FLUJO",
+      "correccion_exigida": "Unificar: o el contraste usa la senal calibrada, o el informe declara explicitamente que el contraste se hizo sobre la senal cruda y por que.",
+      "prueba_de_aceptacion": "La cifra del contraste en el resumen coincide con la de la tabla de la seccion 7.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-11",
+      "severidad": "MEDIA",
+      "componente_afectado": "scripts/estadistica_rt01.py:229-254 (pav_aplicar)",
+      "descripcion": "pav_ajustar ordena bloques por (hi, lo) y pav_aplicar por p_min, y las fronteras se calculan como PUNTO MEDIO entre xe[i] y xs[i+1]. Con los bloques del Evento 1, todos los valores crudos en el intervalo (0,2231 ; 0,4440) se mapean al bloque 4 (p=0,9037) aunque esten muy por debajo de su p_min real. Es una extrapolacion silenciosa por el punto medio.",
+      "evidencia": "Bloques Evento 1: [1e-06], [4.6e-04], [1.7e-03-2.0e-03], [0.444-0.776]. Fronteras calculadas: 0.000231, 0.001095, 0.223082. En TEST se materializan 143087 pares y se miden 0 inversiones, pero la funcion no GARANTIZA monotonia fuera del soporte de TRAIN. El AUC calibrado (0,7714) difiere del crudo (0,7524) precisamente porque la escalera no es funcion mononota estricta: reagrupa empates y reordena dentro de bloques.",
+      "ruta_ubicacion": "scripts/estadistica_rt01.py:213, :240-254",
+      "riesgo_metodologico": "El informe presenta AUC crudo y AUC calibrado en la misma tabla como si fueran comparables, y usa 'el AUC calibrado supera al crudo' como evidencia de mejora. Al no ser una transformacion monotona estricta, la comparacion no es valida en ese sentido.",
+      "ejemplo_reproducible": "python 09_AUDITORIA_ADVERSARIAL/EVIDENCIAS/A_10_pav_h0.py -> auc_empates {auc_sobre_escalera: 0.771422, auc_sobre_senal_cruda: 0.752392}",
+      "correccion_exigida": "Documentar que la escalera no preserva el AUC y que el AUC calibrado no es comparable con el crudo. Reportar el AUC siempre sobre la senal cruda; usar la escalera solo para ECE y Brier.",
+      "prueba_de_aceptacion": "El informe declara que AUC y calibracion se miden sobre magnitudes distintas y no los presenta en la misma tabla como comparables.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-12",
+      "severidad": "MEDIA",
+      "componente_afectado": "03_ACTORES_SIMULADOS/perfiles/SENSIBILIDAD_PERFILES.json · 10_INFORMES/COMPARACION_EVALUADORES.md seccion 6",
+      "descripcion": "Se genera una grilla de 9 combinaciones (+-0,10 en umbrales) y se declara que 'se reporta el efecto de cada variacion'. Ningun artefacto reporta efecto alguno: el archivo contiene las combinaciones pero NINGUNA metrica resultante. El informe remite a ese archivo como si contuviera resultados de robustez.",
+      "evidencia": "SENSIBILIDAD_PERFILES.json contiene 'grilla' con 9 entradas de umbrales y una 'nota', sin ninguna metrica. Mi barrido de umbrales de A (0,30 a 0,70) confirma que las 9 combinaciones darian kappa IDENTICO porque la senal es discreta y los umbrales no cruzan ningun nivel.",
+      "ruta_ubicacion": "scripts/actores_rt01.py:344-355 · 03_ACTORES_SIMULADOS/perfiles/SENSIBILIDAD_PERFILES.json · 10_INFORMES/COMPARACION_EVALUADORES.md:139-146",
+      "riesgo_metodologico": "La declaracion de una grilla de robustez sugiere que la robustez se probo. No se probo. Ademas, dado que la senal tiene 3 niveles, la grilla es inutil POR DISENO: ningun umbral dentro del rango explorado cambia decision alguna.",
+      "ejemplo_reproducible": "python 09_AUDITORIA_ADVERSARIAL/EVIDENCIAS/A_04_divergencia.py -> barrido_umbral_A muestra kappa=0.091002 en los 9 valores",
+      "correccion_exigida": "Ejecutar la grilla y publicar el efecto por combinacion, o eliminar la afirmacion de robustez del informe.",
+      "prueba_de_aceptacion": "SENSIBILIDAD_PERFILES.json contiene, por combinacion, las metricas resultantes; o el informe deja de invocarla.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-13",
+      "severidad": "MEDIA",
+      "componente_afectado": "10_INFORMES/INFORME_CORP_COMPLETO.md seccion 6 · CORP_RT01.json evento_2",
+      "descripcion": "Con prevalencia 0,9385 del Evento 2 y n_positivos=607 de 641 en TEST, un clasificador constante que diga 'lista' siempre acierta el 94,7%. El ECE publicado para el Evento 2 (0,642146 -> 0,013261) vuelve a ser un artefacto de granularidad, igual que ADV-RT01-02. El informe afirma que 'un sistema puede estar bien calibrado y no discriminar', pero el ECE de 0,0133 no acredita calibracion con esa prevalencia.",
+      "evidencia": "Evento 2 TEST: n=641, n_positivos=607 (94,7%). ECE calibrado=0,013261. El calibrador colapsa a una constante 0,933697 (ver ADV-RT01-03), de modo que el ECE bajo es consecuencia directa del colapso, no de una calibracion lograda.",
+      "ruta_ubicacion": "06_ESTADISTICA/corp/CORP_RT01.json (evento_2_lista_publicacion) · 10_INFORMES/INFORME_CORP_COMPLETO.md:158-203",
+      "riesgo_metodologico": "Refuerza ADV-RT01-02 y ADV-RT01-03: el Evento 2 acumula tres problemas encadenados (etiqueta mal derivada por ADV-RT01-04, calibrador colapsado, ECE no interpretable). La seccion 6.4 'consecuencia metodologica' se apoya integramente en ese artefacto.",
+      "ejemplo_reproducible": "python 09_AUDITORIA_ADVERSARIAL/EVIDENCIAS/A_10_pav_h0.py -> calibrador_trivial_constante (aplicado al Evento 1); mismo razonamiento para el Evento 2",
+      "correccion_exigida": "Anadir la linea base constante tambien en el Evento 2 y declarar que el ECE no es interpretable con prevalencia 0,94.",
+      "prueba_de_aceptacion": "Igual que ADV-RT01-02, aplicado al Evento 2.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-14",
+      "severidad": "MEDIA",
+      "componente_afectado": "scripts/actores_rt01.py:198, :255-258",
+      "descripcion": "En A, d4 = ev['activo'] (fraccion de actividades activas) entra con peso 0,20; en B, d4 = 1.0 si ev['activo'] > 0.5 si no 0.0, y es BLOQUEANTE. Un grupo con 51% de actividades activas recibe 1,0 en B (tratado como perfectamente disponible) y 0,51 en A. El corte 0,5 es duro y arbitrario, sin justificacion en la fuente.",
+      "evidencia": "actores_rt01.py:255-258. E11 (pct_activo=0.0) siempre dispara, pero cualquier valor intermedio se trata de forma discontinua. La rubrica B marca D4_disponibilidad_inscripcion como bloqueante=True (linea 103).",
+      "ruta_ubicacion": "scripts/actores_rt01.py:101-105, :198, :255-258",
+      "riesgo_metodologico": "Una regla bloqueante sin respaldo documental decide devoluciones. El propio proyecto exige marcar estas reglas como REGLA_SIMULADA_NO_VERIFICADA, y esta no lo esta, mientras si lo estan E02 y E03 del catalogo de escenarios.",
+      "ejemplo_reproducible": "python -c \"import sys; sys.path.insert(0,'scripts'); from actores_rt01 import evaluar_B; [print(v, evaluar_B({'pct_activo':v,'n_dias_distintos':1,'hora_min':'07:00','hora_max':'09:00','capacidad_max':30,'inscritos_max':10,'n_docentes':1,'n_salones_distintos':1,'n_inactivos':0,'n_actividades':10,'creditos':3})['score']) for v in (0.49,0.51)]\"",
+      "correccion_exigida": "Justificar el corte 0,5 o sustituirlo por una funcion continua; declararlo como REGLA_SIMULADA_NO_VERIFICADA.",
+      "prueba_de_aceptacion": "La regla del 0,5 aparece marcada como no verificada en la rubrica B.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-15",
+      "severidad": "MEDIA",
+      "componente_afectado": "10_INFORMES/INFORME_CORP_COMPLETO.md seccion 10 · 04_WORKFLOWS/ · 06_ESTADISTICA/comparacion_flujos/",
+      "descripcion": "El informe publica en la seccion 10 una tabla con AUC/Brier/ECE/F1 de CUATRO flujos (A humano simulado 0,7251; B agentico 0,6963; C hibrido 0,7644; D multiagente 0,6377). No encontre el artefacto que produce esas celdas. 04_WORKFLOWS/ contiene solo declaraciones sin metricas.",
+      "evidencia": "04_WORKFLOWS/ contiene FLUJO_AGENTICO.json, FLUJO_HIBRIDO.json, FLUJO_HUMANO_SIMULADO.json, FLUJO_MULTIAGENTE.json: todos declarativos, sin metricas. Existe 06_ESTADISTICA/comparacion_flujos/COMPARACION_FLUJOS_RT01.json pero su contenido no fue trazado a cada celda de la tabla del informe.",
+      "ruta_ubicacion": "10_INFORMES/INFORME_CORP_COMPLETO.md:296-317 · 04_WORKFLOWS/ · 06_ESTADISTICA/comparacion_flujos/",
+      "riesgo_metodologico": "Defecto de trazabilidad: cifras publicadas sin artefacto de origen localizable. Un jurado no puede reproducir la tabla de comparacion de flujos, que es una de las contribuciones declaradas del capitulo.",
+      "ejemplo_reproducible": "Comparar manualmente cada celda de INFORME_CORP_COMPLETO.md:300-305 contra COMPARACION_FLUJOS_RT01.json",
+      "correccion_exigida": "Publicar el artefacto que genera cada celda de esa tabla, o retirar la tabla.",
+      "prueba_de_aceptacion": "Cada cifra de la seccion 10 es localizable en un JSON con su comando de origen.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-16",
+      "severidad": "BAJA",
+      "componente_afectado": "scripts/workflow_rt01.py:186-187",
+      "descripcion": "novedades_atendidas cuenta c['valor_nuevo'] != c['valor_anterior'] sobre STRINGS. Para E14/E15 se reasigna valor_nuevo = valor_anterior y se cuenta como no atendida (correcto), pero en correcciones donde el valor pasa de 'None' a '3.0' se cuenta como atendida aunque el campo siguiera ausente. La metrica es fragil por comparar representaciones serializadas.",
+      "evidencia": "workflow_rt01.py:143-144 construye cambios con str(orig) y str(cont_nuevo.get(campo)); la linea 186-187 compara esas cadenas.",
+      "ruta_ubicacion": "scripts/workflow_rt01.py:143-144, :186-187",
+      "riesgo_metodologico": "Bajo: la metrica se usa para diagnostico interno, no para una cifra publicada. Pero es una fuente potencial de conteo erroneo si se promueve a resultado.",
+      "ejemplo_reproducible": "Inspeccion de AJUSTES_COORDINADOR.jsonl campo novedades_atendidas",
+      "correccion_exigida": "Comparar valores tipados antes de serializar.",
+      "prueba_de_aceptacion": "La metrica se recalcula sobre valores nativos.",
+      "estado": "ABIERTO"
+    },
+    {
+      "codigo": "ADV-RT01-17",
+      "severidad": "BAJA",
+      "componente_afectado": "scripts/rutas_rt01.py:16-17",
+      "descripcion": "V9 y V8 estan HARDCODEADAS a D:\\Proyectos\\... El pipeline no es portable. La resolucion por candidatos con verificacion SHA-256 (lineas 23-46) esta bien disenada y mitiga el renombrado de carpeta, pero el anclaje absoluto persiste.",
+      "evidencia": "rutas_rt01.py:16-17 fija V9 y V8 como literales absolutos. El comentario de las lineas 19-22 reconoce el renombrado de RefeConten a 10_RefeConten como motivacion del mecanismo de candidatos.",
+      "ruta_ubicacion": "scripts/rutas_rt01.py:16-17",
+      "riesgo_metodologico": "Bajo para esta ronda: la verificacion SHA-256 garantiza que no se usa un archivo equivocado. El riesgo es de reutilizacion del codigo en otro entorno.",
+      "ejemplo_reproducible": "Intentar ejecutar el pipeline desde otra ruta de proyecto sin editar rutas_rt01.py",
+      "correccion_exigida": "Derivar de variable de entorno o de la raiz del repo.",
+      "prueba_de_aceptacion": "El pipeline corre en otra ruta sin editar codigo.",
+      "estado": "ABIERTO"
+    }
+  ],
+  "controles_verificados_sin_hallazgo": [
+    {
+      "codigo": "ADV-RT01-20",
+      "control": "PII en todo el arbol",
+      "metodo": "Extraccion independiente de 1193 nombres y 1193 documentos reales del Excel oficial; barrido de 83 archivos (66 de texto + 17 binarios por bytes) sin exclusiones",
+      "resultado": "0 fugas de texto, 0 fugas binarias. Boveda cifrada: 0 coincidencias en claro",
+      "estado": "CERRADO_SIN_HALLAZGO"
+    },
+    {
+      "codigo": "ADV-RT01-21",
+      "control": "Seudonimizacion de ausencia de docente",
+      "metodo": "Verificacion de DOC_SIN_ASIGNAR contra nulos reales de la fuente",
+      "resultado": "15832 ausencias = 15832 nulos reales; coincide=true; 0 tokens HMAC que parezcan ausencia; 1193 docentes reales distintos",
+      "estado": "CERRADO_SIN_HALLAZGO"
+    },
+    {
+      "codigo": "ADV-RT01-22",
+      "control": "Separacion original/overlay y Excel intacto",
+      "metodo": "Verificacion de is_synthetic en overlay y base; recálculo de SHA-256 del Excel",
+      "resultado": "Overlay 4498 registros, 0 sin marca; base no marcada sintetica (correcto); SHA-256 del Excel identico al declarado y mtime anterior a la ronda",
+      "estado": "CERRADO_SIN_HALLAZGO"
+    },
+    {
+      "codigo": "ADV-RT01-23",
+      "control": "Fuga entre versiones y particiones",
+      "metodo": "Recalculo independiente por triple via: unidad, expediente y las 15859 versiones mapeadas a particiones",
+      "resultado": "0 unidades, 0 expedientes y 0 versiones en dos particiones",
+      "estado": "CERRADO_SIN_HALLAZGO"
+    },
+    {
+      "codigo": "ADV-RT01-24",
+      "control": "Reproducibilidad",
+      "metodo": "Re-ejecucion completa de estadistica_rt01.py en arbol temporal via RT01_RAIZ_OVERRIDE",
+      "resultado": "Todas las metricas coinciden y el SHA-256 del parquet es identico (f6760277...cd99d)",
+      "estado": "CERRADO_SIN_HALLAZGO"
+    },
+    {
+      "codigo": "ADV-RT01-25",
+      "control": "Conteos declarados",
+      "metodo": "Recalculo desde los JSONL crudos",
+      "resultado": "4274/15859/5025/5025/5025/341/679 exactos; 14,2022% y 85,7978% exactos",
+      "estado": "CERRADO_SIN_HALLAZGO"
+    },
+    {
+      "codigo": "ADV-RT01-26",
+      "control": "Correccion de P12 (posible encubrimiento)",
+      "metodo": "Verificacion de que el criterio nuevo no encubre sobrescritura; comparacion con el criterio antiguo",
+      "resultado": "Criterio antiguo marcaba 1358 intersecciones globales (falsos positivos de la cadena V0->V1_AJ->V2_AJ); 0 ajustes sobrescriben su origen y 0 derivadas tienen dos origenes. La correccion es LEGITIMA",
+      "estado": "CERRADO_SIN_HALLAZGO"
+    },
+    {
+      "codigo": "ADV-RT01-27",
+      "control": "Correccion de ADV-R04-07 (contraste in-falsable)",
+      "metodo": "Recalculo del valor-p empirico desde el vector nulo crudo publicado; reproduccion del vector con la semilla declarada",
+      "resultado": "Valor-p recalculado = 0,004975 identico al publicado; vector nulo reproducible; el maximo nulo se publica solo como informacion descriptiva y el criterio declarado es valor_p < 0.05. Correccion REAL",
+      "estado": "CERRADO_SIN_HALLAZGO"
+    },
+    {
+      "codigo": "ADV-RT01-28",
+      "control": "Ceguera A/B e independencia del oraculo",
+      "metodo": "Inspeccion de campos de los dictamenes y de los hashes iniciales",
+      "resultado": "0 campos de B en A y viceversa; 0 de 4274 hashes de dictamen inicial iguales; 0 tokens del oraculo en los dictamenes; el oraculo no recibe decisiones de evaluadores",
+      "estado": "CERRADO_SIN_HALLAZGO"
+    },
+    {
+      "codigo": "ADV-RT01-29",
+      "control": "Trazabilidad de versiones",
+      "metodo": "Verificacion de origen declarado y de no sobrescritura en 15859 versiones y 5025 ajustes",
+      "resultado": "0 versiones sin origen; 0 ajustes que sobrescriben; 3667 cadenas V0->V1_AJ->V2_AJ correctas y 0 incorrectas",
+      "estado": "CERRADO_SIN_HALLAZGO"
+    }
+  ],
+  "no_verificable": [
+    "Validez institucional de los escenarios: la fuente es una fotografia, no un historial. Declarado correctamente por el constructor.",
+    "Comparacion humano vs agentico: ambos son simulacion. Declarado en las limitaciones L1 y L2.",
+    "Autoridad competente de escalamiento: no definida en la fuente. Declarado NO_VERIFICABLE. Correcto, no se inventa cargo.",
+    "Metricas de los 4 flujos en la seccion 10 del informe: sin artefacto de origen localizable (reportado como ADV-RT01-15)."
+  ],
+  "condiciones_de_levantamiento": {
+    "para_APRUEBA_CON_CONDICIONES": [
+      "ADV-RT01-01: implementar sensibilidad_por_dimension o retirar la tabla del informe",
+      "ADV-RT01-02 y ADV-RT01-13: todo ECE publicado incluye la linea base constante",
+      "ADV-RT01-03: el Evento 2 publica el AUC de la senal cruda (0,364716) y declara el colapso del calibrador",
+      "ADV-RT01-04: el oraculo se re-emite con la regla corregida y el Evento 2 se recalcula"
+    ],
+    "para_APRUEBA": [
+      "ADV-RT01-05: mutante M2 reemplazado por uno que mute el motor",
+      "ADV-RT01-06: P21 sustituida por verificacion real de umbrales",
+      "ADV-RT01-07: M5 verifica sensibilidad sutil; hora_max comparada como hora",
+      "ADV-RT01-08: escalamiento determinista declarado como tal; investigado el ciclo 2 ausente"
+    ]
+  },
+  "integridad_de_la_auditoria": {
+    "archivos_modificados_fuera_de_09": [],
+    "excel_modificado": false,
+    "boveda_modificada": false,
+    "verificacion_excel": "SHA-256 recalculado = 47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0, identico al declarado",
+    "verificacion_parquet": "SHA-256 antes y despues de la re-ejecucion = f6760277b2b9db9780384d298621cfc787b523e4e84e89e3a3947e9c3afcd99d",
+    "metodo_reejecucion": "RT01_RAIZ_OVERRIDE apuntando a un arbol temporal, sin tocar los artefactos originales"
+  }
+}

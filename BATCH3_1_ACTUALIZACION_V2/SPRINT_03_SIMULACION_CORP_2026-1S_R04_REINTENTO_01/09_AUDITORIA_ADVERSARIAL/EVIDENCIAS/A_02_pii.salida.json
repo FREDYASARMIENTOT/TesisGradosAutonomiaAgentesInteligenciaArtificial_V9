@@ -1,0 +1,39 @@
+{
+  "fuente": "D:\\Proyectos\\TesisGradosAutonomiaAgentesInteligenciaArtificial_V8\\10_RefeConten\\data 25-26\\data 26\\Oferta academica por 2026-1S.xlsx",
+  "fuente_existe": true,
+  "hoja": "Sheet1",
+  "n_nombres_reales": 1193,
+  "n_documentos_reales": 1193,
+  "nombres_multipalabra": 1193,
+  "docs_numericos": 1192,
+  "n_candidatos_barridos": 2386,
+  "n_archivos_barridos": 83,
+  "n_binarios_barridos": 17,
+  "fugas_texto": [],
+  "fugas_binario": [],
+  "total_fugas_texto": 0,
+  "total_fugas_binario": 0,
+  "barrido_boveda": [
+    {
+      "archivo": "boveda_claves_rt01.bin",
+      "n_coincidencias": 0,
+      "cifrado_probable": false
+    },
+    {
+      "archivo": "boveda_claves_rt01_meta.json",
+      "n_coincidencias": 0,
+      "cifrado_probable": false
+    },
+    {
+      "archivo": "TABLA_CORRESPONDENCIA_RT01.json.enc",
+      "n_coincidencias": 0,
+      "cifrado_probable": false
+    }
+  ],
+  "boveda_sin_pii_en_claro": true,
+  "tabla_correspondencia": {
+    "bytes": 111466,
+    "tiene_cabecera_json_plana": false,
+    "n_candidatos_en_claro_en_el_archivo": 0
+  }
+}

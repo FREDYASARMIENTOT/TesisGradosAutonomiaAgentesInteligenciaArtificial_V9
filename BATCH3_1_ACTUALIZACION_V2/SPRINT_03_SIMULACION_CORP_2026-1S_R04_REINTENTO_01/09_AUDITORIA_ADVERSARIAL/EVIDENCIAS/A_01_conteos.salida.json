@@ -1,0 +1,102 @@
+{
+  "n_OFERTAS_VERSIONADAS": 15859,
+  "n_EVALUACIONES_A": 9299,
+  "n_EVALUACIONES_B": 9299,
+  "n_DEVOLUCIONES": 5025,
+  "n_AJUSTES_COORDINADOR": 5025,
+  "n_REVALIDACIONES": 5025,
+  "n_ENMIENDAS_POST_CIERRE": 341,
+  "n_RESULTADOS_FINALES": 4274,
+  "expedientes_unicos_resultados": 4274,
+  "unidades_unicas_resultados": 4274,
+  "versiones_unicas": 15859,
+  "versiones_totales_filas": 15859,
+  "contraste_declarado_vs_real": {
+    "expedientes": {
+      "declarado": 4274,
+      "real": 4274,
+      "coincide": true,
+      "delta": 0
+    },
+    "versiones": {
+      "declarado": 15859,
+      "real": 15859,
+      "coincide": true,
+      "delta": 0
+    },
+    "devoluciones": {
+      "declarado": 5025,
+      "real": 5025,
+      "coincide": true,
+      "delta": 0
+    },
+    "ajustes": {
+      "declarado": 5025,
+      "real": 5025,
+      "coincide": true,
+      "delta": 0
+    },
+    "revalidaciones": {
+      "declarado": 5025,
+      "real": 5025,
+      "coincide": true,
+      "delta": 0
+    },
+    "enmiendas": {
+      "declarado": 341,
+      "real": 341,
+      "coincide": true,
+      "delta": 0
+    },
+    "escalamientos": {
+      "declarado": 679,
+      "real": 679,
+      "coincide": true,
+      "delta": 0
+    }
+  },
+  "estados_finales": {
+    "ESCALAMIENTO_REQUERIDO": 679,
+    "PUBLICADA_PARA_INSCRIPCION": 3595
+  },
+  "n_ciclos_distribucion": {
+    "0": 607,
+    "1": 2988,
+    "3": 679
+  },
+  "aprobados_a_la_primera": {
+    "n": 607,
+    "pct": 14.2022
+  },
+  "corregidos_tras_devolucion": {
+    "n": 3667,
+    "pct": 85.7978
+  },
+  "con_novedades_residuales": {
+    "n": 679,
+    "pct": 15.8868
+  },
+  "versiones_sin_origen": 0,
+  "versiones_sin_origen_ejemplos": [],
+  "origenes_mas_frecuentes": {
+    "nan": 4274,
+    "EXP_1bad949dc5fefc66_V0": 1,
+    "EXP_1bad949dc5fefc66_V1": 1,
+    "EXP_1bad949dc5fefc66_V2": 1,
+    "EXP_455bdfebb5723f74_V0": 1,
+    "EXP_455bdfebb5723f74_V1": 1,
+    "EXP_455bdfebb5723f74_V2": 1,
+    "EXP_1fb4c80055266f12_V0": 1
+  },
+  "ajustes_que_sobrescriben": 0,
+  "cadenas_version_ok": 3667,
+  "cadenas_version_mal": 0,
+  "cadenas_version_mal_ejemplos": [],
+  "dictamenes_iniciales_comparables": 4274,
+  "hashes_dictamen_A_igual_B": 0,
+  "campos_extra_en_dictamen_A": [],
+  "fuga_campos_B_en_A": [],
+  "tokens_oraculo_en_dictamenes_A": {},
+  "A_expone_decision_B": false,
+  "B_expone_decision_A": false
+}

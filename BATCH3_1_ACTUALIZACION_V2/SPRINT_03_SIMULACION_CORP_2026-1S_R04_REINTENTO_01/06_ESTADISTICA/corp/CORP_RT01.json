@@ -1,0 +1,2204 @@
+{
+  "documento": "CORP_RT01",
+  "ts_utc": "2026-12-08T15:48:09.000258+00:00",
+  "evento_1_requiere_devolucion": {
+    "evento": "Y_REQUIERE_DEVOLUCION_INICIAL",
+    "columna": "y_dev",
+    "por_rol": {
+      "EVALUADOR_A_SECRETARIA_ACADEMICA": {
+        "_pav_bloques": [
+          {
+            "n_obs": 1576,
+            "n_eventos": 869.0,
+            "n_no_eventos": 707.0,
+            "p_bloque": 0.5513959390862944,
+            "p_min": 0.0,
+            "p_max": 0.6875,
+            "interpretable": true
+          },
+          {
+            "n_obs": 988,
+            "n_eventos": 984.0,
+            "n_no_eventos": 4.0,
+            "p_bloque": 0.9959514170040485,
+            "p_min": 0.7375,
+            "p_max": 1.0,
+            "interpretable": false
+          }
+        ],
+        "TRAIN": {
+          "n": 2564,
+          "n_positivos": 1853,
+          "n_negativos": 711,
+          "prevalencia": 0.722699,
+          "auc": {
+            "auc": 0.762702,
+            "ic95_agrupado": [
+              0.751391,
+              0.774128
+            ],
+            "amplitud": 0.022737,
+            "n_grupos_independientes": 2564,
+            "n_nominal": 2564,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.153596,
+          "logloss": 0.432952,
+          "ece": 0.0,
+          "calibracion": {
+            "n_bloques": 2,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.354422,
+            "ece_calibrado": 0.0,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.745743,
+            "auc_calibrado": 0.762702,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.354422,
+          "brier_sin_calibrar": 0.334812,
+          "pr_auc": 0.91053,
+          "corp_murphy": {
+            "brier": 0.153596,
+            "mcb_reliability": 0.0,
+            "dsc_resolution": 0.046809,
+            "unc_uncertainty": 0.200405,
+            "residuo": 0.0,
+            "bloques": [
+              {
+                "bin": 5,
+                "n": 1576,
+                "n_eventos": 869,
+                "n_no_eventos": 707,
+                "p_medio": 0.551396,
+                "y_medio": 0.551396,
+                "interpretable": true
+              },
+              {
+                "bin": 9,
+                "n": 988,
+                "n_eventos": 984,
+                "n_no_eventos": 4,
+                "p_medio": 0.995951,
+                "y_medio": 0.995951,
+                "interpretable": false
+              }
+            ],
+            "bloques_no_interpretables": [
+              9
+            ],
+            "advertencia": "n=2564, 2 bloques ocupados, 1 sin eventos suficientes",
+            "interpretable": false
+          }
+        },
+        "VALIDATION": {
+          "n": 641,
+          "n_positivos": 481,
+          "n_negativos": 160,
+          "prevalencia": 0.75039,
+          "auc": {
+            "auc": 0.750513,
+            "ic95_agrupado": [
+              0.726991,
+              0.772182
+            ],
+            "amplitud": 0.045192,
+            "n_grupos_independientes": 641,
+            "n_nominal": 641,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.151378,
+          "logloss": 0.429084,
+          "ece": 0.029103,
+          "calibracion": {
+            "n_bloques": 2,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.381806,
+            "ece_calibrado": 0.029103,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.73394,
+            "auc_calibrado": 0.750513,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.381806,
+          "brier_sin_calibrar": 0.366878,
+          "pr_auc": 0.914472,
+          "corp_murphy": {
+            "brier": 0.151378,
+            "mcb_reliability": 0.00137,
+            "dsc_resolution": 0.037297,
+            "unc_uncertainty": 0.187305,
+            "residuo": 0.0,
+            "bloques": [
+              {
+                "bin": 5,
+                "n": 396,
+                "n_eventos": 237,
+                "n_no_eventos": 159,
+                "p_medio": 0.551396,
+                "y_medio": 0.598485,
+                "interpretable": true
+              },
+              {
+                "bin": 9,
+                "n": 245,
+                "n_eventos": 244,
+                "n_no_eventos": 1,
+                "p_medio": 0.995951,
+                "y_medio": 0.995918,
+                "interpretable": false
+              }
+            ],
+            "bloques_no_interpretables": [
+              9
+            ],
+            "advertencia": "n=641, 2 bloques ocupados, 1 sin eventos suficientes",
+            "interpretable": false
+          }
+        },
+        "TEST": {
+          "n": 641,
+          "n_positivos": 458,
+          "n_negativos": 183,
+          "prevalencia": 0.714509,
+          "auc": {
+            "auc": 0.725434,
+            "ic95_agrupado": [
+              0.701456,
+              0.747749
+            ],
+            "amplitud": 0.046294,
+            "n_grupos_independientes": 641,
+            "n_nominal": 641,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.166054,
+          "logloss": 0.46877,
+          "ece": 0.017938,
+          "calibracion": {
+            "n_bloques": 2,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.391615,
+            "ece_calibrado": 0.017938,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.721091,
+            "auc_calibrado": 0.725434,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.391615,
+          "brier_sin_calibrar": 0.370862,
+          "pr_auc": 0.892405,
+          "corp_murphy": {
+            "brier": 0.166054,
+            "mcb_reliability": 0.000466,
+            "dsc_resolution": 0.038399,
+            "unc_uncertainty": 0.203986,
+            "residuo": 0.0,
+            "bloques": [
+              {
+                "bin": 5,
+                "n": 431,
+                "n_eventos": 249,
+                "n_no_eventos": 182,
+                "p_medio": 0.551396,
+                "y_medio": 0.577726,
+                "interpretable": true
+              },
+              {
+                "bin": 9,
+                "n": 210,
+                "n_eventos": 209,
+                "n_no_eventos": 1,
+                "p_medio": 0.995951,
+                "y_medio": 0.995238,
+                "interpretable": false
+              }
+            ],
+            "bloques_no_interpretables": [
+              9
+            ],
+            "advertencia": "n=641, 2 bloques ocupados, 1 sin eventos suficientes",
+            "interpretable": false
+          }
+        },
+        "TEST_CIEGO": {
+          "n": 428,
+          "n_positivos": 297,
+          "n_negativos": 131,
+          "prevalencia": 0.693925,
+          "auc": {
+            "auc": 0.727273,
+            "ic95_agrupado": [
+              0.700342,
+              0.754311
+            ],
+            "amplitud": 0.053969,
+            "n_grupos_independientes": 428,
+            "n_nominal": 428,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.169236,
+          "logloss": 0.471958,
+          "ece": 0.002307,
+          "calibracion": {
+            "n_bloques": 2,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.395327,
+            "ece_calibrado": 0.002307,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.707867,
+            "auc_calibrado": 0.727273,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.395327,
+          "brier_sin_calibrar": 0.372647,
+          "pr_auc": 0.888636,
+          "corp_murphy": {
+            "brier": 0.169236,
+            "mcb_reliability": 7e-06,
+            "dsc_resolution": 0.043164,
+            "unc_uncertainty": 0.212393,
+            "residuo": -0.0,
+            "bloques": [
+              {
+                "bin": 5,
+                "n": 293,
+                "n_eventos": 162,
+                "n_no_eventos": 131,
+                "p_medio": 0.551396,
+                "y_medio": 0.552901,
+                "interpretable": true
+              },
+              {
+                "bin": 9,
+                "n": 135,
+                "n_eventos": 135,
+                "n_no_eventos": 0,
+                "p_medio": 0.995951,
+                "y_medio": 1.0,
+                "interpretable": false
+              }
+            ],
+            "bloques_no_interpretables": [
+              9
+            ],
+            "advertencia": "n=428, 2 bloques ocupados, 1 sin eventos suficientes",
+            "interpretable": false
+          }
+        }
+      },
+      "EVALUADOR_B_REGISTRO_CONTROL": {
+        "_pav_bloques": [
+          {
+            "n_obs": 356,
+            "n_eventos": 113.0,
+            "n_no_eventos": 243.0,
+            "p_bloque": 0.31741573033707865,
+            "p_min": 0.0,
+            "p_max": 0.20975,
+            "interpretable": true
+          },
+          {
+            "n_obs": 204,
+            "n_eventos": 69.0,
+            "n_no_eventos": 135.0,
+            "p_bloque": 0.3382352941176471,
+            "p_min": 0.2375,
+            "p_max": 0.280625,
+            "interpretable": true
+          },
+          {
+            "n_obs": 1166,
+            "n_eventos": 833.0,
+            "n_no_eventos": 333.0,
+            "p_bloque": 0.7144082332761578,
+            "p_min": 0.3275,
+            "p_max": 0.75975,
+            "interpretable": true
+          },
+          {
+            "n_obs": 22,
+            "n_eventos": 22.0,
+            "n_no_eventos": 0.0,
+            "p_bloque": 1.0,
+            "p_min": 0.769125,
+            "p_max": 0.769125,
+            "interpretable": false
+          },
+          {
+            "n_obs": 2,
+            "n_eventos": 2.0,
+            "n_no_eventos": 0.0,
+            "p_bloque": 1.0,
+            "p_min": 0.7775,
+            "p_max": 0.7775,
+            "interpretable": false
+          },
+          {
+            "n_obs": 69,
+            "n_eventos": 69.0,
+            "n_no_eventos": 0.0,
+            "p_bloque": 1.0,
+            "p_min": 0.80975,
+            "p_max": 0.819125,
+            "interpretable": false
+          },
+          {
+            "n_obs": 4,
+            "n_eventos": 4.0,
+            "n_no_eventos": 0.0,
+            "p_bloque": 1.0,
+            "p_min": 0.830625,
+            "p_max": 0.830625,
+            "interpretable": false
+          },
+          {
+            "n_obs": 5,
+            "n_eventos": 5.0,
+            "n_no_eventos": 0.0,
+            "p_bloque": 1.0,
+            "p_min": 0.84,
+            "p_max": 0.880625,
+            "interpretable": false
+          },
+          {
+            "n_obs": 1,
+            "n_eventos": 1.0,
+            "n_no_eventos": 0.0,
+            "p_bloque": 1.0,
+            "p_min": 0.89,
+            "p_max": 0.89,
+            "interpretable": false
+          },
+          {
+            "n_obs": 735,
+            "n_eventos": 735.0,
+            "n_no_eventos": 0.0,
+            "p_bloque": 1.0,
+            "p_min": 0.975,
+            "p_max": 1.0,
+            "interpretable": false
+          }
+        ],
+        "TRAIN": {
+          "n": 2564,
+          "n_positivos": 1853,
+          "n_negativos": 711,
+          "prevalencia": 0.722699,
+          "auc": {
+            "auc": 0.823191,
+            "ic95_agrupado": [
+              0.809151,
+              0.837304
+            ],
+            "amplitud": 0.028153,
+            "n_grupos_independientes": 2564,
+            "n_nominal": 2564,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.140675,
+          "logloss": 0.409692,
+          "ece": 0.0,
+          "calibracion": {
+            "n_bloques": 10,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.192925,
+            "ece_calibrado": 0.0,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.77775,
+            "auc_calibrado": 0.823191,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.192925,
+          "brier_sin_calibrar": 0.175285,
+          "pr_auc": 0.941226,
+          "corp_murphy": {
+            "brier": 0.140675,
+            "mcb_reliability": 0.0,
+            "dsc_resolution": 0.059708,
+            "unc_uncertainty": 0.200405,
+            "residuo": -2.2e-05,
+            "bloques": [
+              {
+                "bin": 3,
+                "n": 560,
+                "n_eventos": 182,
+                "n_no_eventos": 378,
+                "p_medio": 0.325,
+                "y_medio": 0.325,
+                "interpretable": true
+              },
+              {
+                "bin": 7,
+                "n": 1166,
+                "n_eventos": 833,
+                "n_no_eventos": 333,
+                "p_medio": 0.714408,
+                "y_medio": 0.714408,
+                "interpretable": true
+              },
+              {
+                "bin": 9,
+                "n": 838,
+                "n_eventos": 838,
+                "n_no_eventos": 0,
+                "p_medio": 1.0,
+                "y_medio": 1.0,
+                "interpretable": false
+              }
+            ],
+            "bloques_no_interpretables": [
+              9
+            ],
+            "advertencia": "n=2564, 3 bloques ocupados, 1 sin eventos suficientes",
+            "interpretable": false
+          }
+        },
+        "VALIDATION": {
+          "n": 641,
+          "n_positivos": 481,
+          "n_negativos": 160,
+          "prevalencia": 0.75039,
+          "auc": {
+            "auc": 0.810311,
+            "ic95_agrupado": [
+              0.780957,
+              0.839949
+            ],
+            "amplitud": 0.058993,
+            "n_grupos_independientes": 641,
+            "n_nominal": 641,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.139444,
+          "logloss": 0.402918,
+          "ece": 0.026359,
+          "calibracion": {
+            "n_bloques": 10,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.201288,
+            "ece_calibrado": 0.026359,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.763754,
+            "auc_calibrado": 0.810311,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.201288,
+          "brier_sin_calibrar": 0.189047,
+          "pr_auc": 0.936765,
+          "corp_murphy": {
+            "brier": 0.139444,
+            "mcb_reliability": 0.001581,
+            "dsc_resolution": 0.050084,
+            "unc_uncertainty": 0.187305,
+            "residuo": 0.000642,
+            "bloques": [
+              {
+                "bin": 3,
+                "n": 149,
+                "n_eventos": 60,
+                "n_no_eventos": 89,
+                "p_medio": 0.324542,
+                "y_medio": 0.402685,
+                "interpretable": true
+              },
+              {
+                "bin": 7,
+                "n": 267,
+                "n_eventos": 196,
+                "n_no_eventos": 71,
+                "p_medio": 0.714408,
+                "y_medio": 0.734082,
+                "interpretable": true
+              },
+              {
+                "bin": 9,
+                "n": 225,
+                "n_eventos": 225,
+                "n_no_eventos": 0,
+                "p_medio": 1.0,
+                "y_medio": 1.0,
+                "interpretable": false
+              }
+            ],
+            "bloques_no_interpretables": [
+              9
+            ],
+            "advertencia": "n=641, 3 bloques ocupados, 1 sin eventos suficientes",
+            "interpretable": false
+          }
+        },
+        "TEST": {
+          "n": 641,
+          "n_positivos": 458,
+          "n_negativos": 183,
+          "prevalencia": 0.714509,
+          "auc": {
+            "auc": 0.841447,
+            "ic95_agrupado": [
+              0.813323,
+              0.86846
+            ],
+            "amplitud": 0.055137,
+            "n_grupos_independientes": 641,
+            "n_nominal": 641,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.132678,
+          "logloss": 0.389701,
+          "ece": 0.013352,
+          "calibracion": {
+            "n_bloques": 10,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.206671,
+            "ece_calibrado": 0.013352,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.78877,
+            "auc_calibrado": 0.841447,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.206671,
+          "brier_sin_calibrar": 0.169081,
+          "pr_auc": 0.944229,
+          "corp_murphy": {
+            "brier": 0.132678,
+            "mcb_reliability": 0.000621,
+            "dsc_resolution": 0.072437,
+            "unc_uncertainty": 0.203986,
+            "residuo": 0.000507,
+            "bloques": [
+              {
+                "bin": 3,
+                "n": 146,
+                "n_eventos": 40,
+                "n_no_eventos": 106,
+                "p_medio": 0.325972,
+                "y_medio": 0.273973,
+                "interpretable": true
+              },
+              {
+                "bin": 7,
+                "n": 273,
+                "n_eventos": 196,
+                "n_no_eventos": 77,
+                "p_medio": 0.714408,
+                "y_medio": 0.717949,
+                "interpretable": true
+              },
+              {
+                "bin": 9,
+                "n": 222,
+                "n_eventos": 222,
+                "n_no_eventos": 0,
+                "p_medio": 1.0,
+                "y_medio": 1.0,
+                "interpretable": false
+              }
+            ],
+            "bloques_no_interpretables": [
+              9
+            ],
+            "advertencia": "n=641, 3 bloques ocupados, 1 sin eventos suficientes",
+            "interpretable": false
+          }
+        },
+        "TEST_CIEGO": {
+          "n": 428,
+          "n_positivos": 297,
+          "n_negativos": 131,
+          "prevalencia": 0.693925,
+          "auc": {
+            "auc": 0.852404,
+            "ic95_agrupado": [
+              0.820465,
+              0.882417
+            ],
+            "amplitud": 0.061952,
+            "n_grupos_independientes": 428,
+            "n_nominal": 428,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.136315,
+          "logloss": 0.395311,
+          "ece": 0.036143,
+          "calibracion": {
+            "n_bloques": 10,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.175522,
+            "ece_calibrado": 0.036143,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.809944,
+            "auc_calibrado": 0.852404,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.175522,
+          "brier_sin_calibrar": 0.159293,
+          "pr_auc": 0.940272,
+          "corp_murphy": {
+            "brier": 0.136315,
+            "mcb_reliability": 0.002174,
+            "dsc_resolution": 0.078178,
+            "unc_uncertainty": 0.212393,
+            "residuo": -7.4e-05,
+            "bloques": [
+              {
+                "bin": 3,
+                "n": 96,
+                "n_eventos": 24,
+                "n_no_eventos": 72,
+                "p_medio": 0.326091,
+                "y_medio": 0.25,
+                "interpretable": true
+              },
+              {
+                "bin": 7,
+                "n": 178,
+                "n_eventos": 119,
+                "n_no_eventos": 59,
+                "p_medio": 0.714408,
+                "y_medio": 0.668539,
+                "interpretable": true
+              },
+              {
+                "bin": 9,
+                "n": 154,
+                "n_eventos": 154,
+                "n_no_eventos": 0,
+                "p_medio": 1.0,
+                "y_medio": 1.0,
+                "interpretable": false
+              }
+            ],
+            "bloques_no_interpretables": [
+              9
+            ],
+            "advertencia": "n=428, 3 bloques ocupados, 1 sin eventos suficientes",
+            "interpretable": false
+          }
+        }
+      },
+      "FLUJO_COMBINADO": {
+        "_pav_bloques": [
+          {
+            "n_obs": 389,
+            "n_eventos": 34.0,
+            "n_no_eventos": 355.0,
+            "p_bloque": 0.08740359897172237,
+            "p_min": 1.0000000000000008e-06,
+            "p_max": 0.0007643340641724322,
+            "interpretable": true
+          },
+          {
+            "n_obs": 461,
+            "n_eventos": 213.0,
+            "n_no_eventos": 248.0,
+            "p_bloque": 0.46203904555314534,
+            "p_min": 0.0014493776445605312,
+            "p_max": 0.0016210570010440019,
+            "interpretable": true
+          },
+          {
+            "n_obs": 114,
+            "n_eventos": 73.0,
+            "n_no_eventos": 41.0,
+            "p_bloque": 0.6403508771929824,
+            "p_min": 0.002058819661457898,
+            "p_max": 0.42705871304427895,
+            "interpretable": true
+          },
+          {
+            "n_obs": 666,
+            "n_eventos": 603.0,
+            "n_no_eventos": 63.0,
+            "p_bloque": 0.9054054054054054,
+            "p_min": 0.48750000000000004,
+            "p_max": 0.7131507849951871,
+            "interpretable": true
+          },
+          {
+            "n_obs": 631,
+            "n_eventos": 627.0,
+            "n_no_eventos": 4.0,
+            "p_bloque": 0.993660855784469,
+            "p_min": 0.7580623838290153,
+            "p_max": 0.9993844970072557,
+            "interpretable": false
+          },
+          {
+            "n_obs": 71,
+            "n_eventos": 71.0,
+            "n_no_eventos": 0.0,
+            "p_bloque": 1.0,
+            "p_min": 0.9994037548828136,
+            "p_max": 0.9994379791728439,
+            "interpretable": false
+          },
+          {
+            "n_obs": 26,
+            "n_eventos": 26.0,
+            "n_no_eventos": 0.0,
+            "p_bloque": 1.0,
+            "p_min": 0.9994524140094323,
+            "p_max": 0.9995486366384524,
+            "interpretable": false
+          },
+          {
+            "n_obs": 206,
+            "n_eventos": 206.0,
+            "n_no_eventos": 0.0,
+            "p_bloque": 1.0,
+            "p_min": 0.9995637543945901,
+            "p_max": 0.999999,
+            "interpretable": false
+          }
+        ],
+        "TRAIN": {
+          "n": 2564,
+          "n_positivos": 1853,
+          "n_negativos": 711,
+          "prevalencia": 0.722699,
+          "auc": {
+            "auc": 0.926676,
+            "ic95_agrupado": [
+              0.917325,
+              0.936041
+            ],
+            "amplitud": 0.018715,
+            "n_grupos_independientes": 2564,
+            "n_nominal": 2564,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.090828,
+          "logloss": 0.288896,
+          "ece": 0.0,
+          "calibracion": {
+            "n_bloques": 8,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.259714,
+            "ece_calibrado": 0.0,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.888533,
+            "auc_calibrado": 0.926676,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.259714,
+          "brier_sin_calibrar": 0.195573,
+          "pr_auc": 0.969386,
+          "corp_murphy": {
+            "brier": 0.090828,
+            "mcb_reliability": 0.0,
+            "dsc_resolution": 0.108337,
+            "unc_uncertainty": 0.200405,
+            "residuo": -0.00124,
+            "bloques": [
+              {
+                "bin": 0,
+                "n": 389,
+                "n_eventos": 34,
+                "n_no_eventos": 355,
+                "p_medio": 0.087404,
+                "y_medio": 0.087404,
+                "interpretable": true
+              },
+              {
+                "bin": 4,
+                "n": 461,
+                "n_eventos": 213,
+                "n_no_eventos": 248,
+                "p_medio": 0.462039,
+                "y_medio": 0.462039,
+                "interpretable": true
+              },
+              {
+                "bin": 6,
+                "n": 114,
+                "n_eventos": 73,
+                "n_no_eventos": 41,
+                "p_medio": 0.640351,
+                "y_medio": 0.640351,
+                "interpretable": true
+              },
+              {
+                "bin": 9,
+                "n": 1600,
+                "n_eventos": 1533,
+                "n_no_eventos": 67,
+                "p_medio": 0.958125,
+                "y_medio": 0.958125,
+                "interpretable": true
+              }
+            ],
+            "bloques_no_interpretables": [],
+            "advertencia": "n=2564, 4 bloques ocupados, 0 sin eventos suficientes",
+            "interpretable": true
+          }
+        },
+        "VALIDATION": {
+          "n": 641,
+          "n_positivos": 481,
+          "n_negativos": 160,
+          "prevalencia": 0.75039,
+          "auc": {
+            "auc": 0.921856,
+            "ic95_agrupado": [
+              0.900885,
+              0.941999
+            ],
+            "amplitud": 0.041114,
+            "n_grupos_independientes": 641,
+            "n_nominal": 641,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.093943,
+          "logloss": 0.298804,
+          "ece": 0.036976,
+          "calibracion": {
+            "n_bloques": 8,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.292156,
+            "ece_calibrado": 0.036976,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.885479,
+            "auc_calibrado": 0.921856,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.292156,
+          "brier_sin_calibrar": 0.222927,
+          "pr_auc": 0.968707,
+          "corp_murphy": {
+            "brier": 0.093943,
+            "mcb_reliability": 0.001985,
+            "dsc_resolution": 0.095592,
+            "unc_uncertainty": 0.187305,
+            "residuo": 0.000245,
+            "bloques": [
+              {
+                "bin": 0,
+                "n": 102,
+                "n_eventos": 18,
+                "n_no_eventos": 84,
+                "p_medio": 0.087404,
+                "y_medio": 0.176471,
+                "interpretable": true
+              },
+              {
+                "bin": 4,
+                "n": 114,
+                "n_eventos": 58,
+                "n_no_eventos": 56,
+                "p_medio": 0.462039,
+                "y_medio": 0.508772,
+                "interpretable": true
+              },
+              {
+                "bin": 6,
+                "n": 33,
+                "n_eventos": 21,
+                "n_no_eventos": 12,
+                "p_medio": 0.640351,
+                "y_medio": 0.636364,
+                "interpretable": true
+              },
+              {
+                "bin": 9,
+                "n": 392,
+                "n_eventos": 384,
+                "n_no_eventos": 8,
+                "p_medio": 0.95623,
+                "y_medio": 0.979592,
+                "interpretable": false
+              }
+            ],
+            "bloques_no_interpretables": [
+              9
+            ],
+            "advertencia": "n=641, 4 bloques ocupados, 1 sin eventos suficientes",
+            "interpretable": false
+          }
+        },
+        "TEST": {
+          "n": 641,
+          "n_positivos": 458,
+          "n_negativos": 183,
+          "prevalencia": 0.714509,
+          "auc": {
+            "auc": 0.928872,
+            "ic95_agrupado": [
+              0.908482,
+              0.947516
+            ],
+            "amplitud": 0.039034,
+            "n_grupos_independientes": 641,
+            "n_nominal": 641,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.090093,
+          "logloss": 0.29092,
+          "ece": 0.015613,
+          "calibracion": {
+            "n_bloques": 8,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.284817,
+            "ece_calibrado": 0.015613,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.893556,
+            "auc_calibrado": 0.928872,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.284817,
+          "brier_sin_calibrar": 0.215547,
+          "pr_auc": 0.964726,
+          "corp_murphy": {
+            "brier": 0.090093,
+            "mcb_reliability": 0.000419,
+            "dsc_resolution": 0.114052,
+            "unc_uncertainty": 0.203986,
+            "residuo": -0.00026,
+            "bloques": [
+              {
+                "bin": 0,
+                "n": 109,
+                "n_eventos": 11,
+                "n_no_eventos": 98,
+                "p_medio": 0.087404,
+                "y_medio": 0.100917,
+                "interpretable": true
+              },
+              {
+                "bin": 4,
+                "n": 117,
+                "n_eventos": 54,
+                "n_no_eventos": 63,
+                "p_medio": 0.462039,
+                "y_medio": 0.461538,
+                "interpretable": true
+              },
+              {
+                "bin": 6,
+                "n": 34,
+                "n_eventos": 24,
+                "n_no_eventos": 10,
+                "p_medio": 0.640351,
+                "y_medio": 0.705882,
+                "interpretable": true
+              },
+              {
+                "bin": 9,
+                "n": 381,
+                "n_eventos": 369,
+                "n_no_eventos": 12,
+                "p_medio": 0.952104,
+                "y_medio": 0.968504,
+                "interpretable": true
+              }
+            ],
+            "bloques_no_interpretables": [],
+            "advertencia": "n=641, 4 bloques ocupados, 0 sin eventos suficientes",
+            "interpretable": true
+          }
+        },
+        "TEST_CIEGO": {
+          "n": 428,
+          "n_positivos": 297,
+          "n_negativos": 131,
+          "prevalencia": 0.693925,
+          "auc": {
+            "auc": 0.924178,
+            "ic95_agrupado": [
+              0.900581,
+              0.946014
+            ],
+            "amplitud": 0.045433,
+            "n_grupos_independientes": 428,
+            "n_nominal": 428,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.095866,
+          "logloss": 0.301834,
+          "ece": 0.016036,
+          "calibracion": {
+            "n_bloques": 8,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.285782,
+            "ece_calibrado": 0.016036,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.882386,
+            "auc_calibrado": 0.924178,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.285782,
+          "brier_sin_calibrar": 0.220923,
+          "pr_auc": 0.965262,
+          "corp_murphy": {
+            "brier": 0.095866,
+            "mcb_reliability": 0.00085,
+            "dsc_resolution": 0.115833,
+            "unc_uncertainty": 0.212393,
+            "residuo": -0.001544,
+            "bloques": [
+              {
+                "bin": 0,
+                "n": 72,
+                "n_eventos": 4,
+                "n_no_eventos": 68,
+                "p_medio": 0.087404,
+                "y_medio": 0.055556,
+                "interpretable": false
+              },
+              {
+                "bin": 4,
+                "n": 84,
+                "n_eventos": 40,
+                "n_no_eventos": 44,
+                "p_medio": 0.462039,
+                "y_medio": 0.47619,
+                "interpretable": true
+              },
+              {
+                "bin": 6,
+                "n": 27,
+                "n_eventos": 20,
+                "n_no_eventos": 7,
+                "p_medio": 0.640351,
+                "y_medio": 0.740741,
+                "interpretable": false
+              },
+              {
+                "bin": 9,
+                "n": 245,
+                "n_eventos": 233,
+                "n_no_eventos": 12,
+                "p_medio": 0.953759,
+                "y_medio": 0.95102,
+                "interpretable": true
+              }
+            ],
+            "bloques_no_interpretables": [
+              0,
+              6
+            ],
+            "advertencia": "n=428, 4 bloques ocupados, 2 sin eventos suficientes",
+            "interpretable": false
+          }
+        }
+      }
+    }
+  },
+  "evento_2_lista_publicacion": {
+    "evento": "Y_OFERTA_LISTA_PARA_PUBLICACION",
+    "columna": "y_lista",
+    "por_rol": {
+      "EVALUADOR_A_SECRETARIA_ACADEMICA": {
+        "_pav_bloques": [
+          {
+            "n_obs": 2564,
+            "n_eventos": 2315.0,
+            "n_no_eventos": 249.0,
+            "p_bloque": 0.9028861154446178,
+            "p_min": 0.0,
+            "p_max": 1.0,
+            "interpretable": true
+          }
+        ],
+        "TRAIN": {
+          "n": 2564,
+          "n_positivos": 2315,
+          "n_negativos": 249,
+          "prevalencia": 0.902886,
+          "auc": {
+            "auc": 0.399031,
+            "ic95_agrupado": [
+              0.369524,
+              0.426754
+            ],
+            "amplitud": 0.05723,
+            "n_grupos_independientes": 2564,
+            "n_nominal": 2564,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.576846,
+          "logloss": 15.424527,
+          "ece": 0.595305,
+          "calibracion": {
+            "n_bloques": 1,
+            "colapsa_a_constante": true,
+            "ece_sin_calibrar": 0.595305,
+            "ece_calibrado": 0.0,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.399031,
+            "auc_calibrado": 0.5,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": false,
+            "auc_de_referencia": "sin_calibrar",
+            "motivo_no_utilizable": "la escalera colapsó a un solo bloque: la salida es constante y la discriminación se anula por empate total",
+            "veredicto": "NO_UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.595305,
+          "brier_sin_calibrar": 0.576846,
+          "pr_auc": 0.885769,
+          "corp_murphy": {
+            "brier": 0.576846,
+            "mcb_reliability": 0.515929,
+            "dsc_resolution": 0.026766,
+            "unc_uncertainty": 0.087683,
+            "residuo": 0.0,
+            "bloques": [
+              {
+                "bin": 0,
+                "n": 1396,
+                "n_eventos": 1327,
+                "n_no_eventos": 69,
+                "p_medio": 0.0,
+                "y_medio": 0.950573,
+                "interpretable": true
+              },
+              {
+                "bin": 4,
+                "n": 76,
+                "n_eventos": 76,
+                "n_no_eventos": 0,
+                "p_medio": 0.4875,
+                "y_medio": 1.0,
+                "interpretable": false
+              },
+              {
+                "bin": 5,
+                "n": 79,
+                "n_eventos": 0,
+                "n_no_eventos": 79,
+                "p_medio": 0.5875,
+                "y_medio": 0.0,
+                "interpretable": false
+              },
+              {
+                "bin": 6,
+                "n": 25,
+                "n_eventos": 25,
+                "n_no_eventos": 0,
+                "p_medio": 0.6875,
+                "y_medio": 1.0,
+                "interpretable": false
+              },
+              {
+                "bin": 7,
+                "n": 35,
+                "n_eventos": 33,
+                "n_no_eventos": 2,
+                "p_medio": 0.7375,
+                "y_medio": 0.942857,
+                "interpretable": false
+              },
+              {
+                "bin": 9,
+                "n": 953,
+                "n_eventos": 854,
+                "n_no_eventos": 99,
+                "p_medio": 1.0,
+                "y_medio": 0.896118,
+                "interpretable": true
+              }
+            ],
+            "bloques_no_interpretables": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "advertencia": "n=2564, 6 bloques ocupados, 4 sin eventos suficientes",
+            "interpretable": false
+          }
+        },
+        "VALIDATION": {
+          "n": 641,
+          "n_positivos": 582,
+          "n_negativos": 59,
+          "prevalencia": 0.907956,
+          "auc": {
+            "auc": 0.346089,
+            "ic95_agrupado": [
+              0.289286,
+              0.407563
+            ],
+            "amplitud": 0.118277,
+            "n_grupos_independientes": 641,
+            "n_nominal": 641,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.608493,
+          "logloss": 16.423675,
+          "ece": 0.62342,
+          "calibracion": {
+            "n_bloques": 1,
+            "colapsa_a_constante": true,
+            "ece_sin_calibrar": 0.62342,
+            "ece_calibrado": 0.00507,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.346089,
+            "auc_calibrado": 0.5,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": false,
+            "auc_de_referencia": "sin_calibrar",
+            "motivo_no_utilizable": "la escalera colapsó a un solo bloque: la salida es constante y la discriminación se anula por empate total",
+            "veredicto": "NO_UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.62342,
+          "brier_sin_calibrar": 0.608493,
+          "pr_auc": 0.867477,
+          "corp_murphy": {
+            "brier": 0.608493,
+            "mcb_reliability": 0.548061,
+            "dsc_resolution": 0.02314,
+            "unc_uncertainty": 0.083572,
+            "residuo": 0.0,
+            "bloques": [
+              {
+                "bin": 0,
+                "n": 363,
+                "n_eventos": 350,
+                "n_no_eventos": 13,
+                "p_medio": 0.0,
+                "y_medio": 0.964187,
+                "interpretable": true
+              },
+              {
+                "bin": 4,
+                "n": 14,
+                "n_eventos": 14,
+                "n_no_eventos": 0,
+                "p_medio": 0.4875,
+                "y_medio": 1.0,
+                "interpretable": false
+              },
+              {
+                "bin": 5,
+                "n": 16,
+                "n_eventos": 0,
+                "n_no_eventos": 16,
+                "p_medio": 0.5875,
+                "y_medio": 0.0,
+                "interpretable": false
+              },
+              {
+                "bin": 6,
+                "n": 3,
+                "n_eventos": 3,
+                "n_no_eventos": 0,
+                "p_medio": 0.6875,
+                "y_medio": 1.0,
+                "interpretable": false
+              },
+              {
+                "bin": 7,
+                "n": 8,
+                "n_eventos": 8,
+                "n_no_eventos": 0,
+                "p_medio": 0.7375,
+                "y_medio": 1.0,
+                "interpretable": false
+              },
+              {
+                "bin": 9,
+                "n": 237,
+                "n_eventos": 207,
+                "n_no_eventos": 30,
+                "p_medio": 1.0,
+                "y_medio": 0.873418,
+                "interpretable": true
+              }
+            ],
+            "bloques_no_interpretables": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "advertencia": "n=641, 6 bloques ocupados, 4 sin eventos suficientes",
+            "interpretable": false
+          }
+        },
+        "TEST": {
+          "n": 641,
+          "n_positivos": 591,
+          "n_negativos": 50,
+          "prevalencia": 0.921997,
+          "auc": {
+            "auc": 0.372132,
+            "ic95_agrupado": [
+              0.307546,
+              0.436588
+            ],
+            "amplitud": 0.129042,
+            "n_grupos_independientes": 641,
+            "n_nominal": 641,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.623787,
+          "logloss": 16.698697,
+          "ece": 0.64454,
+          "calibracion": {
+            "n_bloques": 1,
+            "colapsa_a_constante": true,
+            "ece_sin_calibrar": 0.64454,
+            "ece_calibrado": 0.019111,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.372132,
+            "auc_calibrado": 0.5,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": false,
+            "auc_de_referencia": "sin_calibrar",
+            "motivo_no_utilizable": "la escalera colapsó a un solo bloque: la salida es constante y la discriminación se anula por empate total",
+            "veredicto": "NO_UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.64454,
+          "brier_sin_calibrar": 0.623787,
+          "pr_auc": 0.896069,
+          "corp_murphy": {
+            "brier": 0.623787,
+            "mcb_reliability": 0.574438,
+            "dsc_resolution": 0.02257,
+            "unc_uncertainty": 0.071919,
+            "residuo": 0.0,
+            "bloques": [
+              {
+                "bin": 0,
+                "n": 382,
+                "n_eventos": 367,
+                "n_no_eventos": 15,
+                "p_medio": 0.0,
+                "y_medio": 0.960733,
+                "interpretable": true
+              },
+              {
+                "bin": 4,
+                "n": 28,
+                "n_eventos": 28,
+                "n_no_eventos": 0,
+                "p_medio": 0.4875,
+                "y_medio": 1.0,
+                "interpretable": false
+              },
+              {
+                "bin": 5,
+                "n": 16,
+                "n_eventos": 0,
+                "n_no_eventos": 16,
+                "p_medio": 0.5875,
+                "y_medio": 0.0,
+                "interpretable": false
+              },
+              {
+                "bin": 6,
+                "n": 5,
+                "n_eventos": 5,
+                "n_no_eventos": 0,
+                "p_medio": 0.6875,
+                "y_medio": 1.0,
+                "interpretable": false
+              },
+              {
+                "bin": 7,
+                "n": 7,
+                "n_eventos": 7,
+                "n_no_eventos": 0,
+                "p_medio": 0.7375,
+                "y_medio": 1.0,
+                "interpretable": false
+              },
+              {
+                "bin": 9,
+                "n": 203,
+                "n_eventos": 184,
+                "n_no_eventos": 19,
+                "p_medio": 1.0,
+                "y_medio": 0.906404,
+                "interpretable": true
+              }
+            ],
+            "bloques_no_interpretables": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "advertencia": "n=641, 6 bloques ocupados, 4 sin eventos suficientes",
+            "interpretable": false
+          }
+        },
+        "TEST_CIEGO": {
+          "n": 428,
+          "n_positivos": 398,
+          "n_negativos": 30,
+          "prevalencia": 0.929907,
+          "auc": {
+            "auc": 0.421566,
+            "ic95_agrupado": [
+              0.343662,
+              0.502937
+            ],
+            "amplitud": 0.159275,
+            "n_grupos_independientes": 428,
+            "n_nominal": 428,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.619376,
+          "logloss": 16.528068,
+          "ece": 0.63861,
+          "calibracion": {
+            "n_bloques": 1,
+            "colapsa_a_constante": true,
+            "ece_sin_calibrar": 0.63861,
+            "ece_calibrado": 0.02702,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.421566,
+            "auc_calibrado": 0.5,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": false,
+            "auc_de_referencia": "sin_calibrar",
+            "motivo_no_utilizable": "la escalera colapsó a un solo bloque: la salida es constante y la discriminación se anula por empate total",
+            "veredicto": "NO_UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.63861,
+          "brier_sin_calibrar": 0.619376,
+          "pr_auc": 0.927559,
+          "corp_murphy": {
+            "brier": 0.619376,
+            "mcb_reliability": 0.583614,
+            "dsc_resolution": 0.029419,
+            "unc_uncertainty": 0.06518,
+            "residuo": 0.0,
+            "bloques": [
+              {
+                "bin": 0,
+                "n": 260,
+                "n_eventos": 250,
+                "n_no_eventos": 10,
+                "p_medio": 0.0,
+                "y_medio": 0.961538,
+                "interpretable": true
+              },
+              {
+                "bin": 4,
+                "n": 14,
+                "n_eventos": 14,
+                "n_no_eventos": 0,
+                "p_medio": 0.4875,
+                "y_medio": 1.0,
+                "interpretable": false
+              },
+              {
+                "bin": 5,
+                "n": 14,
+                "n_eventos": 0,
+                "n_no_eventos": 14,
+                "p_medio": 0.5875,
+                "y_medio": 0.0,
+                "interpretable": false
+              },
+              {
+                "bin": 6,
+                "n": 5,
+                "n_eventos": 5,
+                "n_no_eventos": 0,
+                "p_medio": 0.6875,
+                "y_medio": 1.0,
+                "interpretable": false
+              },
+              {
+                "bin": 7,
+                "n": 9,
+                "n_eventos": 8,
+                "n_no_eventos": 1,
+                "p_medio": 0.7375,
+                "y_medio": 0.888889,
+                "interpretable": false
+              },
+              {
+                "bin": 9,
+                "n": 126,
+                "n_eventos": 121,
+                "n_no_eventos": 5,
+                "p_medio": 1.0,
+                "y_medio": 0.960317,
+                "interpretable": false
+              }
+            ],
+            "bloques_no_interpretables": [
+              4,
+              5,
+              6,
+              7,
+              9
+            ],
+            "advertencia": "n=428, 6 bloques ocupados, 5 sin eventos suficientes",
+            "interpretable": false
+          }
+        }
+      },
+      "EVALUADOR_B_REGISTRO_CONTROL": {
+        "_pav_bloques": [
+          {
+            "n_obs": 1173,
+            "n_eventos": 1009.0,
+            "n_no_eventos": 164.0,
+            "p_bloque": 0.8601875532821824,
+            "p_min": 0.0,
+            "p_max": 0.6875,
+            "interpretable": true
+          },
+          {
+            "n_obs": 1391,
+            "n_eventos": 1306.0,
+            "n_no_eventos": 85.0,
+            "p_bloque": 0.9388928828181164,
+            "p_min": 0.706625,
+            "p_max": 1.0,
+            "interpretable": true
+          }
+        ],
+        "TRAIN": {
+          "n": 2564,
+          "n_positivos": 2315,
+          "n_negativos": 249,
+          "prevalencia": 0.902886,
+          "auc": {
+            "auc": 0.611391,
+            "ic95_agrupado": [
+              0.580763,
+              0.642124
+            ],
+            "amplitud": 0.061361,
+            "n_grupos_independientes": 2564,
+            "n_nominal": 2564,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.086145,
+          "logloss": 0.30989,
+          "ece": 0.0,
+          "calibracion": {
+            "n_bloques": 2,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.333859,
+            "ece_calibrado": 0.0,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.531408,
+            "auc_calibrado": 0.611391,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.333859,
+          "brier_sin_calibrar": 0.275991,
+          "pr_auc": 0.93394,
+          "corp_murphy": {
+            "brier": 0.086145,
+            "mcb_reliability": 0.0,
+            "dsc_resolution": 0.001537,
+            "unc_uncertainty": 0.087683,
+            "residuo": 0.0,
+            "bloques": [
+              {
+                "bin": 8,
+                "n": 1173,
+                "n_eventos": 1009,
+                "n_no_eventos": 164,
+                "p_medio": 0.860188,
+                "y_medio": 0.860188,
+                "interpretable": true
+              },
+              {
+                "bin": 9,
+                "n": 1391,
+                "n_eventos": 1306,
+                "n_no_eventos": 85,
+                "p_medio": 0.938893,
+                "y_medio": 0.938893,
+                "interpretable": true
+              }
+            ],
+            "bloques_no_interpretables": [],
+            "advertencia": "n=2564, 2 bloques ocupados, 0 sin eventos suficientes",
+            "interpretable": true
+          }
+        },
+        "VALIDATION": {
+          "n": 641,
+          "n_positivos": 582,
+          "n_negativos": 59,
+          "prevalencia": 0.907956,
+          "auc": {
+            "auc": 0.569063,
+            "ic95_agrupado": [
+              0.505207,
+              0.634653
+            ],
+            "amplitud": 0.129446,
+            "n_grupos_independientes": 641,
+            "n_nominal": 641,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.083309,
+          "logloss": 0.305452,
+          "ece": 0.015439,
+          "calibracion": {
+            "n_bloques": 2,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.341347,
+            "ece_calibrado": 0.015439,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.503597,
+            "auc_calibrado": 0.569063,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.341347,
+          "brier_sin_calibrar": 0.283129,
+          "pr_auc": 0.922468,
+          "corp_murphy": {
+            "brier": 0.083309,
+            "mcb_reliability": 0.000275,
+            "dsc_resolution": 0.000538,
+            "unc_uncertainty": 0.083572,
+            "residuo": 0.0,
+            "bloques": [
+              {
+                "bin": 8,
+                "n": 289,
+                "n_eventos": 255,
+                "n_no_eventos": 34,
+                "p_medio": 0.860188,
+                "y_medio": 0.882353,
+                "interpretable": true
+              },
+              {
+                "bin": 9,
+                "n": 352,
+                "n_eventos": 327,
+                "n_no_eventos": 25,
+                "p_medio": 0.938893,
+                "y_medio": 0.928977,
+                "interpretable": true
+              }
+            ],
+            "bloques_no_interpretables": [],
+            "advertencia": "n=641, 2 bloques ocupados, 0 sin eventos suficientes",
+            "interpretable": true
+          }
+        },
+        "TEST": {
+          "n": 641,
+          "n_positivos": 591,
+          "n_negativos": 50,
+          "prevalencia": 0.921997,
+          "auc": {
+            "auc": 0.642572,
+            "ic95_agrupado": [
+              0.572271,
+              0.706417
+            ],
+            "amplitud": 0.134146,
+            "n_grupos_independientes": 641,
+            "n_nominal": 641,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.070592,
+          "logloss": 0.264782,
+          "ece": 0.01908,
+          "calibracion": {
+            "n_bloques": 2,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.327026,
+            "ece_calibrado": 0.01908,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.56665,
+            "auc_calibrado": 0.642572,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.327026,
+          "brier_sin_calibrar": 0.262334,
+          "pr_auc": 0.949323,
+          "corp_murphy": {
+            "brier": 0.070592,
+            "mcb_reliability": 0.000368,
+            "dsc_resolution": 0.001695,
+            "unc_uncertainty": 0.071919,
+            "residuo": -0.0,
+            "bloques": [
+              {
+                "bin": 8,
+                "n": 293,
+                "n_eventos": 257,
+                "n_no_eventos": 36,
+                "p_medio": 0.860188,
+                "y_medio": 0.877133,
+                "interpretable": true
+              },
+              {
+                "bin": 9,
+                "n": 348,
+                "n_eventos": 334,
+                "n_no_eventos": 14,
+                "p_medio": 0.938893,
+                "y_medio": 0.95977,
+                "interpretable": true
+              }
+            ],
+            "bloques_no_interpretables": [],
+            "advertencia": "n=641, 2 bloques ocupados, 0 sin eventos suficientes",
+            "interpretable": true
+          }
+        },
+        "TEST_CIEGO": {
+          "n": 428,
+          "n_positivos": 398,
+          "n_negativos": 30,
+          "prevalencia": 0.929907,
+          "auc": {
+            "auc": 0.567253,
+            "ic95_agrupado": [
+              0.470323,
+              0.657767
+            ],
+            "amplitud": 0.187444,
+            "n_grupos_independientes": 428,
+            "n_nominal": 428,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.065992,
+          "logloss": 0.256863,
+          "ece": 0.025769,
+          "calibracion": {
+            "n_bloques": 2,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.353908,
+            "ece_calibrado": 0.025769,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.509883,
+            "auc_calibrado": 0.567253,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.353908,
+          "brier_sin_calibrar": 0.261267,
+          "pr_auc": 0.919668,
+          "corp_murphy": {
+            "brier": 0.065992,
+            "mcb_reliability": 0.001123,
+            "dsc_resolution": 0.000312,
+            "unc_uncertainty": 0.06518,
+            "residuo": 0.0,
+            "bloques": [
+              {
+                "bin": 8,
+                "n": 189,
+                "n_eventos": 172,
+                "n_no_eventos": 17,
+                "p_medio": 0.860188,
+                "y_medio": 0.910053,
+                "interpretable": true
+              },
+              {
+                "bin": 9,
+                "n": 239,
+                "n_eventos": 226,
+                "n_no_eventos": 13,
+                "p_medio": 0.938893,
+                "y_medio": 0.945607,
+                "interpretable": true
+              }
+            ],
+            "bloques_no_interpretables": [],
+            "advertencia": "n=428, 2 bloques ocupados, 0 sin eventos suficientes",
+            "interpretable": true
+          }
+        }
+      },
+      "FLUJO_COMBINADO": {
+        "_pav_bloques": [
+          {
+            "n_obs": 1996,
+            "n_eventos": 1798.0,
+            "n_no_eventos": 198.0,
+            "p_bloque": 0.9008016032064128,
+            "p_min": 1.0000000000000008e-06,
+            "p_max": 0.9992311499739988,
+            "interpretable": true
+          },
+          {
+            "n_obs": 568,
+            "n_eventos": 517.0,
+            "n_no_eventos": 51.0,
+            "p_bloque": 0.9102112676056338,
+            "p_min": 0.999246493919643,
+            "p_max": 0.999999,
+            "interpretable": true
+          }
+        ],
+        "TRAIN": {
+          "n": 2564,
+          "n_positivos": 2315,
+          "n_negativos": 249,
+          "prevalencia": 0.902886,
+          "auc": {
+            "auc": 0.509253,
+            "ic95_agrupado": [
+              0.48262,
+              0.534843
+            ],
+            "amplitud": 0.052223,
+            "n_grupos_independientes": 2564,
+            "n_nominal": 2564,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.087668,
+          "logloss": 0.318606,
+          "ece": 0.0,
+          "calibracion": {
+            "n_bloques": 2,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.500098,
+            "ece_calibrado": 0.0,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.404922,
+            "auc_calibrado": 0.509253,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.500098,
+          "brier_sin_calibrar": 0.448388,
+          "pr_auc": 0.909548,
+          "corp_murphy": {
+            "brier": 0.087668,
+            "mcb_reliability": 0.0,
+            "dsc_resolution": 0.0,
+            "unc_uncertainty": 0.087683,
+            "residuo": -1.5e-05,
+            "bloques": [
+              {
+                "bin": 9,
+                "n": 2564,
+                "n_eventos": 2315,
+                "n_no_eventos": 249,
+                "p_medio": 0.902886,
+                "y_medio": 0.902886,
+                "interpretable": true
+              }
+            ],
+            "bloques_no_interpretables": [],
+            "advertencia": "n=2564, 1 bloques ocupados, 0 sin eventos suficientes",
+            "interpretable": true
+          }
+        },
+        "VALIDATION": {
+          "n": 641,
+          "n_positivos": 582,
+          "n_negativos": 59,
+          "prevalencia": 0.907956,
+          "auc": {
+            "auc": 0.475232,
+            "ic95_agrupado": [
+              0.414731,
+              0.534273
+            ],
+            "amplitud": 0.119541,
+            "n_grupos_independientes": 641,
+            "n_nominal": 641,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.08369,
+          "logloss": 0.30793,
+          "ece": 0.005026,
+          "calibracion": {
+            "n_bloques": 2,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.532677,
+            "ece_calibrado": 0.005026,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.345681,
+            "auc_calibrado": 0.475232,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.532677,
+          "brier_sin_calibrar": 0.475522,
+          "pr_auc": 0.894455,
+          "corp_murphy": {
+            "brier": 0.08369,
+            "mcb_reliability": 2.5e-05,
+            "dsc_resolution": 0.0,
+            "unc_uncertainty": 0.083572,
+            "residuo": 9.3e-05,
+            "bloques": [
+              {
+                "bin": 9,
+                "n": 641,
+                "n_eventos": 582,
+                "n_no_eventos": 59,
+                "p_medio": 0.90293,
+                "y_medio": 0.907956,
+                "interpretable": true
+              }
+            ],
+            "bloques_no_interpretables": [],
+            "advertencia": "n=641, 1 bloques ocupados, 0 sin eventos suficientes",
+            "interpretable": true
+          }
+        },
+        "TEST": {
+          "n": 641,
+          "n_positivos": 591,
+          "n_negativos": 50,
+          "prevalencia": 0.921997,
+          "auc": {
+            "auc": 0.515601,
+            "ic95_agrupado": [
+              0.459905,
+              0.564067
+            ],
+            "amplitud": 0.104162,
+            "n_grupos_independientes": 641,
+            "n_nominal": 641,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.072267,
+          "logloss": 0.27597,
+          "ece": 0.019419,
+          "calibracion": {
+            "n_bloques": 2,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.536529,
+            "ece_calibrado": 0.019419,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.408426,
+            "auc_calibrado": 0.515601,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.536529,
+          "brier_sin_calibrar": 0.476012,
+          "pr_auc": 0.928676,
+          "corp_murphy": {
+            "brier": 0.072267,
+            "mcb_reliability": 0.000377,
+            "dsc_resolution": 0.0,
+            "unc_uncertainty": 0.071919,
+            "residuo": -2.9e-05,
+            "bloques": [
+              {
+                "bin": 9,
+                "n": 641,
+                "n_eventos": 591,
+                "n_no_eventos": 50,
+                "p_medio": 0.902578,
+                "y_medio": 0.921997,
+                "interpretable": true
+              }
+            ],
+            "bloques_no_interpretables": [],
+            "advertencia": "n=641, 1 bloques ocupados, 0 sin eventos suficientes",
+            "interpretable": true
+          }
+        },
+        "TEST_CIEGO": {
+          "n": 428,
+          "n_positivos": 398,
+          "n_negativos": 30,
+          "prevalencia": 0.929907,
+          "auc": {
+            "auc": 0.495477,
+            "ic95_agrupado": [
+              0.416418,
+              0.565357
+            ],
+            "amplitud": 0.148938,
+            "n_grupos_independientes": 428,
+            "n_nominal": 428,
+            "metodo": "bootstrap_agrupado_por_unidad",
+            "replicas": 2000
+          },
+          "brier": 0.065951,
+          "logloss": 0.25866,
+          "ece": 0.027302,
+          "calibracion": {
+            "n_bloques": 2,
+            "colapsa_a_constante": false,
+            "ece_sin_calibrar": 0.531286,
+            "ece_calibrado": 0.027302,
+            "ece_constante_prevalencia_informativo": 0.0,
+            "nota_constante": "Una constante tiene ECE = 0 por construcción y AUC = 0.5. Se reporta como dato descriptivo, NO como criterio: no es un competidor válido de una calibración.",
+            "auc_sin_calibrar": 0.416374,
+            "auc_calibrado": 0.495477,
+            "mejora_vs_sin_calibrar": true,
+            "conserva_discriminacion": true,
+            "calibracion_utilizable": true,
+            "auc_de_referencia": "calibrado",
+            "motivo_no_utilizable": null,
+            "veredicto": "UTILIZABLE"
+          },
+          "ece_sin_calibrar": 0.531286,
+          "brier_sin_calibrar": 0.478699,
+          "pr_auc": 0.931578,
+          "corp_murphy": {
+            "brier": 0.065951,
+            "mcb_reliability": 0.000745,
+            "dsc_resolution": 0.0,
+            "unc_uncertainty": 0.06518,
+            "residuo": 2.5e-05,
+            "bloques": [
+              {
+                "bin": 9,
+                "n": 428,
+                "n_eventos": 398,
+                "n_no_eventos": 30,
+                "p_medio": 0.902604,
+                "y_medio": 0.929907,
+                "interpretable": true
+              }
+            ],
+            "bloques_no_interpretables": [],
+            "advertencia": "n=428, 1 bloques ocupados, 0 sin eventos suficientes",
+            "interpretable": true
+          }
+        }
+      }
+    }
+  },
+  "regla": "Los dos eventos NO se mezclan ni comparten denominadores."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "C",
+  "nombre": "HÍBRIDO",
+  "secuencia": [
+    "agentes evalúan",
+    "coordinador simulado recibe observaciones",
+    "evaluadores simulados reevalúan los cambios",
+    "salida final"
+  ],
+  "ts_utc": "2026-12-08T15:47:12.479239+00:00"
+}

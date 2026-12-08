@@ -1,0 +1,13 @@
+{
+  "actor_id": "COORDINADOR_ACADEMICO_SIMULADO",
+  "version": "1.0",
+  "escala": "por unidad académica simulada",
+  "atributos": {
+    "calidad_construccion": 0.72,
+    "conocimiento_contenido": 0.75,
+    "tendencia_omitir_campos": 0.18,
+    "capacidad_respuesta_dias": 5,
+    "probabilidad_correccion_exitosa": 0.88
+  },
+  "nota": "El coordinador NO es evaluador independiente de su propia oferta. Sus defectos iniciales provienen de los ESCENARIOS declarados, no de errores aleatorios sin justificación experimental."
+}

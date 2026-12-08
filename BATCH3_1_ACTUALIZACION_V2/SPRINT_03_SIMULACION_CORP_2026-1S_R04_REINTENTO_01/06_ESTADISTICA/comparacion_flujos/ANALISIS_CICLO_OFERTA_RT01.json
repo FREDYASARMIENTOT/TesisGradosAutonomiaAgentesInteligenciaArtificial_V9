@@ -1,0 +1,51 @@
+{
+  "documento": "ANALISIS_CICLO_OFERTA_RT01",
+  "ts_utc": "2026-12-08T15:49:00.829258+00:00",
+  "n_expedientes": 4274,
+  "n_versiones_totales": 15859,
+  "devoluciones": {
+    "total": 5578,
+    "expedientes_con_devolucion": 3602,
+    "por_evaluador": {
+      "A": 786,
+      "B": 2927,
+      "AMBOS": 1865
+    }
+  },
+  "ciclos_de_correccion": {
+    "total_ajustes": 5578,
+    "por_ciclo": {
+      "1": 3602,
+      "2": 1181,
+      "3": 795
+    },
+    "max_ciclos_configurado": 3,
+    "novedades_atendidas_total": 6194,
+    "novedades_totales_observadas": 11738
+  },
+  "revalidaciones": {
+    "total": 5578,
+    "devuelve_A": 1059,
+    "devuelve_B": 2435
+  },
+  "enmiendas_post_cierre": {
+    "total": 341,
+    "afectan_inscripcion": 341,
+    "tipos": {
+      "REACTIVACION_GRUPO": 158,
+      "CAMBIO_AULA_POST_CIERRE": 183
+    }
+  },
+  "porcentajes": {
+    "aprobados_a_la_primera": 15.723,
+    "corregidos_tras_devolucion": 84.277,
+    "con_novedades_residuales": 17.4778
+  },
+  "escalamientos": 747,
+  "reincidencia_observada": 2672,
+  "estados_finales": {
+    "PUBLICADA_PARA_INSCRIPCION": 3527,
+    "ESCALAMIENTO_REQUERIDO": 747
+  },
+  "autoridad_pendiente": "Si el escalamiento exige una autoridad no definida en la fuente, se declara NO_VERIFICABLE. No se inventa ningún cargo institucional."
+}

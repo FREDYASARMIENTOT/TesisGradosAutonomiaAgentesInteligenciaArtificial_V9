@@ -1,0 +1,8 @@
+{
+  "actor_id": "ORACULO_SINTETICO_R04",
+  "naturaleza": "REFERENCIA_SINTETICA",
+  "participa_en_el_flujo": false,
+  "visible_para_evaluadores": false,
+  "recibe_decisiones_de_evaluadores": false,
+  "advertencia": "Solo permite validar el simulador. NO es verdad institucional ni reemplaza la evaluación humana real."
+}

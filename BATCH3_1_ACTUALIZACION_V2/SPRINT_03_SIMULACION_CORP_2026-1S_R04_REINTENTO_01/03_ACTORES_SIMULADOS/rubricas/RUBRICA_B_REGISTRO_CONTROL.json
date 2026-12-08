@@ -1,0 +1,61 @@
+{
+  "rubrica_id": "RUB_B_REGISTRO_CONTROL",
+  "version": "1.0",
+  "evaluador": "EVALUADOR_B_REGISTRO_CONTROL",
+  "perspectiva": "integridad de registros y viabilidad de inscripción",
+  "dimensiones": {
+    "D1_integridad_identificadores": {
+      "pregunta": "¿Los identificadores y grupos están completos?",
+      "peso": 0.28,
+      "bloqueante": true,
+      "evidencia": [
+        "n_docentes",
+        "n_salones_distintos"
+      ]
+    },
+    "D2_consistencia_operativa": {
+      "pregunta": "¿La estructura de grupos y horarios es operable?",
+      "peso": 0.27,
+      "bloqueante": true,
+      "evidencia": [
+        "hora_min",
+        "hora_max",
+        "n_dias_distintos"
+      ]
+    },
+    "D3_datos_capacidad": {
+      "pregunta": "¿Los datos de capacidad permiten el registro?",
+      "peso": 0.25,
+      "bloqueante": true,
+      "evidencia": [
+        "capacidad_max",
+        "inscritos_max"
+      ]
+    },
+    "D4_disponibilidad_inscripcion": {
+      "pregunta": "¿La oferta está disponible para inscripción?",
+      "peso": 0.2,
+      "bloqueante": true,
+      "evidencia": [
+        "pct_activo",
+        "n_inactivos"
+      ]
+    }
+  },
+  "umbral_devolucion": 0.55,
+  "umbral_aprobacion": 0.75,
+  "banda_incertidumbre": [
+    0.55,
+    0.75
+  ],
+  "penalizacion_falso_positivo": 1.0,
+  "penalizacion_falso_negativo": 1.4,
+  "sensibilidad_por_dimension": {
+    "academica": 0.5,
+    "operativa": 0.95,
+    "ambas": 0.9,
+    "indeterminada": 0.35,
+    "operativa_sutil": 0.75
+  },
+  "reglas_no_verificadas": true
+}

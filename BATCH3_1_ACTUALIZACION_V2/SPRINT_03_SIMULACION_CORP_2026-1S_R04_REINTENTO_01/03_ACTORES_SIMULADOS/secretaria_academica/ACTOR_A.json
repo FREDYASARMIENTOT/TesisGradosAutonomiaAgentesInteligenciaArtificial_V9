@@ -1,0 +1,7 @@
+{
+  "actor_id": "EVALUADOR_A_SECRETARIA_ACADEMICA",
+  "naturaleza": "SIMULACION_SINTETICA",
+  "representa_a_personas_reales": false,
+  "advertencia": "Simulación del rol. NO representa a funcionarios reales y NO constituye validación humana ni institucional.",
+  "rubrica": "RUB_A_SECRETARIA_ACADEMICA"
+}

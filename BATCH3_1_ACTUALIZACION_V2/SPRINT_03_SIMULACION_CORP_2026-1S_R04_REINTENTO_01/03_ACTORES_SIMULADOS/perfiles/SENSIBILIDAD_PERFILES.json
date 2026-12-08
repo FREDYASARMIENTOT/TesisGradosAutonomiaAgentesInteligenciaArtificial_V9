@@ -1,0 +1,61 @@
+{
+  "documento": "SENSIBILIDAD_PERFILES",
+  "ts_utc": "2026-12-08T13:20:47.083281+00:00",
+  "grilla": [
+    {
+      "delta_umbral_A": 0.0,
+      "delta_umbral_B": 0.0,
+      "umbral_A_devolucion": 0.45,
+      "umbral_B_devolucion": 0.55
+    },
+    {
+      "delta_umbral_A": 0.0,
+      "delta_umbral_B": -0.1,
+      "umbral_A_devolucion": 0.45,
+      "umbral_B_devolucion": 0.45
+    },
+    {
+      "delta_umbral_A": 0.0,
+      "delta_umbral_B": 0.1,
+      "umbral_A_devolucion": 0.45,
+      "umbral_B_devolucion": 0.65
+    },
+    {
+      "delta_umbral_A": -0.1,
+      "delta_umbral_B": 0.0,
+      "umbral_A_devolucion": 0.35,
+      "umbral_B_devolucion": 0.55
+    },
+    {
+      "delta_umbral_A": -0.1,
+      "delta_umbral_B": -0.1,
+      "umbral_A_devolucion": 0.35,
+      "umbral_B_devolucion": 0.45
+    },
+    {
+      "delta_umbral_A": -0.1,
+      "delta_umbral_B": 0.1,
+      "umbral_A_devolucion": 0.35,
+      "umbral_B_devolucion": 0.65
+    },
+    {
+      "delta_umbral_A": 0.1,
+      "delta_umbral_B": 0.0,
+      "umbral_A_devolucion": 0.55,
+      "umbral_B_devolucion": 0.55
+    },
+    {
+      "delta_umbral_A": 0.1,
+      "delta_umbral_B": -0.1,
+      "umbral_A_devolucion": 0.55,
+      "umbral_B_devolucion": 0.45
+    },
+    {
+      "delta_umbral_A": 0.1,
+      "delta_umbral_B": 0.1,
+      "umbral_A_devolucion": 0.55,
+      "umbral_B_devolucion": 0.65
+    }
+  ],
+  "nota": "Grilla declarada ANTES de ejecutar. Se reporta el efecto de cada variación, sin seleccionar la que produzca el resultado deseado."
+}

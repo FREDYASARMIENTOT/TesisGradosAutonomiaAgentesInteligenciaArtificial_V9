@@ -1,0 +1,75 @@
+{
+  "documento": "MAQUINA_ESTADOS_OFERTA",
+  "ts_utc": "2026-12-08T15:47:12.479239+00:00",
+  "estados": [
+    "BORRADOR",
+    "DEVUELTA",
+    "AJUSTADA",
+    "REVALIDADA",
+    "CERRADA",
+    "ENMIENDA_POST_CIERRE",
+    "REVALIDADA_POST_CIERRE",
+    "PUBLICADA_PARA_INSCRIPCION",
+    "ESCALAMIENTO_REQUERIDO",
+    "EVIDENCIA_INSUFICIENTE",
+    "INDETERMINADO"
+  ],
+  "max_ciclos_configurado": 3,
+  "transiciones": [
+    {
+      "de": "BORRADOR",
+      "a": "PRESENTADA_A_REVISION"
+    },
+    {
+      "de": "PRESENTADA_A_REVISION",
+      "a": "EN_REVISION"
+    },
+    {
+      "de": "EN_REVISION",
+      "a": "DEVUELTA",
+      "condicion": "algún evaluador devuelve"
+    },
+    {
+      "de": "EN_REVISION",
+      "a": "APROBADA_PARA_PUBLICACION",
+      "condicion": "ninguno devuelve"
+    },
+    {
+      "de": "DEVUELTA",
+      "a": "AJUSTADA",
+      "condicion": "el coordinador crea nueva versión"
+    },
+    {
+      "de": "AJUSTADA",
+      "a": "REVALIDADA",
+      "condicion": "reevaluación"
+    },
+    {
+      "de": "REVALIDADA",
+      "a": "CERRADA"
+    },
+    {
+      "de": "CERRADA",
+      "a": "ENMIENDA_POST_CIERRE",
+      "condicion": "novedad post-cierre"
+    },
+    {
+      "de": "ENMIENDA_POST_CIERRE",
+      "a": "REVALIDADA_POST_CIERRE"
+    },
+    {
+      "de": "REVALIDADA_POST_CIERRE",
+      "a": "PUBLICADA_PARA_INSCRIPCION"
+    },
+    {
+      "de": "AJUSTADA",
+      "a": "ESCALAMIENTO_REQUERIDO",
+      "condicion": "se superan 3 ciclos"
+    }
+  ],
+  "reglas": {
+    "coordinador_no_arbitra": "El coordinador constructor NO resuelve las discrepancias entre evaluadores.",
+    "versiones_no_se_sobrescriben": "Cada ajuste crea una versión nueva; la versión cerrada se conserva.",
+    "autoridad_pendiente": "Si el escalamiento exige una autoridad no definida en la fuente, se declara NO_VERIFICABLE en lugar de inventar un cargo."
+  }
+}

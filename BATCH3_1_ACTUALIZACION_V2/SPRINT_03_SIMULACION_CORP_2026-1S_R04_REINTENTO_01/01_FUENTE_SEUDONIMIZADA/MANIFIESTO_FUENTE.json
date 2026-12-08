@@ -1,0 +1,31 @@
+{
+  "documento": "MANIFIESTO_FUENTE",
+  "ts_utc": "2026-12-08T13:19:35.147156+00:00",
+  "sha256_fuente": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+  "sha256_salidas": {
+    "UNIDADES_2026_1S.parquet": "ce9f2161e65129f76918c2b167e9e8be63853461e90d50135f0eda4ac3945297",
+    "UNIDADES_2026_1S_ACTIVIDADES.parquet": "41caa58377d2affa6718f12f37cdc439a7ce61778d5e9291157ae17c5db4c2fd",
+    "INVENTARIO_2026_1S.json": "8c8f339bae1fdbc601bc45cdc8a1d3a4922276155b90688551ffeddddd5a8ca1"
+  },
+  "supresiones": [
+    "Nombre Profesor",
+    "Doc.Profesor",
+    "Nombre Asignatura",
+    "Descripción Grupo",
+    "Actividad",
+    "Id Actividad",
+    "Id. Asignatura",
+    "Salón",
+    "Edificio",
+    "Sede",
+    "Nombre Area",
+    "Nombre Departamento"
+  ],
+  "universos_de_filas": {
+    "filas_brutas_excel": 31945,
+    "filas_tras_descartar_columnas_no_informativas": 31945,
+    "filas_utiles_finales": 31944,
+    "filas_descartadas_por_dropna": 1,
+    "nota": "Tres universos distintos. La fila descartada es un PIE DE IMPRESIÓN alojado en una columna 'Unnamed': tiene contenido, por eso dropna(how='all') sobre las 28 columnas no la quita; el filtro real es el descarte previo de columnas no informativas."
+  }
+}

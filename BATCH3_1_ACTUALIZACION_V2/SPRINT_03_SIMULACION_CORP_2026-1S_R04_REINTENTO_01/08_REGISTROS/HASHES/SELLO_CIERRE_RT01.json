@@ -1,0 +1,10 @@
+{
+  "documento": "SELLO_CIERRE_RT01",
+  "ts_utc": "2026-12-08T15:53:01.737574+00:00",
+  "hash_manifiesto_crudo": "f0393c3fdcc21a9d3c68419ac8655df1c5a4142adbfd8b0ef3c4b6eefec4899f",
+  "hash_manifiesto_canonico": "c80eb2afa13d809ad7eff4e5abcb2a1a698c9461772e8581c410fd21699b5c3d",
+  "n_archivos_sellados": 135,
+  "hanhes_de_cierre": {
+    "MANIFIESTO_INTEGRIDAD_RT01.json": "f0393c3fdcc21a9d3c68419ac8655df1c5a4142adbfd8b0ef3c4b6eefec4899f"
+  }
+}

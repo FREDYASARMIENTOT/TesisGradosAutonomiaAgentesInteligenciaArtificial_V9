@@ -1,0 +1,180 @@
+{
+  "documento": "CALIBRACION_RT01",
+  "ts_utc": "2026-12-08T15:48:09.000258+00:00",
+  "metodo": "PAV con agrupamiento por valores únicos (rangos disjuntos)",
+  "ajuste_unicamente_en": "TRAIN",
+  "n_bloques": 8,
+  "bloques": [
+    {
+      "n_obs": 389,
+      "n_eventos": 34.0,
+      "n_no_eventos": 355.0,
+      "p_bloque": 0.08740359897172237,
+      "p_min": 1.0000000000000008e-06,
+      "p_max": 0.0007643340641724322,
+      "interpretable": true
+    },
+    {
+      "n_obs": 461,
+      "n_eventos": 213.0,
+      "n_no_eventos": 248.0,
+      "p_bloque": 0.46203904555314534,
+      "p_min": 0.0014493776445605312,
+      "p_max": 0.0016210570010440019,
+      "interpretable": true
+    },
+    {
+      "n_obs": 114,
+      "n_eventos": 73.0,
+      "n_no_eventos": 41.0,
+      "p_bloque": 0.6403508771929824,
+      "p_min": 0.002058819661457898,
+      "p_max": 0.42705871304427895,
+      "interpretable": true
+    },
+    {
+      "n_obs": 666,
+      "n_eventos": 603.0,
+      "n_no_eventos": 63.0,
+      "p_bloque": 0.9054054054054054,
+      "p_min": 0.48750000000000004,
+      "p_max": 0.7131507849951871,
+      "interpretable": true
+    },
+    {
+      "n_obs": 631,
+      "n_eventos": 627.0,
+      "n_no_eventos": 4.0,
+      "p_bloque": 0.993660855784469,
+      "p_min": 0.7580623838290153,
+      "p_max": 0.9993844970072557,
+      "interpretable": false
+    },
+    {
+      "n_obs": 71,
+      "n_eventos": 71.0,
+      "n_no_eventos": 0.0,
+      "p_bloque": 1.0,
+      "p_min": 0.9994037548828136,
+      "p_max": 0.9994379791728439,
+      "interpretable": false
+    },
+    {
+      "n_obs": 26,
+      "n_eventos": 26.0,
+      "n_no_eventos": 0.0,
+      "p_bloque": 1.0,
+      "p_min": 0.9994524140094323,
+      "p_max": 0.9995486366384524,
+      "interpretable": false
+    },
+    {
+      "n_obs": 206,
+      "n_eventos": 206.0,
+      "n_no_eventos": 0.0,
+      "p_bloque": 1.0,
+      "p_min": 0.9995637543945901,
+      "p_max": 0.999999,
+      "interpretable": false
+    }
+  ],
+  "estabilidad": {
+    "replicas": 50,
+    "submuestra": 0.1,
+    "invariancia_estructura": false,
+    "n_bloques_min": 5,
+    "n_bloques_max": 9
+  },
+  "antes_despues": {
+    "EVALUADOR_A_SECRETARIA_ACADEMICA": {
+      "TRAIN": {
+        "ece_sin_calibrar": 0.354422,
+        "ece_calibrado": 0.0,
+        "brier_sin_calibrar": 0.334812,
+        "brier_calibrado": 0.153596,
+        "n": 2564
+      },
+      "VALIDATION": {
+        "ece_sin_calibrar": 0.381806,
+        "ece_calibrado": 0.029103,
+        "brier_sin_calibrar": 0.366878,
+        "brier_calibrado": 0.151378,
+        "n": 641
+      },
+      "TEST": {
+        "ece_sin_calibrar": 0.391615,
+        "ece_calibrado": 0.017938,
+        "brier_sin_calibrar": 0.370862,
+        "brier_calibrado": 0.166054,
+        "n": 641
+      },
+      "TEST_CIEGO": {
+        "ece_sin_calibrar": 0.395327,
+        "ece_calibrado": 0.002307,
+        "brier_sin_calibrar": 0.372647,
+        "brier_calibrado": 0.169236,
+        "n": 428
+      }
+    },
+    "EVALUADOR_B_REGISTRO_CONTROL": {
+      "TRAIN": {
+        "ece_sin_calibrar": 0.192925,
+        "ece_calibrado": 0.0,
+        "brier_sin_calibrar": 0.175285,
+        "brier_calibrado": 0.140675,
+        "n": 2564
+      },
+      "VALIDATION": {
+        "ece_sin_calibrar": 0.201288,
+        "ece_calibrado": 0.026359,
+        "brier_sin_calibrar": 0.189047,
+        "brier_calibrado": 0.139444,
+        "n": 641
+      },
+      "TEST": {
+        "ece_sin_calibrar": 0.206671,
+        "ece_calibrado": 0.013352,
+        "brier_sin_calibrar": 0.169081,
+        "brier_calibrado": 0.132678,
+        "n": 641
+      },
+      "TEST_CIEGO": {
+        "ece_sin_calibrar": 0.175522,
+        "ece_calibrado": 0.036143,
+        "brier_sin_calibrar": 0.159293,
+        "brier_calibrado": 0.136315,
+        "n": 428
+      }
+    },
+    "FLUJO_COMBINADO": {
+      "TRAIN": {
+        "ece_sin_calibrar": 0.259714,
+        "ece_calibrado": 0.0,
+        "brier_sin_calibrar": 0.195573,
+        "brier_calibrado": 0.090828,
+        "n": 2564
+      },
+      "VALIDATION": {
+        "ece_sin_calibrar": 0.292156,
+        "ece_calibrado": 0.036976,
+        "brier_sin_calibrar": 0.222927,
+        "brier_calibrado": 0.093943,
+        "n": 641
+      },
+      "TEST": {
+        "ece_sin_calibrar": 0.284817,
+        "ece_calibrado": 0.015613,
+        "brier_sin_calibrar": 0.215547,
+        "brier_calibrado": 0.090093,
+        "n": 641
+      },
+      "TEST_CIEGO": {
+        "ece_sin_calibrar": 0.285782,
+        "ece_calibrado": 0.016036,
+        "brier_sin_calibrar": 0.220923,
+        "brier_calibrado": 0.095866,
+        "n": 428
+      }
+    }
+  }
+}

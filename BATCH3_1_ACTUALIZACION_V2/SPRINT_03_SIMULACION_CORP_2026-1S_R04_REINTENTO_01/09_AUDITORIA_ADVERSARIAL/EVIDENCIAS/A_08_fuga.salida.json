@@ -1,0 +1,156 @@
+{
+  "fuga_unidades_en_2_particiones": 0,
+  "n_unidades": 4274,
+  "n_expedientes": 4274,
+  "unidad_igual_expediente": false,
+  "particiones": {
+    "TRAIN": 2564,
+    "TEST": 641,
+    "VALIDATION": 641,
+    "TEST_CIEGO": 428
+  },
+  "fuga_expedientes_en_2_particiones": 0,
+  "fuga_versiones_en_2_particiones": 0,
+  "n_versiones_mapeadas": 15859,
+  "nota_fuga": "La particion se asigna por unidad_id y cada expediente == una unidad. Como todas las versiones comparten expediente_id/unidad_id, no hay fuga entre versiones ni entre particiones.",
+  "oraculo_requiere_devolucion_coherente": true,
+  "oraculo_incoherencias": 0,
+  "oraculo_novedad_residual_coherente": false,
+  "oraculo_novedad_residual_incoherencias": 125,
+  "ejemplos_incoherencia_residual": [
+    {
+      "exp": "EXP_04d60a09c5154b09",
+      "esc": "E12_CASO_LIMITROFE",
+      "corregible": "None",
+      "residual_obs": false,
+      "residual_esperado": true
+    },
+    {
+      "exp": "EXP_083017e811096231",
+      "esc": "E12_CASO_LIMITROFE",
+      "corregible": "None",
+      "residual_obs": false,
+      "residual_esperado": true
+    },
+    {
+      "exp": "EXP_084678fc2ff5ac90",
+      "esc": "E12_CASO_LIMITROFE",
+      "corregible": "None",
+      "residual_obs": false,
+      "residual_esperado": true
+    },
+    {
+      "exp": "EXP_08827b9be2f396fb",
+      "esc": "E12_CASO_LIMITROFE",
+      "corregible": "None",
+      "residual_obs": false,
+      "residual_esperado": true
+    },
+    {
+      "exp": "EXP_0b842e6335338fbd",
+      "esc": "E12_CASO_LIMITROFE",
+      "corregible": "None",
+      "residual_obs": false,
+      "residual_esperado": true
+    }
+  ],
+  "evento2_por_escenario": {
+    "E01_SIN_NOVEDAD": {
+      "n": 836,
+      "residual": 0,
+      "requiere_dev": 0
+    },
+    "E02_NOVEDAD_ACADEMICA": {
+      "n": 414,
+      "residual": 0,
+      "requiere_dev": 414
+    },
+    "E03_NOVEDAD_OPERATIVA": {
+      "n": 426,
+      "residual": 0,
+      "requiere_dev": 426
+    },
+    "E04_NOVEDAD_SIMULTANEA": {
+      "n": 349,
+      "residual": 0,
+      "requiere_dev": 349
+    },
+    "E05_INFORMACION_INCOMPLETA": {
+      "n": 275,
+      "residual": 0,
+      "requiere_dev": 275
+    },
+    "E06_INFORMACION_CONTRADICTORIA": {
+      "n": 322,
+      "residual": 0,
+      "requiere_dev": 322
+    },
+    "E07_NOVEDAD_HORARIO_GRUPO": {
+      "n": 275,
+      "residual": 0,
+      "requiere_dev": 275
+    },
+    "E08_INCONSISTENCIA_DOCENTE": {
+      "n": 277,
+      "residual": 0,
+      "requiere_dev": 277
+    },
+    "E09_DIFERENCIA_VERSION": {
+      "n": 224,
+      "residual": 0,
+      "requiere_dev": 0
+    },
+    "E10_CAMBIO_POST_CIERRE": {
+      "n": 183,
+      "residual": 0,
+      "requiere_dev": 183
+    },
+    "E11_AFECTA_INSCRIPCION": {
+      "n": 158,
+      "residual": 0,
+      "requiere_dev": 158
+    },
+    "E12_CASO_LIMITROFE": {
+      "n": 125,
+      "residual": 0,
+      "requiere_dev": 0
+    },
+    "E13_ASIMETRICO": {
+      "n": 147,
+      "residual": 0,
+      "requiere_dev": 147
+    },
+    "E14_CORRECCION_PARCIAL": {
+      "n": 153,
+      "residual": 153,
+      "requiere_dev": 153
+    },
+    "E15_REINCIDENCIA": {
+      "n": 110,
+      "residual": 110,
+      "requiere_dev": 110
+    }
+  },
+  "auc_evento2_TEST_FLUJO": 0.364716,
+  "flujo_vs_oraculo_evento1": {
+    "tp": 2907,
+    "fp": 760,
+    "fn": 182,
+    "tn": 425,
+    "exactitud": 0.779598,
+    "tasa_positivos_flujo": 0.857978,
+    "tasa_positivos_oraculo": 0.722742
+  },
+  "devoluciones_vs_oraculo": {
+    "n_expedientes_con_devolucion": 3667,
+    "oraculo_positivos": 3089,
+    "coinciden": false,
+    "flujo_predice_positivo": 3667,
+    "nota": "Si el numero de expedientes con devolucion coincide con los positivos del oraculo pero el flujo tiene otro numero de positivos, la simulacion esta usando el oraculo para decidir (fuga de la referencia al flujo)."
+  },
+  "devoluciones_por_expediente_max": 3,
+  "distribucion_ciclos_devolucion": {
+    "3": 679,
+    "1": 2988
+  }
+}

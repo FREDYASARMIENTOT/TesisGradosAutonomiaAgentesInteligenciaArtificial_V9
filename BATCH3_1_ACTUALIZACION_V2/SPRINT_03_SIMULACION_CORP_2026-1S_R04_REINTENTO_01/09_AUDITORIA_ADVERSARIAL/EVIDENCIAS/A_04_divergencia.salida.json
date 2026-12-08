@@ -1,0 +1,273 @@
+{
+  "n_prob": 4274,
+  "acuerdo_observado_global": 0.512869,
+  "n_discrepancias": 2082,
+  "discrepancia_por_dimension_escenario": [
+    {
+      "dimension_esc": "academica",
+      "n": 913,
+      "p_discrepa": 0.4403066812705367
+    },
+    {
+      "dimension_esc": "ambas",
+      "n": 824,
+      "p_discrepa": 0.0
+    },
+    {
+      "dimension_esc": "indeterminada",
+      "n": 125,
+      "p_discrepa": 0.0
+    },
+    {
+      "dimension_esc": "operativa",
+      "n": 1429,
+      "p_discrepa": 0.8334499650104968
+    },
+    {
+      "dimension_esc": "operativa_sutil",
+      "n": 147,
+      "p_discrepa": 0.10204081632653061
+    }
+  ],
+  "chi2_dimension_vs_discrepancia": {
+    "chi2": 1683.375145,
+    "p_valor": 0.0,
+    "dof": 4,
+    "n": 3438,
+    "cramer_v": 0.699741
+  },
+  "eta2_dimension_explica_discrepancia": 0.393696,
+  "kappa_global": 0.091002,
+  "acuerdo_observado_recalculado": 0.512869,
+  "acuerdo_esperado": 0.464101,
+  "kappa_por_dimension_escenario": {
+    "academica": {
+      "n": 913,
+      "kappa": 0.025106,
+      "acuerdo_observado": 0.559693
+    },
+    "ambas": {
+      "n": 824,
+      "kappa": NaN,
+      "acuerdo_observado": 1.0
+    },
+    "indeterminada": {
+      "n": 125,
+      "kappa": NaN,
+      "acuerdo_observado": 1.0
+    },
+    "operativa": {
+      "n": 1429,
+      "kappa": 0.007729,
+      "acuerdo_observado": 0.16655
+    },
+    "operativa_sutil": {
+      "n": 147,
+      "kappa": 0.0,
+      "acuerdo_observado": 0.897959
+    }
+  },
+  "rango_p_discrepa_dentro_dimension": {
+    "academica": {
+      "min": 0.440307,
+      "max": 0.440307
+    },
+    "ambas": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "indeterminada": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "operativa": {
+      "min": 0.83345,
+      "max": 0.83345
+    },
+    "operativa_sutil": {
+      "min": 0.102041,
+      "max": 0.102041
+    }
+  },
+  "sensibilidad_usada_en_evaluar_A": false,
+  "sensibilidad_usada_en_evaluar_B": false,
+  "escenario_usado_en_evaluar_A": false,
+  "escenario_usado_en_evaluar_B": false,
+  "umbral_usado_en_evaluar_A": false,
+  "umbral_usado_en_evaluar_B": false,
+  "firmas": {
+    "evaluar_A": "(ev: 'dict') -> 'dict'",
+    "evaluar_B": "(ev: 'dict') -> 'dict'",
+    "escenario_es_parametro": false
+  },
+  "evidencia_perfecta": {
+    "p_dev_A": 0.0,
+    "p_dev_B": 0.0,
+    "A_devuelve": false,
+    "B_devuelve": false,
+    "novedades_A": [],
+    "novedades_B": [],
+    "nota": "evaluar_A/evaluar_B NO reciben el escenario: la decision depende solo de la evidencia. Toda divergencia A/B es inducida por el CONTENIDO que el escenario produce, no por una sensibilidad declarada."
+  },
+  "sensibilidad_por_dimension_es_codigo_muerto": true,
+  "discrepancia_por_escenario_observado": [
+    {
+      "escenario": "E01_SIN_NOVEDAD",
+      "n": 836,
+      "p": 0.5669856459330144
+    },
+    {
+      "escenario": "E02_NOVEDAD_ACADEMICA",
+      "n": 414,
+      "p": 0.42028985507246375
+    },
+    {
+      "escenario": "E03_NOVEDAD_OPERATIVA",
+      "n": 426,
+      "p": 0.9530516431924883
+    },
+    {
+      "escenario": "E04_NOVEDAD_SIMULTANEA",
+      "n": 349,
+      "p": 0.0
+    },
+    {
+      "escenario": "E05_INFORMACION_INCOMPLETA",
+      "n": 275,
+      "p": 0.3781818181818182
+    },
+    {
+      "escenario": "E06_INFORMACION_CONTRADICTORIA",
+      "n": 322,
+      "p": 0.0
+    },
+    {
+      "escenario": "E07_NOVEDAD_HORARIO_GRUPO",
+      "n": 275,
+      "p": 0.6
+    },
+    {
+      "escenario": "E08_INCONSISTENCIA_DOCENTE",
+      "n": 277,
+      "p": 0.9566787003610109
+    },
+    {
+      "escenario": "E09_DIFERENCIA_VERSION",
+      "n": 224,
+      "p": 0.5535714285714286
+    },
+    {
+      "escenario": "E10_CAMBIO_POST_CIERRE",
+      "n": 183,
+      "p": 0.5300546448087432
+    },
+    {
+      "escenario": "E11_AFECTA_INSCRIPCION",
+      "n": 158,
+      "p": 0.9556962025316456
+    },
+    {
+      "escenario": "E12_CASO_LIMITROFE",
+      "n": 125,
+      "p": 0.0
+    },
+    {
+      "escenario": "E13_ASIMETRICO",
+      "n": 147,
+      "p": 0.10204081632653061
+    },
+    {
+      "escenario": "E14_CORRECCION_PARCIAL",
+      "n": 153,
+      "p": 0.0
+    },
+    {
+      "escenario": "E15_REINCIDENCIA",
+      "n": 110,
+      "p": 0.9727272727272728
+    }
+  ],
+  "chi2_escenario_vs_discrepancia": {
+    "chi2": 1907.04045,
+    "p_valor": 0.0,
+    "dof": 14,
+    "n": 4274,
+    "cramer_v": 0.667979
+  },
+  "eta2_escenario_explica_discrepancia": 0.446196,
+  "barrido_umbral_A": [
+    {
+      "umbral_A": 0.3,
+      "kappa": 0.091002,
+      "acuerdo_observado": 0.512869,
+      "n_discrepancias": 2082
+    },
+    {
+      "umbral_A": 0.35,
+      "kappa": 0.091002,
+      "acuerdo_observado": 0.512869,
+      "n_discrepancias": 2082
+    },
+    {
+      "umbral_A": 0.4,
+      "kappa": 0.091002,
+      "acuerdo_observado": 0.512869,
+      "n_discrepancias": 2082
+    },
+    {
+      "umbral_A": 0.45,
+      "kappa": 0.091002,
+      "acuerdo_observado": 0.512869,
+      "n_discrepancias": 2082
+    },
+    {
+      "umbral_A": 0.5,
+      "kappa": 0.091002,
+      "acuerdo_observado": 0.512869,
+      "n_discrepancias": 2082
+    },
+    {
+      "umbral_A": 0.55,
+      "kappa": 0.091002,
+      "acuerdo_observado": 0.512869,
+      "n_discrepancias": 2082
+    },
+    {
+      "umbral_A": 0.6,
+      "kappa": 0.091002,
+      "acuerdo_observado": 0.512869,
+      "n_discrepancias": 2082
+    },
+    {
+      "umbral_A": 0.65,
+      "kappa": 0.091002,
+      "acuerdo_observado": 0.512869,
+      "n_discrepancias": 2082
+    },
+    {
+      "umbral_A": 0.7,
+      "kappa": 0.091002,
+      "acuerdo_observado": 0.512869,
+      "n_discrepancias": 2082
+    }
+  ],
+  "valores_unicos_p_dev_A": 3,
+  "valores_unicos_p_dev_B": 4,
+  "top_valores_p_dev_A": {
+    "0.0": 2229,
+    "0.75": 1873,
+    "0.2": 172
+  },
+  "top_valores_p_dev_B": {
+    "0.8": 3379,
+    "0.0": 528,
+    "0.1755": 250,
+    "0.27": 117
+  },
+  "correlacion_p_dev_A_B": 0.152314,
+  "correlacion_pearson": 0.152314,
+  "spearman_p_dev_A_B": {
+    "rho": 0.15874,
+    "p": 1.6115627525869153e-25
+  }
+}

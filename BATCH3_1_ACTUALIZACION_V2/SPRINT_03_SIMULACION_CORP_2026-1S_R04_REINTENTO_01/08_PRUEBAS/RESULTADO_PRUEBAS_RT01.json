@@ -1,0 +1,279 @@
+{
+  "documento": "RESULTADO_PRUEBAS_RT01",
+  "ts_utc": "2026-12-08T15:49:12.088804+00:00",
+  "n_pruebas": 34,
+  "PASA": 34,
+  "FALLA": 0,
+  "por_categoria": {
+    "privacidad": 3,
+    "versiones": 11,
+    "divergencia": 3,
+    "referencia": 2,
+    "estadistica": 6,
+    "particiones": 1,
+    "corp": 1,
+    "regresion": 7
+  },
+  "mutantes": {
+    "n": 6,
+    "detectados_por_aserciion": 6,
+    "error_cuenta_como_deteccion": false,
+    "detalle": [
+      {
+        "id": "M1_pav_no_calibra",
+        "detectado_por_aserciion": true,
+        "detalle": "ece_antes=0.0705 ece_despues=0.0000",
+        "estado": "DETECTA"
+      },
+      {
+        "id": "M2_calibracion_degenerada",
+        "detectado_por_aserciion": true,
+        "detalle": "escalera plana -> NO_UTILIZABLE (no reduce el ECE respecto de la señal sin calibrar; pierde discriminación: AUC 0.7540 -> 0.5000); escalera real -> UTILIZABLE",
+        "estado": "DETECTA"
+      },
+      {
+        "id": "M3_ausencia_vs_identidad",
+        "detectado_por_aserciion": true,
+        "detalle": "ausencias=15832 docentes_reales=1193",
+        "estado": "DETECTA"
+      },
+      {
+        "id": "M4_oraculo_sin_prediccion",
+        "detectado_por_aserciion": true,
+        "detalle": "fuga=[]",
+        "estado": "DETECTA"
+      },
+      {
+        "id": "M5_evidencia_discrimina",
+        "detectado_por_aserciion": true,
+        "detalle": "score_bueno=1.0000 score_malo=0.3750",
+        "estado": "DETECTA"
+      },
+      {
+        "id": "M6_sensibilidad_por_dimension_activa",
+        "detectado_por_aserciion": true,
+        "detalle": "A: acad=1.0000 oper=0.7375 (acad>oper=True) | B: acad=0.7906 oper=1.0000 (oper>acad=True)",
+        "estado": "DETECTA"
+      }
+    ]
+  },
+  "pruebas": [
+    {
+      "prueba": "P01_sin_pii",
+      "categoria": "privacidad",
+      "veredicto": "PASA",
+      "detalle": "nombres=1193 docs=1193 fugas=0 []"
+    },
+    {
+      "prueba": "P02_tokens_estables",
+      "categoria": "privacidad",
+      "veredicto": "PASA",
+      "detalle": "mal_formados=0 unidades_con_multiples_asignaturas=0"
+    },
+    {
+      "prueba": "P03_ausencia_no_identidad",
+      "categoria": "privacidad",
+      "veredicto": "PASA",
+      "detalle": "{\"control\": \"AUSENCIA_DE_DOCENTE_NO_ES_IDENTIDAD\", \"filas_ausente\": 15832, \"nulos_en_fuente\": 15832, \"coincide\": true, \"tokens_hmac_que_parecen_ausencia\": [], \"docentes_reales_distintos\": 1193, \"veredicto\": \"PASA\"}"
+    },
+    {
+      "prueba": "P04_integridad_unidades",
+      "categoria": "versiones",
+      "veredicto": "PASA",
+      "detalle": "suma_actividades_unidades=31944 actividades=31944"
+    },
+    {
+      "prueba": "P05_consistencia_versiones",
+      "categoria": "versiones",
+      "veredicto": "PASA",
+      "detalle": "versiones=15859 raices_no_borrador=0 duplicados=False"
+    },
+    {
+      "prueba": "P06_overlay_separado",
+      "categoria": "versiones",
+      "veredicto": "PASA",
+      "detalle": "overlay=4498 sin_flag=0 base_marcada_sintetica=False"
+    },
+    {
+      "prueba": "P07_procedencia_sintetica",
+      "categoria": "versiones",
+      "veredicto": "PASA",
+      "detalle": "n_escenarios=15 advertencia_presente=True"
+    },
+    {
+      "prueba": "P08_ceguera_AB",
+      "categoria": "divergencia",
+      "veredicto": "PASA",
+      "detalle": "fuga_A=[] fuga_B=[]"
+    },
+    {
+      "prueba": "P09_independencia_inicial",
+      "categoria": "divergencia",
+      "veredicto": "PASA",
+      "detalle": "dictámenes_iniciales=4274 hashes_iguales=0"
+    },
+    {
+      "prueba": "P10_deteccion_novedades",
+      "categoria": "referencia",
+      "veredicto": "PASA",
+      "detalle": "evaluaciones_A_iniciales=4274 con_novedad=1873"
+    },
+    {
+      "prueba": "P11_devolucion",
+      "categoria": "versiones",
+      "veredicto": "PASA",
+      "detalle": "devoluciones=5578 campos_completos=True"
+    },
+    {
+      "prueba": "P12_ajuste_oferta",
+      "categoria": "versiones",
+      "veredicto": "PASA",
+      "detalle": "ajustes=5578 derivada_igual_a_origen=0 derivadas_con_multiples_origenes=0 una_version_nueva_por_ajuste=True"
+    },
+    {
+      "prueba": "P13_revalidacion",
+      "categoria": "versiones",
+      "veredicto": "PASA",
+      "detalle": "revalidaciones=5578 ajustes=5578"
+    },
+    {
+      "prueba": "P14_enmienda_post_cierre",
+      "categoria": "versiones",
+      "veredicto": "PASA",
+      "detalle": "enmiendas=341 conserva_version_cerrada=True"
+    },
+    {
+      "prueba": "P15_referencia_independiente",
+      "categoria": "referencia",
+      "veredicto": "PASA",
+      "detalle": "columnas_prohibidas=[] visible=False"
+    },
+    {
+      "prueba": "P16_decidibilidad",
+      "categoria": "estadistica",
+      "veredicto": "PASA",
+      "detalle": "{\"p_dev_A\": {\"distintos\": 6}, \"p_dev_B\": {\"distintos\": 30}, \"p_dev_FLUJO\": {\"distintos\": 41}}"
+    },
+    {
+      "prueba": "P17_control_negativo",
+      "categoria": "estadistica",
+      "veredicto": "PASA",
+      "detalle": "valor_p=0.009901 rechaza=True nulo_crudo=100"
+    },
+    {
+      "prueba": "P18_fuga_particiones",
+      "categoria": "particiones",
+      "veredicto": "PASA",
+      "detalle": "unidades_en_2_particiones=0 particiones=4"
+    },
+    {
+      "prueba": "P19_corp_completo",
+      "categoria": "corp",
+      "veredicto": "PASA",
+      "detalle": "eventos=2 roles=3 metricas_ok=True"
+    },
+    {
+      "prueba": "P20_pav",
+      "categoria": "estadistica",
+      "veredicto": "PASA",
+      "detalle": "bloques=8 monotona=True rangos_disjuntos=True ajuste=TRAIN"
+    },
+    {
+      "prueba": "P21_umbrales",
+      "categoria": "estadistica",
+      "veredicto": "PASA",
+      "detalle": "A umbral=0.45 B umbral=0.55 | bueno: pA=0.0000 pB=0.0000 | malo: pA=1.0000 pB=1.0000 | discrimina=True"
+    },
+    {
+      "prueba": "P22_bootstrap",
+      "categoria": "estadistica",
+      "veredicto": "PASA",
+      "detalle": "auc=0.928872 ic95=[0.908482, 0.947516] grupos=641"
+    },
+    {
+      "prueba": "P23_acuerdo",
+      "categoria": "divergencia",
+      "veredicto": "PASA",
+      "detalle": "kappa=-0.021882 n=4274 divergencia_por_escenario=15"
+    },
+    {
+      "prueba": "P24_metricas_flujo",
+      "categoria": "estadistica",
+      "veredicto": "PASA",
+      "detalle": "campos=['n_expedientes', 'devoluciones', 'ciclos_de_correccion', 'revalidaciones', 'enmiendas_post_cierre', 'porcentajes']"
+    },
+    {
+      "prueba": "P25_reproducibilidad",
+      "categoria": "regresion",
+      "veredicto": "PASA",
+      "detalle": "calculado=0.722742 publicado=0.722742"
+    },
+    {
+      "prueba": "P26_etiquetas_son_claves_reales",
+      "categoria": "versiones",
+      "veredicto": "PASA",
+      "detalle": "etiquetas_que_no_son_claves=ninguna"
+    },
+    {
+      "prueba": "P27_correccion_es_aplicable",
+      "categoria": "versiones",
+      "veredicto": "PASA",
+      "detalle": "campos_sin_accion_de_correccion=ninguno"
+    },
+    {
+      "prueba": "P28_escalamiento_desagregado",
+      "categoria": "versiones",
+      "veredicto": "PASA",
+      "detalle": "campos_presentes=['escalan_sin_docente', 'escalan_con_docente', 'forzados_por_diseno', 'escalan_por_parcial_reincide', 'escalan_por_E05', 'escalan_por_E12'] faltan=[]"
+    },
+    {
+      "prueba": "M1_pav_no_calibra",
+      "categoria": "regresion",
+      "veredicto": "PASA",
+      "detalle": "ece_antes=0.0705 ece_despues=0.0000",
+      "es_mutante": true,
+      "estado_mutante": "DETECTA"
+    },
+    {
+      "prueba": "M2_calibracion_degenerada",
+      "categoria": "regresion",
+      "veredicto": "PASA",
+      "detalle": "escalera plana -> NO_UTILIZABLE (no reduce el ECE respecto de la señal sin calibrar; pierde discriminación: AUC 0.7540 -> 0.5000); escalera real -> UTILIZABLE",
+      "es_mutante": true,
+      "estado_mutante": "DETECTA"
+    },
+    {
+      "prueba": "M3_ausencia_vs_identidad",
+      "categoria": "regresion",
+      "veredicto": "PASA",
+      "detalle": "ausencias=15832 docentes_reales=1193",
+      "es_mutante": true,
+      "estado_mutante": "DETECTA"
+    },
+    {
+      "prueba": "M4_oraculo_sin_prediccion",
+      "categoria": "regresion",
+      "veredicto": "PASA",
+      "detalle": "fuga=[]",
+      "es_mutante": true,
+      "estado_mutante": "DETECTA"
+    },
+    {
+      "prueba": "M5_evidencia_discrimina",
+      "categoria": "regresion",
+      "veredicto": "PASA",
+      "detalle": "score_bueno=1.0000 score_malo=0.3750",
+      "es_mutante": true,
+      "estado_mutante": "DETECTA"
+    },
+    {
+      "prueba": "M6_sensibilidad_por_dimension_activa",
+      "categoria": "regresion",
+      "veredicto": "PASA",
+      "detalle": "A: acad=1.0000 oper=0.7375 (acad>oper=True) | B: acad=0.7906 oper=1.0000 (oper>acad=True)",
+      "es_mutante": true,
+      "estado_mutante": "DETECTA"
+    }
+  ],
+  "veredicto": "PASA"
+}
