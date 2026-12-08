@@ -9,11 +9,71 @@ venv/
 # Datos y artefactos generados (no versionar resultados pesados)
 PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/data/database/*.db
 PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/data/database/*.sqlite*
+# Los archivos auxiliares de SQLite (-shm y -wal) estaban versionados y NO quedaban
+# cubiertos por los patrones anteriores, porque `*.db` no alcanza a `plataforma.db-wal`.
+# El `-wal` contiene texto plano legible del esquema y de las consultas. Es el hallazgo
+# `N-1` de la auditoría de privacidad de V9 y se corrige aquí, en la superficie del sprint.
+PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/data/database/*.db-shm
+PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/data/database/*.db-wal
 PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/artifacts/exports/*.docx
 PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/artifacts/exports/*.pdf
 PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/artifacts/figures/*.png
+
+# Registros de ejecución local del Sprint 01. Contienen marcas de tiempo, puerto, PID y
+# versión; no son entregables y no deben versionarse.
+PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/scripts/logs/
 
 # Entornos
 node_modules/
 .env
 .DS_Store
+
+# ============================================================================
+# Archivos Excel locales y fuentes de datos  (Sprint 02 / R05)
+# ============================================================================
+# Los archivos Excel permanecen FÍSICAMENTE en el disco local y la aplicación
+# sigue leyéndolos desde sus rutas autorizadas. Lo que se evita es que se
+# INCORPOREN al control de versiones y se publiquen en GitHub.
+#
+# Motivo: las fuentes académicas de oferta contienen nombres y documentos de
+# docentes (datos personales). La regla de privacidad del proyecto exige que no
+# se incorporen a artefactos ni a repositorios.
+#
+# Aplicación: el patrón sin barra inicial alcanza cualquier carpeta del árbol.
+*.xlsx
+*.xls
+*.xlsm
+
+# ============================================================================
+# Material de referencia documental (no versionable)
+# ============================================================================
+# `10_RefeConten` son las referencias y el contenido documental de la tesis:
+# 42 archivos Excel, un ZIP y un parquet, unos 42 MB. Es material de trabajo
+# local, no entregable del repositorio.
+10_RefeConten/
+
+# ============================================================================
+# Material criptográfico y de seudonimización
+# ============================================================================
+# La bóveda de claves y la tabla de correspondencia seudónima NO se versionan
+# nunca. Se conservan físicamente fuera del control de versiones.
+_BOVEDA_*/
+*.enc
+boveda_*.bin
+boveda_*_meta.json
+
+# ============================================================================
+# Datos locales de la aplicación
+# ============================================================================
+# La base de datos de trabajo de la plataforma es local y reproducible desde el
+# código y los artefactos versionados. No se publica.
+data/
+PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/data/database/
+
+# ============================================================================
+# Exportaciones generadas (incluidas las de R05)
+# ============================================================================
+# Los Excel de salida con la columna ETAPA_TRAYECTORIA son entregables LOCALES
+# para el investigador. Se generan de forma reproducible y no se publican.
+PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/artifacts/exports/*.xlsx
+*_TRAZABILIDAD.xlsx
