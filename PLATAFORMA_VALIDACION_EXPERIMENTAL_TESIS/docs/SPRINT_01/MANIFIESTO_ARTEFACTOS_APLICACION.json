@@ -1,0 +1,226 @@
+{
+  "documento": "MANIFIESTO_ARTEFACTOS_APLICACION_SPRINT_01",
+  "ts_utc": "2026-12-08T14:17:51.519726+00:00",
+  "nota": "Artefactos de la aplicación. NO es el manifiesto del experimento R03, que permanece sin modificar.",
+  "total": 31,
+  "presentes": 31,
+  "artefactos": [
+    {
+      "ruta": "openspec/changes/sprint-01-localhost-r03-2026-1e/.openspec.yaml",
+      "existe": true,
+      "bytes": 40,
+      "sha256": "e26069bac28fe68cf480d2fc07bd85d727cbeb436d9309b0b0b0b7cc4da66b6b",
+      "descripcion": "Metadatos del cambio OpenSpec"
+    },
+    {
+      "ruta": "openspec/changes/sprint-01-localhost-r03-2026-1e/proposal.md",
+      "existe": true,
+      "bytes": 7035,
+      "sha256": "8342d368c9a269e19cdd8dc08fe3c4aab3f2151b5b4f2a386752f00e00e493b5",
+      "descripcion": "Propuesta del cambio"
+    },
+    {
+      "ruta": "openspec/changes/sprint-01-localhost-r03-2026-1e/design.md",
+      "existe": true,
+      "bytes": 12329,
+      "sha256": "ee43bf355640b394fbbe57fad237bf70ee4c357b5f09acde21efda27b23296f8",
+      "descripcion": "Diseño de la integración"
+    },
+    {
+      "ruta": "openspec/changes/sprint-01-localhost-r03-2026-1e/tasks.md",
+      "existe": true,
+      "bytes": 9625,
+      "sha256": "58aea11544c6eaf378dfb3305ccac29d8c5a0c114a6b7e4ff09724125b646cf8",
+      "descripcion": "Tareas del sprint"
+    },
+    {
+      "ruta": "openspec/changes/sprint-01-localhost-r03-2026-1e/specs/infraestructura/localhost-runtime/spec.md",
+      "existe": true,
+      "bytes": 6483,
+      "sha256": "d8cefbda36fd1954dba49e29efb72944213b991ae29789cfaf06cd8e9b7a6152",
+      "descripcion": "Spec: arranque local"
+    },
+    {
+      "ruta": "openspec/changes/sprint-01-localhost-r03-2026-1e/specs/experimentacion/r03-experiment-integration/spec.md",
+      "existe": true,
+      "bytes": 7191,
+      "sha256": "577ba6ea87e47185701d60b17970ec7000b1850303d021b6ff2a6dbf5b5a6ba7",
+      "descripcion": "Spec: integración R03"
+    },
+    {
+      "ruta": "openspec/changes/sprint-01-localhost-r03-2026-1e/specs/interfaz/experimental-dashboard/spec.md",
+      "existe": true,
+      "bytes": 7142,
+      "sha256": "10e0dbb91e1c2d070fe6da843df90a752de1ca46b000967d217ca3e83b21bdca",
+      "descripcion": "Spec: panel experimental"
+    },
+    {
+      "ruta": "openspec/changes/sprint-01-localhost-r03-2026-1e/specs/estadistica/corp-visualization/spec.md",
+      "existe": true,
+      "bytes": 6564,
+      "sha256": "624ff4295d28d17bc68bdd49b314f2235f15bde26f44ccaba71770bef110d8b1",
+      "descripcion": "Spec: visualización CORP"
+    },
+    {
+      "ruta": "openspec/changes/sprint-01-localhost-r03-2026-1e/specs/verificacion/local-verification/spec.md",
+      "existe": true,
+      "bytes": 7676,
+      "sha256": "22afcc3c2b6f45de40a94eb38b4570f5c28e59deb43d5e8f94e5cc741c205ab3",
+      "descripcion": "Spec: verificación local"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/app/services/r03_reader.py",
+      "existe": true,
+      "bytes": 48614,
+      "sha256": "36d4de98dfe9b1e849c76205b41324a9fc72f03fc624b9e3c57ba5ee740b0e11",
+      "descripcion": "Adaptador de lectura de sólo lectura"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/app/services/r03_query.py",
+      "existe": true,
+      "bytes": 41085,
+      "sha256": "bbfbffc8a71b5fc7944c5910d63d0fd26d285f22ec4ed6bcb3dab3256ca52a21",
+      "descripcion": "Modelo de consulta del experimento"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/app/api/schemas_r03.py",
+      "existe": true,
+      "bytes": 15752,
+      "sha256": "a14a2a3611a69d27674838ed49671c4c1cb97fcbf36374ce3634a426ea9817e3",
+      "descripcion": "Contratos Pydantic del experimento"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/app/backend/main.py",
+      "existe": true,
+      "bytes": 41980,
+      "sha256": "33fb2bae81a8c4fb152c2c76d6d46a1772a17e4eaa7fba452cb8f58221aabfdd",
+      "descripcion": "API: rutas del experimento externo (modificado)"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/app/frontend/static/app_r03.js",
+      "existe": true,
+      "bytes": 34628,
+      "sha256": "6ea7182013559b78f8f195486ff809452787d9b29e8421e7c2252260955fbc28",
+      "descripcion": "Interfaz: módulo del experimento"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/app/frontend/templates/index.html",
+      "existe": true,
+      "bytes": 14699,
+      "sha256": "b2a475202148fb14875a594e055784c26d5db0b922833a8790e9ff57d71b73b2",
+      "descripcion": "Interfaz: vistas 9 y 10 (modificado)"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/app/frontend/static/estilos.css",
+      "existe": true,
+      "bytes": 9839,
+      "sha256": "7b6fe079db7b31282722dd9334223845cdaf6baa19244ae42a0cb1da8cf5fc6b",
+      "descripcion": "Interfaz: estilos del sprint (modificado)"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/scripts/start_local.ps1",
+      "existe": true,
+      "bytes": 13294,
+      "sha256": "0acfcd1fec2be996cc2261aead07e19a8d01d71f92a80348ce6abd7f4855e101",
+      "descripcion": "Script de arranque local"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/scripts/stop_local.ps1",
+      "existe": true,
+      "bytes": 4589,
+      "sha256": "d70e58cbdbb40aba4581846038e5436046e94cac0a3587e446c3861ecf50adaf",
+      "descripcion": "Script de detención controlada"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/scripts/status_local.ps1",
+      "existe": true,
+      "bytes": 5499,
+      "sha256": "4b73168f0c81be7226cc54ef00d18210252e06292f43d5b048678f7200fe11d1",
+      "descripcion": "Script de estado"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/scripts/generar_inventario_r03.py",
+      "existe": true,
+      "bytes": 10481,
+      "sha256": "d0369f9452c303e29a86fe6b32da8d285ca4905cb44bdf8074f39423ee7d4cbf",
+      "descripcion": "Generador del inventario"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/scripts/verificar_sprint01_http.py",
+      "existe": true,
+      "bytes": 11792,
+      "sha256": "e4aa71062ba40f615a16bc5cd1915d4e8f928fbd40768483914f493e3b731977",
+      "descripcion": "Verificador HTTP del sprint"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/tests/integration/test_sprint01_r03_localhost.py",
+      "existe": true,
+      "bytes": 59959,
+      "sha256": "013889eb6eea8ec59e10c09129025bd58f307bbeb2afe8bb9c26829f7a60a4eb",
+      "descripcion": "Pruebas de aceptación del sprint"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/docs/SPRINT_01/ALCANCE_SPRINT_01.md",
+      "existe": true,
+      "bytes": 8771,
+      "sha256": "f55c901b90cf5bf0b6cab3b937d63231487323172389f898292f56895f7e6202",
+      "descripcion": "Alcance del sprint"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/docs/SPRINT_01/INVENTARIO_TECNICO.md",
+      "existe": true,
+      "bytes": 9614,
+      "sha256": "d2b6631c6096f82492f91c94dc44a4fca319cb71e18ef99eca88cf536ea9cbeb",
+      "descripcion": "Inventario técnico"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/docs/SPRINT_01/R03_2026_1E_INVENTARIO.md",
+      "existe": true,
+      "bytes": 25089,
+      "sha256": "9fc5c8b5db0575ec535528f85d768c753eb091571cf9dceaf131a6fc3fac725b",
+      "descripcion": "Inventario del experimento"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/docs/SPRINT_01/GUIA_EJECUCION_LOCAL.md",
+      "existe": true,
+      "bytes": 7469,
+      "sha256": "58e8be35251d3d3ea8d27631057669425558b15d10cb9023c503b489b1fca766",
+      "descripcion": "Guía de ejecución local"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/docs/SPRINT_01/MATRIZ_PRUEBAS_SPRINT_01.md",
+      "existe": true,
+      "bytes": 9455,
+      "sha256": "e64d497836f001dddf1b3862438046f75bd555e0ebba46c357b291ffa7862e2f",
+      "descripcion": "Matriz de pruebas"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/docs/SPRINT_01/EVIDENCIA_VERIFICACION_LOCAL.md",
+      "existe": true,
+      "bytes": 9414,
+      "sha256": "9ac5d51c490d5770890f7b051ec81d47944155ac5171c107c2c1cae801d6d081",
+      "descripcion": "Evidencia de verificación local"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/docs/SPRINT_01/CIERRE_SPRINT_01.md",
+      "existe": true,
+      "bytes": 14892,
+      "sha256": "7701579514b7222e8b75d64020cbe0dcaf688f5a8eec9976fb1980bb33de0b4b",
+      "descripcion": "Cierre del sprint"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/docs/SPRINT_01/MANIFIESTO_ARTEFACTOS_APLICACION.md",
+      "existe": true,
+      "bytes": 6802,
+      "sha256": "8d491ca8d452c88d89185d699d8bcc5a6038c9bc2bb29a23fe81bd45db272cb0",
+      "descripcion": "Manifiesto de artefactos"
+    },
+    {
+      "ruta": "PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/docs/SPRINT_02/PROPUESTA_SPRINT_02.md",
+      "existe": true,
+      "bytes": 10027,
+      "sha256": "cd68b26cc18d998f0ac9dc0fdf0f0b3d7b96667517e74e343b60888f6921c9d3",
+      "descripcion": "Propuesta del Sprint 2"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "$schema_nota": "Plantilla del registro de intervención humana (HITL) del ADI. La intervención es un evento INDEPENDIENTE: conserva la decisión previa del agente y nunca la sobrescribe.",
+  "plantilla": "REGISTRO_INTERVENCION_HUMANA",
+  "version_plantilla": "1.0.0",
+  "skill": "discernimiento-institucional-recursivo",
+
+  "intervention_id": "<identificador único del evento>",
+  "record_id": "<registro de discernimiento intervenido>",
+  "unit_id": "<unidad de análisis>",
+  "run_id": "<ejecución>",
+  "phase_id": "<fase del punto de intervención>",
+
+  "actor_humano": {
+    "human_actor_id": "<identificador SEUDONIMIZADO>",
+    "human_actor_type": "HUMANO_REAL | SIMULADO",
+    "role_id": "<rol del actor>",
+    "authorized": "<true|false>",
+    "authorization_reference": "<referencia de la autorización o NO_DISPONIBLE>",
+    "personal_data_included": false,
+    "nota": "No se incorporan datos personales del evaluador a los artefactos."
+  },
+
+  "intervencion": {
+    "intervention_type": "APROBACION | RECHAZO | SOLICITUD_EVIDENCIA | SOLICITUD_CORRECCION | REVISION_CONTRADICCIONES | ADJUDICACION | EXCEPCION | CIERRE",
+    "intervention_content": "<qué hizo la persona>",
+    "justification": "<por qué lo hizo>",
+    "evidence_considered": ["<referencias de evidencia revisadas>"],
+    "resulting_decision": "<decisión resultante>",
+    "blind_fields_respected": "<true|false>",
+    "blind_fields_violated": ["<campos prohibidos accedidos, si los hubo>"]
+  },
+
+  "conservacion_del_previo": {
+    "prior_agent_decision": "<decisión del agente, CONSERVADA SIN MODIFICAR>",
+    "prior_probability": "<probabilidad previa, conservada>",
+    "prior_uncertainty": "<incertidumbre previa, conservada>",
+    "overwritten": false,
+    "regla": "La intervención humana NUNCA sobrescribe el resultado previo del agente. Ambas cosas quedan consultables por separado."
+  },
+
+  "adjudicacion": {
+    "is_adjudication": "<true|false>",
+    "discrepancy_present": "<true|false>",
+    "discrepancy_type": "<naturaleza de la discrepancia o NO_APLICA>",
+    "evaluator_a_vote": "<voto de A, sin modificar, o NO_APLICA>",
+    "evaluator_b_vote": "<voto de B, sin modificar, o NO_APLICA>",
+    "adjudication_rule_id": "<regla declarada ANTES de conocer los votos, o NO_APLICA>",
+    "resolution": "<resolución motivada o NO_APLICA>",
+    "note": "Sin discrepancia no se registra adjudicación. El constructor no resuelve sus propias discrepancias."
+  },
+
+  "procedencia_de_la_decision_final": {
+    "provenance": "AGENTE | HUMANO | HIBRIDA",
+    "declared": true
+  },
+
+  "estado_de_la_evaluacion_humana": {
+    "state": "EVALUACION_HUMANA_NO_DISPONIBLE | INTERVENCION_REAL_REGISTRADA | INTERVENCION_SIMULADA_REGISTRADA | NO_APLICA",
+    "validacion_humana_real_declarable": "<true|false>",
+    "nota": "No se declara VALIDACION_HUMANA_REAL sin evaluadores humanos reales. No se simulan personas reales."
+  },
+
+  "cierre": {
+    "timestamp": "<ISO 8601>",
+    "artifact_hash": "<SHA-256 del artefacto>",
+    "success": "<true|false>",
+    "duration": "<duración>"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema_nota": "Plantilla del registro de ejecución (evento experimental) del ADI. Registro inmutable: las correcciones se registran como eventos nuevos, nunca como sobrescrituras.",
+  "plantilla": "REGISTRO_EJECUCION",
+  "version_plantilla": "1.0.0",
+  "skill": "discernimiento-institucional-recursivo",
+
+  "inmutabilidad": {
+    "regla": "Registro protegido contra modificaciones silenciosas.",
+    "correcciones": "Se registran como eventos nuevos que referencian el evento corregido.",
+    "campo_de_correccion": "corrects_event_id",
+    "prohibido": ["sobrescribir un evento", "borrar un evento", "modificar un evento tras el sellado"]
+  },
+
+  "identificacion": {
+    "experiment_id": "<identificador del experimento>",
+    "run_id": "<identificador de la ejecución>",
+    "record_id": "<identificador del registro>",
+    "unit_id": "<unidad de análisis>",
+    "workflow_id": "<workflow>",
+    "workflow_version": "<versión del workflow>",
+    "phase_id": "<fase>",
+    "phase_version": "<versión de la fase>",
+    "corrects_event_id": "<evento corregido o NO_APLICA>"
+  },
+
+  "configuracion_aplicada": {
+    "algorithm_id": "<identificador del algoritmo>",
+    "algorithm_version": "<versión del algoritmo>",
+    "domain_profile_id": "<perfil de dominio>",
+    "domain_profile_version": "<versión del perfil>",
+    "domain_profile_hash": "<hash del perfil>",
+    "rule_id": "<regla aplicada>",
+    "rule_version": "<versión de la regla aplicada>",
+    "note": "Se registra la versión que se aplicó REALMENTE. No se muestra una versión modificada después como si hubiera sido la aplicada."
+  },
+
+  "actores": {
+    "agent_id": "<agente>",
+    "role_id": "<rol>",
+    "actor_type": "AGENTE | HUMANO_REAL | SIMULADO | COORDINADOR",
+    "skill_id": "discernimiento-institucional-recursivo",
+    "skill_version": "1.0.0",
+    "model_id": "<modelo>",
+    "model_version": "<versión del modelo>"
+  },
+
+  "entradas_salidas": {
+    "input_reference": "<referencia de entrada>",
+    "output_reference": "<referencia de salida>",
+    "evidence_reference": ["<referencias de evidencia>"],
+    "probability_raw": "<p_raw o NO_APLICA>",
+    "probability_calibrated": "<p_calibrada o NO_APLICA>",
+    "probability_decision": "<p_decision o NO_APLICA>",
+    "uncertainty": "<incertidumbre o NO_APLICA>",
+    "decision": "<decisión o NO_APLICA>"
+  },
+
+  "resultado_de_la_fase": {
+    "phase_status": "EJECUTADA | NO_APLICA | NO_DISPONIBLE | NO_EJECUTADA",
+    "omission_reason": "<justificación cuando no se ejecutó, o NO_APLICA>",
+    "error": "<error si lo hubo, o null>",
+    "success": "<true|false>"
+  },
+
+  "tiempos": {
+    "timestamp_start": "<ISO 8601>",
+    "timestamp_end": "<ISO 8601>",
+    "duration": "<duración>"
+  },
+
+  "integridad": {
+    "artifact_hash": "<SHA-256 del artefacto>",
+    "sealed_at": "<marca temporal>",
+    "hashes_verify": "<true|false>",
+    "note": "El manifiesto de integridad no puede sellarse antes de escribirse: es el defecto de auto-referencia del sellado."
+  },
+
+  "regla_de_ausencia": "Los campos que no correspondan quedan como nulos explícitos o con estado documentado. No se inventan eventos faltantes."
+}

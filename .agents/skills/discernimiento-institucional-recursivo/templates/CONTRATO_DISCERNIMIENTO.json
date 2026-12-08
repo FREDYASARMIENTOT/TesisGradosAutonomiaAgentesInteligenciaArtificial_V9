@@ -1,0 +1,134 @@
+{
+  "$schema_nota": "Plantilla del contrato de salida del discernimiento institucional (ADI). Copiar y completar por registro. Los campos que no correspondan se marcan explícitamente como NO_APLICA o NO_DISPONIBLE con su motivo; NUNCA se completan con un valor inferido.",
+  "plantilla": "CONTRATO_DISCERNIMIENTO",
+  "version_plantilla": "1.0.0",
+  "skill": "discernimiento-institucional-recursivo",
+
+  "identificacion": {
+    "record_id": "<identificador único del registro>",
+    "case_id": "<identificador del caso>",
+    "domain_id": "<identificador del dominio institucional>",
+    "experiment_id": "<identificador del experimento>",
+    "run_id": "<identificador de la ejecución>",
+    "unit_id": "<identificador de la unidad de análisis>"
+  },
+
+  "procedencia": {
+    "content_reference": "<referencia al contenido evaluado>",
+    "source_reference": "<referencia a la fuente>",
+    "source_hash": "<SHA-256 de la fuente>",
+    "evidence_ids": ["<identificador de evidencia>"],
+    "evidence_type": "<tipo de evidencia>",
+    "evidence_sufficiency": "SUFICIENTE | PARCIAL | INSUFICIENTE | AUSENTE",
+    "evidence_nature": "EVIDENCIA_AUSENTE | EVIDENCIA_NEGATIVA | NO_APLICA",
+    "reference_nature": "Y_REFERENCIA_SINTETICA | Y_REFERENCIA_HUMANA_REAL | Y_PREDICCION_AGENTICA | Y_RESULTADO_HIBRIDO | NO_APLICA"
+  },
+
+  "configuracion": {
+    "rule_id": "<identificador de la regla aplicada>",
+    "rule_version": "<versión de la regla aplicada>",
+    "workflow_id": "<identificador del workflow>",
+    "workflow_version": "<versión del workflow>",
+    "phase_id": "<fase de la trayectoria>",
+    "phase_status": "EJECUTADA | NO_APLICA | NO_DISPONIBLE | NO_EJECUTADA",
+    "phase_omission_reason": "<justificación de la omisión o NO_APLICA>",
+    "actor_id": "<identificador del actor>",
+    "actor_type": "AGENTE | HUMANO_REAL | SIMULADO | COORDINADOR",
+    "role_id": "<rol ejecutor>",
+    "skill_id": "discernimiento-institucional-recursivo",
+    "skill_version": "1.0.0",
+    "model_id": "<modelo empleado>",
+    "model_version": "<versión del modelo>"
+  },
+
+  "juicio": {
+    "interpretation": "<lectura del contenido a la luz de la evidencia>",
+    "supporting_arguments": ["<argumento a favor>"],
+    "contradictory_arguments": ["<argumento en contra>"],
+    "contradictions": [
+      {
+        "contradiction_id": "<identificador>",
+        "evidence_a": "<referencia de la primera evidencia>",
+        "evidence_b": "<referencia de la segunda evidencia>",
+        "description": "<en qué se contradicen>",
+        "resolved": false,
+        "resolution_rule_id": "<regla aplicada si se resolvió, o NO_APLICA>"
+      }
+    ],
+    "conclusion_nature": "HECHO_OBSERVADO | EVIDENCIA_DOCUMENTADA | INFERENCIA_DEL_ALGORITMO | PROBABILIDAD_ESTIMADA | INCERTIDUMBRE | CONTRADICCION | INFORMACION_INSUFICIENTE | DECISION_HUMANA | DECISION_INSTITUCIONAL_VERIFICADA"
+  },
+
+  "probabilidad": {
+    "chain": {
+      "probability_raw": "<p_raw>",
+      "probability_model": "<p_modelo>",
+      "probability_calibrated": "<p_calibrada>",
+      "probability_decision": "<p_decision>"
+    },
+    "chain_rule": "Ninguna probabilidad sobrescribe a otra: cada paso conserva su procedencia.",
+    "calibration": {
+      "method": "PAV_ISOTONIC",
+      "fit_partition": "TRAIN",
+      "applied_without_refit": true,
+      "n_blocks": "<número de bloques isotónicos>",
+      "monotonicity_verified": "<true|false>",
+      "calibrator_degenerated": "<true|false>",
+      "state_if_degenerated": "NO_CALIBRABLE",
+      "discrimination_signal": "CRUDA",
+      "n_distinct_values": "<valores distintos de la señal>"
+    },
+    "uncertainty": {
+      "value": "<medida de incertidumbre>",
+      "method": "<método de estimación>"
+    },
+    "interval": {
+      "method": "<percentil | BCa | otro>",
+      "resample_unit": "unidad | grupo | componente",
+      "n_replicas": "<número de réplicas>",
+      "seed": "<semilla>",
+      "n_independent_groups": "<grupos independientes>",
+      "lower": "<límite inferior>",
+      "upper": "<límite superior>",
+      "is_external_validation": false
+    }
+  },
+
+  "resultado": {
+    "discernment_status": "DISCERNIDO | INDETERMINADO | EVIDENCIA_INSUFICIENTE | CONTRADICCION_ABIERTA | REQUIERE_REVISION_HUMANA | BLOQUEADO | NO_APLICA | NO_EVALUADO",
+    "trajectory_stage": "<fase alcanzada con evidencia de ejecución>",
+    "decision": "<decisión final>",
+    "decision_justification": "<justificación de la decisión>",
+    "decision_provenance": "AGENTE | HUMANO | HIBRIDA | NO_APLICA",
+    "human_intervention": {
+      "present": "<true|false>",
+      "intervention_id": "<identificador del evento o NO_APLICA>",
+      "intervention_type": "APROBACION | RECHAZO | SOLICITUD_EVIDENCIA | SOLICITUD_CORRECCION | REVISION_CONTRADICCIONES | ADJUDICACION | EXCEPCION | CIERRE | NO_APLICA",
+      "actor_type": "HUMANO_REAL | SIMULADO | NO_APLICA",
+      "prior_agent_decision_preserved": true,
+      "note": "La intervención humana NUNCA sobrescribe el resultado previo del agente."
+    },
+    "validation_status": {
+      "synthetic": "<true|false>",
+      "agentic": "<true|false>",
+      "human_real": "<true|false>",
+      "human_state": "EVALUACION_HUMANA_NO_DISPONIBLE | INTERVENCION_REAL_REGISTRADA | INTERVENCION_SIMULADA_REGISTRADA | NO_APLICA",
+      "institutional": "NO_DISPONIBLE"
+    }
+  },
+
+  "cierre": {
+    "timestamp": "<marca temporal ISO 8601>",
+    "artifact_hash": "<SHA-256 del artefacto>",
+    "final_disposition": "<disposición final declarada explícitamente>",
+    "closure_state": "<estado de cierre>"
+  },
+
+  "declaraciones_prohibidas_verificadas": {
+    "VALIDACION_HUMANA_REAL": "NO_EMITIDA",
+    "VALIDACION_INSTITUCIONAL_REAL": "NO_EMITIDA",
+    "INSTITUCIONALIZADO_VERIFICADO": "NO_EMITIDA",
+    "GENERALIZACION_EMPIRICA_ENTRE_DOMINIOS": "NO_EMITIDA",
+    "SUPERIORIDAD_DE_UN_FLUJO": "NO_EMITIDA",
+    "nota": "Estas declaraciones no se emiten sin la evidencia que las respalde. Cambiar el estado exige declarar la evidencia."
+  }
+}

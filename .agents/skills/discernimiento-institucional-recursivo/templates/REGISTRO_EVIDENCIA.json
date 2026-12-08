@@ -1,0 +1,59 @@
+{
+  "$schema_nota": "Plantilla del registro de evidencia del ADI. Una evidencia sin procedencia trazable no es evidencia. La ausencia de dato NO es evidencia negativa.",
+  "plantilla": "REGISTRO_EVIDENCIA",
+  "version_plantilla": "1.0.0",
+  "skill": "discernimiento-institucional-recursivo",
+
+  "evidence_id": "<identificador único de la evidencia>",
+  "record_id": "<registro de discernimiento al que pertenece>",
+  "unit_id": "<unidad de análisis>",
+  "case_id": "<caso>",
+  "domain_id": "<dominio institucional>",
+
+  "procedencia": {
+    "source_reference": "<referencia a la fuente>",
+    "source_hash": "<SHA-256 de la fuente>",
+    "location": "<ubicación precisa dentro de la fuente: hoja, fila, sección, página>",
+    "retrieval_method": "<cómo se obtuvo>",
+    "retrieved_at": "<marca temporal>",
+    "traceable": true
+  },
+
+  "tipificacion": {
+    "evidence_type": "<tipo de evidencia del perfil de dominio>",
+    "evidence_nature": "EVIDENCIA_AUSENTE | EVIDENCIA_NEGATIVA | EVIDENCIA_POSITIVA",
+    "sufficiency": "SUFICIENTE | PARCIAL | INSUFICIENTE | AUSENTE",
+    "relevance": "<por qué es pertinente para el aspecto evaluado>",
+    "aspect_evaluated": "<aspecto que esta evidencia permite juzgar>"
+  },
+
+  "contenido": {
+    "statement": "<qué afirma la evidencia, sin interpretación>",
+    "is_personal_data": false,
+    "pseudonymized": "<true|false|NO_APLICA>",
+    "contains_indirect_identifiers": "<true|false>",
+    "privacy_check_passed": "<true|false>",
+    "privacy_note": "La privacidad se protege antes del perfilamiento y antes de entregar datos a los agentes."
+  },
+
+  "reglas_de_ausencia": {
+    "absent_means": "La fuente NO informa el campo. NO demuestra falsedad ni incumplimiento.",
+    "negative_means": "Una evidencia CONTRADICE explícitamente lo afirmado.",
+    "prohibido": "Convertir la ausencia en un cero, en un promedio o en un incumplimiento.",
+    "state_if_absent": "EVIDENCIA_AUSENTE",
+    "state_if_contradicted": "EVIDENCIA_NEGATIVA"
+  },
+
+  "contraste": {
+    "contrasted_with": ["<evidence_id de otras evidencias>"],
+    "contrast_result": "COINCIDE | CONTRADICE | COMPLEMENTA | NO_CONTRASTABLE",
+    "contradiction_id": "<identificador si generó contradicción, o NO_APLICA>"
+  },
+
+  "integridad": {
+    "artifact_hash": "<SHA-256 del artefacto de evidencia>",
+    "sealed_at": "<marca temporal del sellado>",
+    "sealed_after_generation": true,
+    "note": "Separar generación, verificación y sellado. Un artefacto no puede sellarse antes de existir."
+  }
+}
