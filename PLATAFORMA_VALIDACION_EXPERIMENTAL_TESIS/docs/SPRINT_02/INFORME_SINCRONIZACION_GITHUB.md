@@ -119,12 +119,34 @@ copias locales**, verificado con `Test-Path` antes y después.
 | Comprobación | Método | Resultado |
 |---|---|---|
 | Excel en la rama publicada | `git ls-tree -r origin/feature/...` | **Ninguno** ✅ |
-| Bóveda en la rama publicada | Idem | **Ninguna** ✅ |
+| **Bóveda real** (`.bin`, `.enc`) en la rama | `git ls-tree` con patrón `\.bin$\|\.enc$` | **Ninguna** ✅ |
 | Material cifrado `.enc` en la rama | Idem | **Ninguno** ✅ |
 | Archivos `.env` | Búsqueda en el árbol | **No existe** ✅ |
 | Claves, tokens o certificados | Búsqueda en el árbol | **Ninguno** ✅ |
 | Base de datos en la rama | `git ls-tree -r` | **Ninguna** ✅ |
-| Nombres de docentes en artefactos | Seudonimización HMAC antes de persistir | **Ninguno** ✅ |
+| Nombres de docentes en artefactos de texto | Barrido de artefactos derivados | **Ninguno** ✅ |
+| Nombres de docentes en los Excel | Medición sobre el archivo completo | **21.304 filas** — declarado, no publicado |
+
+### 7.1 Verificación de una coincidencia de patrón
+
+La comprobación automática de patrones de bóveda devolvió **una coincidencia**:
+`BATCH3_1_ACTUALIZACION_V2/SPRINT_03_..._R04_REINTENTO_01/scripts/boveda_rt01.py`.
+
+**Se investigó y se descartó como falso positivo.** Es un archivo de **código Python** (5.662 bytes)
+que *gestiona* la bóveda, no la bóveda misma. Verificado:
+
+| Comprobación | Resultado |
+|---|---|
+| Extensión | `.py` — código, no material criptográfico |
+| Contiene `import secrets` | Sí: módulo estándar de Python |
+| Contiene `secrets.token_bytes(32)` | Sí: **genera** claves en ejecución, no las almacena |
+| Cadenas largas entre comillas | **Nombres de campo** (`DPAPI_WINDOW…`), no valores |
+| `BEGIN RSA` / `BEGIN PRIVATE` / `PASSWORD` / `API_KEY` | **Ninguno** |
+| La bóveda real (`.bin`, `.enc`) en el remoto | **No** |
+
+El patrón `boveda_*` del `.gitignore` capturó el archivo por su prefijo. Es un caso de **guarda más
+amplia que el riesgo**, no una fuga: el material criptográfico real permanece en disco, ignorado y
+verificado.
 
 **Riesgo declarado y no resuelto:** si algún Excel con datos personales se hubiera versionado en el
 **historial anterior**, eliminarlo de la versión actual **no** lo borra del historial. Se verificó
