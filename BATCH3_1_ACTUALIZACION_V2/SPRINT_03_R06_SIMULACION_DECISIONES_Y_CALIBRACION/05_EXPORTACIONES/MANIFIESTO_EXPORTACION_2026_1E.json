@@ -1,0 +1,22 @@
+{
+  "archivo": "D:\\Proyectos\\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\\BATCH3_1_ACTUALIZACION_V2\\SPRINT_03_R06_SIMULACION_DECISIONES_Y_CALIBRACION\\05_EXPORTACIONES\\OFERTA_2026_1E_R06_TRAZABILIDAD.xlsx",
+  "bytes": 86695,
+  "hojas": [
+    "1_REGISTRO_ETAPA",
+    "2_PROBABILIDADES_AGENTE",
+    "3_PONDERACION",
+    "4_CALIBRACION_PAV",
+    "5_BLOQUES_ISOTONICOS",
+    "6_PREGRADO",
+    "7_POSGRADO",
+    "8_ETAPAS",
+    "9_FLUJOS"
+  ],
+  "n_registros": 240,
+  "n_pregrado": 0,
+  "n_posgrado": 221,
+  "n_bloques_isotonicos": 18,
+  "n_etapas": 5,
+  "n_flujos": 3,
+  "fuente_modificada": false
+}

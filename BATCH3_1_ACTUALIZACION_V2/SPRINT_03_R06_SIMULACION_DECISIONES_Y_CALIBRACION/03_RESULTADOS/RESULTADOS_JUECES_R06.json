@@ -1,0 +1,132 @@
+{
+  "periodo": "2026-1S",
+  "n_jueces": 5,
+  "jueces": [
+    "J1_IDENTIFICACION_CONTENIDO",
+    "J2_PROCEDENCIA",
+    "J3_RELACIONES",
+    "J4_CONDICIONES_INSTITUCIONALES",
+    "J5_USO_REAL_Y_AUTORIDAD"
+  ],
+  "pesos_jueces": {
+    "J1_IDENTIFICACION_CONTENIDO": 0.2,
+    "J2_PROCEDENCIA": 0.15,
+    "J3_RELACIONES": 0.2,
+    "J4_CONDICIONES_INSTITUCIONALES": 0.25,
+    "J5_USO_REAL_Y_AUTORIDAD": 0.2
+  },
+  "verificacion_pesos": {
+    "pesos": {
+      "J1_IDENTIFICACION_CONTENIDO": 0.2,
+      "J2_PROCEDENCIA": 0.15,
+      "J3_RELACIONES": 0.2,
+      "J4_CONDICIONES_INSTITUCIONALES": 0.25,
+      "J5_USO_REAL_Y_AUTORIDAD": 0.2
+    },
+    "suma": 1.0,
+    "valida": true,
+    "fundamento": "PARAMETRICA — ponderación declarada del experimento."
+  },
+  "n_unidades_evaluadas": 240,
+  "resumen_por_juez": {
+    "J1_IDENTIFICACION_CONTENIDO": {
+      "n": 240,
+      "media": 0.654582,
+      "desviacion": 0.138252,
+      "min": 0.405722,
+      "max": 0.97,
+      "n_valores_distintos": 38,
+      "cuartiles": {
+        "q25": 0.542886,
+        "q50": 0.599472,
+        "q75": 0.745086
+      },
+      "distribucion_decisiones": {
+        "FAVORABLE": 86,
+        "INDETERMINADO": 154,
+        "NO_FAVORABLE": 0
+      }
+    },
+    "J2_PROCEDENCIA": {
+      "n": 240,
+      "media": 0.599753,
+      "desviacion": 0.075821,
+      "min": 0.4931,
+      "max": 0.739311,
+      "n_valores_distintos": 22,
+      "cuartiles": {
+        "q25": 0.518898,
+        "q50": 0.606734,
+        "q75": 0.659887
+      },
+      "distribucion_decisiones": {
+        "FAVORABLE": 67,
+        "INDETERMINADO": 173,
+        "NO_FAVORABLE": 0
+      }
+    },
+    "J3_RELACIONES": {
+      "n": 240,
+      "media": 0.353483,
+      "desviacion": 0.183254,
+      "min": 0.02,
+      "max": 0.91,
+      "n_valores_distintos": 72,
+      "cuartiles": {
+        "q25": 0.168496,
+        "q50": 0.373418,
+        "q75": 0.485
+      },
+      "distribucion_decisiones": {
+        "FAVORABLE": 15,
+        "INDETERMINADO": 107,
+        "NO_FAVORABLE": 118
+      }
+    },
+    "J4_CONDICIONES_INSTITUCIONALES": {
+      "n": 240,
+      "media": 0.834645,
+      "desviacion": 0.121838,
+      "min": 0.539296,
+      "max": 0.97,
+      "n_valores_distintos": 29,
+      "cuartiles": {
+        "q25": 0.714962,
+        "q50": 0.854091,
+        "q75": 0.966418
+      },
+      "distribucion_decisiones": {
+        "FAVORABLE": 231,
+        "INDETERMINADO": 9,
+        "NO_FAVORABLE": 0
+      }
+    },
+    "J5_USO_REAL_Y_AUTORIDAD": {
+      "n": 240,
+      "media": 0.861112,
+      "desviacion": 0.130925,
+      "min": 0.398407,
+      "max": 0.93,
+      "n_valores_distintos": 66,
+      "cuartiles": {
+        "q25": 0.865268,
+        "q50": 0.93,
+        "q75": 0.93
+      },
+      "distribucion_decisiones": {
+        "FAVORABLE": 219,
+        "INDETERMINADO": 21,
+        "NO_FAVORABLE": 0
+      }
+    }
+  },
+  "probabilidad_combinada": {
+    "media": 0.67246,
+    "desviacion": 0.074257,
+    "min": 0.409975,
+    "max": 0.846245
+  },
+  "garantia_cegamiento": "Los jueces se ejecutaron sin acceso a Y_ref_simulada: la función de juicio recibe únicamente evidencias. La referencia se incorpora después, en la etapa de evaluación.",
+  "referencia_no_usada_en_juicio": true,
+  "conserva_probabilidades_originales": true
+}

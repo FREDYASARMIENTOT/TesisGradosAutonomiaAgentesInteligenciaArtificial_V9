@@ -1,0 +1,210 @@
+{
+  "periodo": "2026-1E",
+  "version_simulador": "R06-SIM-1.0.0",
+  "semilla_principal": 20260101,
+  "naturaleza_referencia": "Y_REF_SIMULADA",
+  "n_unidades_simuladas": 240,
+  "n_decisiones_totales": 960,
+  "formula_decisiones": "n_decisiones = n_unidades * 4 roles",
+  "sustitucion_decisiones": "240 * 4 = 960",
+  "decisiones_por_rol": {
+    "AUTORIDAD_COMPETENTE": {
+      "APROBAR": 149,
+      "APROBAR_CON_OBSERVACIONES": 65,
+      "DEVOLVER_PARA_AJUSTE": 18,
+      "INDETERMINADO_POR_FALTA_DE_EVIDENCIA": 1,
+      "MANTENER_PENDIENTE": 7
+    },
+    "COORDINADOR_ACADEMICO": {
+      "APROBAR": 208,
+      "APROBAR_CON_OBSERVACIONES": 32
+    },
+    "REGISTRO_Y_CONTROL": {
+      "APROBAR": 201,
+      "APROBAR_CON_OBSERVACIONES": 20,
+      "MANTENER_PENDIENTE": 19
+    },
+    "SECRETARIA_ACADEMICA": {
+      "APROBAR": 191,
+      "APROBAR_CON_OBSERVACIONES": 26,
+      "DEVOLVER_PARA_AJUSTE": 2,
+      "MANTENER_PENDIENTE": 21
+    }
+  },
+  "probabilidades_por_rol": {
+    "COORDINADOR_ACADEMICO": {
+      "n": 240,
+      "media": 0.764,
+      "min": 0.12,
+      "max": 0.88
+    },
+    "SECRETARIA_ACADEMICA": {
+      "n": 240,
+      "media": 0.689642,
+      "min": 0.0532,
+      "max": 0.9
+    },
+    "REGISTRO_Y_CONTROL": {
+      "n": 240,
+      "media": 0.669327,
+      "min": 0.0544,
+      "max": 0.84
+    },
+    "AUTORIDAD_COMPETENTE": {
+      "n": 240,
+      "media": 0.646083,
+      "min": 0.02,
+      "max": 0.9
+    }
+  },
+  "distribucion_final": {
+    "APROBAR": 146,
+    "APROBAR_CON_OBSERVACIONES": 68,
+    "DEVOLVER_PARA_AJUSTE": 18,
+    "INDETERMINADO_POR_FALTA_DE_EVIDENCIA": 1,
+    "MANTENER_PENDIENTE": 7
+  },
+  "distribucion_final_pct": {
+    "APROBAR": 60.83,
+    "APROBAR_CON_OBSERVACIONES": 28.33,
+    "DEVOLVER_PARA_AJUSTE": 7.5,
+    "INDETERMINADO_POR_FALTA_DE_EVIDENCIA": 0.42,
+    "MANTENER_PENDIENTE": 2.92
+  },
+  "etapas_institucionalizacion": {
+    "05_APROBADA_PARA_PUBLICACION": 146,
+    "06_APROBADA_CON_OBSERVACIONES": 68,
+    "07_DEVUELTA_PARA_AJUSTE": 18,
+    "08_PENDIENTE_DE_DECISION": 7,
+    "10_INDETERMINADA_POR_EVIDENCIA": 1
+  },
+  "desacuerdos_por_par": {
+    "REGISTRO_Y_CONTROL|AUTORIDAD_COMPETENTE": 90,
+    "COORDINADOR_ACADEMICO|AUTORIDAD_COMPETENTE": 78,
+    "COORDINADOR_ACADEMICO|SECRETARIA_ACADEMICA": 64,
+    "SECRETARIA_ACADEMICA|REGISTRO_Y_CONTROL": 74
+  },
+  "n_desacuerdos_totales": 306,
+  "tasa_desacuerdo": 0.31875,
+  "n_pares_evaluados": 4,
+  "formula_tasa_desacuerdo": "n_desacuerdos_totales / (unidades_simuladas * n_pares_evaluados)",
+  "n_indeterminados": 1,
+  "reglas_aplicadas": {
+    "SIM-CO-002": 202,
+    "SIM-SA-004": 233,
+    "SIM-RC-003": 221,
+    "SIM-AU-001": 142,
+    "SIM-CO-004": 33,
+    "SIM-AU-002": 60,
+    "SIM-AU-006": 35,
+    "SIM-AU-004": 1,
+    "SIM-SA-002": 17,
+    "SIM-RC-002": 19,
+    "SIM-AU-005": 2,
+    "SIM-CO-003": 5,
+    "SIM-SA-005": 5,
+    "SIM-SA-003": 2
+  },
+  "trazabilidad": {
+    "n_decisiones": 960,
+    "campos_faltantes": [],
+    "n_campos_faltantes": 0,
+    "decisiones_no_marcadas_como_simulacion": [],
+    "decisiones_sin_evidencias": [],
+    "decisiones_sin_reglas": [],
+    "probabilidades_fuera_de_rango": [],
+    "cumple_contrato_trazabilidad": true,
+    "veredicto": "PASA"
+  },
+  "no_circularidad": {
+    "n_trayectorias": 240,
+    "discrepancias_al_recomputar": [],
+    "n_discrepancias": 0,
+    "campos_de_juez_en_la_referencia": [],
+    "n_contaminaciones": 0,
+    "referencia_independiente_de_jueces": true,
+    "veredicto": "PASA",
+    "nota": "La referencia se reconstruye exclusivamente desde las decisiones simuladas. Las predicciones de los jueces no participan en su construcción."
+  },
+  "sensibilidad_semillas": {
+    "semillas": [
+      20260101,
+      20260202,
+      20260303
+    ],
+    "n_ejecuciones": 3,
+    "version_simulador": "R06-SIM-1.0.0",
+    "distribucion_por_semilla": {
+      "20260101": {
+        "distribucion": {
+          "APROBAR": 146,
+          "APROBAR_CON_OBSERVACIONES": 68,
+          "DEVOLVER_PARA_AJUSTE": 18,
+          "INDETERMINADO_POR_FALTA_DE_EVIDENCIA": 1,
+          "MANTENER_PENDIENTE": 7
+        },
+        "proporcion": {
+          "APROBAR": 0.608333,
+          "APROBAR_CON_OBSERVACIONES": 0.283333,
+          "DEVOLVER_PARA_AJUSTE": 0.075,
+          "INDETERMINADO_POR_FALTA_DE_EVIDENCIA": 0.004167,
+          "MANTENER_PENDIENTE": 0.029167
+        },
+        "n_desacuerdos": 306,
+        "tasa_desacuerdo": 0.425
+      },
+      "20260202": {
+        "distribucion": {
+          "APROBAR": 143,
+          "APROBAR_CON_OBSERVACIONES": 68,
+          "DEVOLVER_PARA_AJUSTE": 20,
+          "MANTENER_PENDIENTE": 9
+        },
+        "proporcion": {
+          "APROBAR": 0.595833,
+          "APROBAR_CON_OBSERVACIONES": 0.283333,
+          "DEVOLVER_PARA_AJUSTE": 0.083333,
+          "MANTENER_PENDIENTE": 0.0375
+        },
+        "n_desacuerdos": 298,
+        "tasa_desacuerdo": 0.413889
+      },
+      "20260303": {
+        "distribucion": {
+          "APROBAR": 140,
+          "APROBAR_CON_OBSERVACIONES": 70,
+          "DEVOLVER_PARA_AJUSTE": 23,
+          "INDETERMINADO_POR_FALTA_DE_EVIDENCIA": 1,
+          "MANTENER_PENDIENTE": 6
+        },
+        "proporcion": {
+          "APROBAR": 0.583333,
+          "APROBAR_CON_OBSERVACIONES": 0.291667,
+          "DEVOLVER_PARA_AJUSTE": 0.095833,
+          "INDETERMINADO_POR_FALTA_DE_EVIDENCIA": 0.004167,
+          "MANTENER_PENDIENTE": 0.025
+        },
+        "n_desacuerdos": 294,
+        "tasa_desacuerdo": 0.408333
+      }
+    },
+    "variabilidad": {
+      "media_proporcion_positiva": 0.881944,
+      "desviacion_proporcion_positiva": 0.007082,
+      "rango_proporcion_positiva": 0.016667,
+      "estable": true,
+      "umbral_estabilidad": 0.03
+    },
+    "advertencia": "Esta sensibilidad mide estabilidad del simulador ante la semilla. No es un intervalo de confianza ni una validación de la referencia.",
+    "es_simulacion": true
+  },
+  "advertencias": [
+    "Las decisiones de esta ejecución son SIMULADAS. No son decisiones de funcionarios reales y no constituyen validación humana ni institucional.",
+    "Naturaleza de la referencia: Y_REF_SIMULADA. La referencia se construyó sin leer ninguna predicción de los jueces artificiales.",
+    "Los parámetros de probabilidad de los roles son declarados del experimento; no son tasas históricas observadas.",
+    "La respuesta observable de estudiantes se usa como evidencia de uso operativo, nunca como aprobación institucional.",
+    "Estado de validación humana: VALIDACION_HUMANA_REAL_PENDIENTE.",
+    "Estado de validación institucional: VALIDACION_INSTITUCIONAL_PENDIENTE."
+  ],
+  "es_simulacion": true
+}

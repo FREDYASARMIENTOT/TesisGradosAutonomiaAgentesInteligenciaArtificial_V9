@@ -1,0 +1,141 @@
+{
+  "version_mejorada": "R06A-1.1.0",
+  "criterio_congelado": "R06A se acepta si, en TEST, el Brier del algoritmo combinado mejora, el ECE no empeora y el intervalo bootstrap de la diferencia de Brier no contiene el cero. El criterio se congeló antes de examinar TEST.",
+  "criterio_se_congelo_antes_de_ver_test": true,
+  "que_cambia_en_r06a": "La ponderación de los cinco jueces. Los pesos de R06 eran parámetros declarados; R06A los reajusta por búsqueda en rejilla sobre TRAIN+VALIDATION. Nada más cambia: mismos jueces, mismas evidencias, mismo calibrador.",
+  "que_NO_cambia_en_r06a": [
+    "La referencia Y_ref_simulada y las etiquetas.",
+    "Las particiones TRAIN/VALIDATION/TEST y su sello.",
+    "Las decisiones simuladas de los cuatro roles.",
+    "Los conjuntos de unidades evaluadas.",
+    "El calibrador PAV y su partición de ajuste."
+  ],
+  "particion_ajuste_pesos": "TRAIN+VALIDATION",
+  "particion_evaluacion": "TEST",
+  "rejilla": {
+    "paso": 0.05,
+    "n_puntos_simplex": 10626,
+    "declarada": "Simplex de 5 pesos con paso 0,05."
+  },
+  "pesos_r06": {
+    "J1_IDENTIFICACION_CONTENIDO": 0.2,
+    "J2_PROCEDENCIA": 0.15,
+    "J3_RELACIONES": 0.2,
+    "J4_CONDICIONES_INSTITUCIONALES": 0.25,
+    "J5_USO_REAL_Y_AUTORIDAD": 0.2
+  },
+  "pesos_r06a": {
+    "J1_IDENTIFICACION_CONTENIDO": 0.0,
+    "J2_PROCEDENCIA": 0.0,
+    "J3_RELACIONES": 0.05,
+    "J4_CONDICIONES_INSTITUCIONALES": 0.4,
+    "J5_USO_REAL_Y_AUTORIDAD": 0.55
+  },
+  "brier_ajuste_r06": 0.16121078,
+  "brier_ajuste_r06a": 0.13351361,
+  "top5_pesos_en_ajuste": [
+    {
+      "pesos": {
+        "J1_IDENTIFICACION_CONTENIDO": 0.0,
+        "J2_PROCEDENCIA": 0.0,
+        "J3_RELACIONES": 0.05,
+        "J4_CONDICIONES_INSTITUCIONALES": 0.4,
+        "J5_USO_REAL_Y_AUTORIDAD": 0.55
+      },
+      "brier_ajuste": 0.13351361
+    },
+    {
+      "pesos": {
+        "J1_IDENTIFICACION_CONTENIDO": 0.0,
+        "J2_PROCEDENCIA": 0.0,
+        "J3_RELACIONES": 0.05,
+        "J4_CONDICIONES_INSTITUCIONALES": 0.45,
+        "J5_USO_REAL_Y_AUTORIDAD": 0.5
+      },
+      "brier_ajuste": 0.13353208
+    },
+    {
+      "pesos": {
+        "J1_IDENTIFICACION_CONTENIDO": 0.0,
+        "J2_PROCEDENCIA": 0.0,
+        "J3_RELACIONES": 0.05,
+        "J4_CONDICIONES_INSTITUCIONALES": 0.35,
+        "J5_USO_REAL_Y_AUTORIDAD": 0.6
+      },
+      "brier_ajuste": 0.13357444
+    },
+    {
+      "pesos": {
+        "J1_IDENTIFICACION_CONTENIDO": 0.0,
+        "J2_PROCEDENCIA": 0.0,
+        "J3_RELACIONES": 0.05,
+        "J4_CONDICIONES_INSTITUCIONALES": 0.5,
+        "J5_USO_REAL_Y_AUTORIDAD": 0.45
+      },
+      "brier_ajuste": 0.13362983
+    },
+    {
+      "pesos": {
+        "J1_IDENTIFICACION_CONTENIDO": 0.0,
+        "J2_PROCEDENCIA": 0.0,
+        "J3_RELACIONES": 0.1,
+        "J4_CONDICIONES_INSTITUCIONALES": 0.35,
+        "J5_USO_REAL_Y_AUTORIDAD": 0.55
+      },
+      "brier_ajuste": 0.13365139
+    }
+  ],
+  "test": {
+    "n": 46,
+    "brier_r06": 0.1498063,
+    "brier_r06a": 0.11880649,
+    "delta_brier": -0.03099982,
+    "ece_r06": 0.18720457,
+    "ece_r06a": 0.12168623,
+    "delta_ece": -0.06551834,
+    "mejora_brier": true,
+    "no_empeora_ece": true,
+    "diferencia_consistente_bootstrap": false,
+    "intervalo_95_diferencia_brier": {
+      "inferior": -0.06028004,
+      "superior": 0.00160693
+    }
+  },
+  "bootstrap": {
+    "particion": "TEST",
+    "semilla": 20260101,
+    "n_replicas": 1000,
+    "n_grupos": 46,
+    "metodo": "BOOTSTRAP_AGRUPADO_PAREADO_POR_UNIDAD_ANALITICA",
+    "metricas": {
+      "brier": {
+        "valor_antes": 0.1498063,
+        "valor_despues": 0.11880649,
+        "diferencia_despues_menos_antes": -0.03099982,
+        "intervalo_95_diferencia": {
+          "inferior": -0.06028004,
+          "superior": 0.00160693
+        },
+        "contiene_cero": true,
+        "interpretacion": "El intervalo de la diferencia contiene el cero: no se declara mejora.",
+        "n_replicas_validas": 1000
+      },
+      "ece": {
+        "valor_antes": 0.18720457,
+        "valor_despues": 0.12168623,
+        "diferencia_despues_menos_antes": -0.06551834,
+        "intervalo_95_diferencia": {
+          "inferior": -0.15848146,
+          "superior": 0.0664617
+        },
+        "contiene_cero": true,
+        "interpretacion": "El intervalo de la diferencia contiene el cero: no se declara mejora.",
+        "n_replicas_validas": 1000
+      }
+    },
+    "advertencia": "Un intervalo de la diferencia que contiene el cero indica que la diferencia observada no es distinguible del ruido de remuestreo. No se declara mejora en ese caso."
+  },
+  "decision": "MEJORA_RECHAZADA",
+  "justificacion_decision": "No se cumplen las tres condiciones del criterio congelado: diferencia consistente bajo bootstrap. La versión R06 se conserva y R06A no se promueve.",
+  "conserva_version_anterior": true
+}

@@ -1,0 +1,1461 @@
+{
+  "periodo": "2026-1E",
+  "n_replicas": 1000,
+  "semilla": 20260101,
+  "unidad_remuestreo": "UNIDAD_ANALITICA",
+  "particion": "TEST",
+  "por_juez": {
+    "J1_IDENTIFICACION_CONTENIDO": {
+      "brier_antes": {
+        "metrica": "brier",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.1489351,
+        "media_bootstrap": 0.15003191,
+        "desviacion_bootstrap": 0.02787132,
+        "sesgo_bootstrap": 0.00109682,
+        "intervalo_95": {
+          "inferior": 0.101617,
+          "superior": 0.2084536,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "brier_despues": {
+        "metrica": "brier",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.10495545,
+        "media_bootstrap": 0.10647067,
+        "desviacion_bootstrap": 0.03939,
+        "sesgo_bootstrap": 0.00151522,
+        "intervalo_95": {
+          "inferior": 0.04526115,
+          "superior": 0.19395998,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "ece_antes": {
+        "metrica": "ece",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.22958838,
+        "media_bootstrap": 0.23435389,
+        "desviacion_bootstrap": 0.04355915,
+        "sesgo_bootstrap": 0.00476551,
+        "intervalo_95": {
+          "inferior": 0.15186618,
+          "superior": 0.32022101,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "ece_despues": {
+        "metrica": "ece",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.08991989,
+        "media_bootstrap": 0.09345408,
+        "desviacion_bootstrap": 0.04316057,
+        "sesgo_bootstrap": 0.00353419,
+        "intervalo_95": {
+          "inferior": 0.02086035,
+          "superior": 0.18771426,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "log_loss_antes": {
+        "metrica": "log_loss",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.48027919,
+        "media_bootstrap": 0.48308749,
+        "desviacion_bootstrap": 0.06750804,
+        "sesgo_bootstrap": 0.0028083,
+        "intervalo_95": {
+          "inferior": 0.36815171,
+          "superior": 0.62768786,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "log_loss_despues": {
+        "metrica": "log_loss",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.38176895,
+        "media_bootstrap": 0.38585785,
+        "desviacion_bootstrap": 0.1163478,
+        "sesgo_bootstrap": 0.0040889,
+        "intervalo_95": {
+          "inferior": 0.19702184,
+          "superior": 0.63640166,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "auc_antes": {
+        "metrica": "auc",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 996,
+        "n_replicas_no_aplicables": 4,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.315,
+        "media_bootstrap": 0.31328322,
+        "desviacion_bootstrap": 0.15161814,
+        "sesgo_bootstrap": -0.00171678,
+        "intervalo_95": {
+          "inferior": 0.04748062,
+          "superior": 0.63497285,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos.",
+          "4 de 1000 réplicas no fueron aplicables para auc y se excluyeron del intervalo: no se sustituyeron por un valor por defecto."
+        ]
+      },
+      "auc_despues": {
+        "metrica": "auc",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 996,
+        "n_replicas_no_aplicables": 4,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.385,
+        "media_bootstrap": 0.38690285,
+        "desviacion_bootstrap": 0.12667097,
+        "sesgo_bootstrap": 0.00190285,
+        "intervalo_95": {
+          "inferior": 0.20238095,
+          "superior": 0.64962607,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos.",
+          "4 de 1000 réplicas no fueron aplicables para auc y se excluyeron del intervalo: no se sustituyeron por un valor por defecto."
+        ]
+      },
+      "comparacion_pareada": {
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_grupos": 45,
+        "metodo": "BOOTSTRAP_AGRUPADO_PAREADO_POR_UNIDAD_ANALITICA",
+        "metricas": {
+          "brier": {
+            "valor_antes": 0.1489351,
+            "valor_despues": 0.10495545,
+            "diferencia_despues_menos_antes": -0.04397965,
+            "intervalo_95_diferencia": {
+              "inferior": -0.07395141,
+              "superior": -0.01059607
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          },
+          "ece": {
+            "valor_antes": 0.22958838,
+            "valor_despues": 0.08991989,
+            "diferencia_despues_menos_antes": -0.13966849,
+            "intervalo_95_diferencia": {
+              "inferior": -0.22624029,
+              "superior": -0.01846088
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          },
+          "log_loss": {
+            "valor_antes": 0.48027919,
+            "valor_despues": 0.38176895,
+            "diferencia_despues_menos_antes": -0.09851023,
+            "intervalo_95_diferencia": {
+              "inferior": -0.19885084,
+              "superior": 0.01529028
+            },
+            "contiene_cero": true,
+            "interpretacion": "El intervalo de la diferencia contiene el cero: no se declara mejora.",
+            "n_replicas_validas": 1000
+          }
+        },
+        "advertencia": "Un intervalo de la diferencia que contiene el cero indica que la diferencia observada no es distinguible del ruido de remuestreo. No se declara mejora en ese caso."
+      }
+    },
+    "J2_PROCEDENCIA": {
+      "brier_antes": {
+        "metrica": "brier",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.21825685,
+        "media_bootstrap": 0.21908473,
+        "desviacion_bootstrap": 0.01308345,
+        "sesgo_bootstrap": 0.00082789,
+        "intervalo_95": {
+          "inferior": 0.19582312,
+          "superior": 0.24725711,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "brier_despues": {
+        "metrica": "brier",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.10362941,
+        "media_bootstrap": 0.10555586,
+        "desviacion_bootstrap": 0.04118137,
+        "sesgo_bootstrap": 0.00192645,
+        "intervalo_95": {
+          "inferior": 0.04348484,
+          "superior": 0.19477663,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "ece_antes": {
+        "metrica": "ece",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.37520218,
+        "media_bootstrap": 0.37710636,
+        "desviacion_bootstrap": 0.04107096,
+        "sesgo_bootstrap": 0.00190418,
+        "intervalo_95": {
+          "inferior": 0.28690342,
+          "superior": 0.45191715,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "ece_despues": {
+        "metrica": "ece",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.07277439,
+        "media_bootstrap": 0.08611968,
+        "desviacion_bootstrap": 0.04198591,
+        "sesgo_bootstrap": 0.0133453,
+        "intervalo_95": {
+          "inferior": 0.01974401,
+          "superior": 0.17814919,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "log_loss_antes": {
+        "metrica": "log_loss",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.6291587,
+        "media_bootstrap": 0.63090215,
+        "desviacion_bootstrap": 0.02757282,
+        "sesgo_bootstrap": 0.00174345,
+        "intervalo_95": {
+          "inferior": 0.58194515,
+          "superior": 0.69047086,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "log_loss_despues": {
+        "metrica": "log_loss",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.39688317,
+        "media_bootstrap": 0.403992,
+        "desviacion_bootstrap": 0.13519091,
+        "sesgo_bootstrap": 0.00710883,
+        "intervalo_95": {
+          "inferior": 0.18673673,
+          "superior": 0.68921705,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "auc_antes": {
+        "metrica": "auc",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 996,
+        "n_replicas_no_aplicables": 4,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.33,
+        "media_bootstrap": 0.32318984,
+        "desviacion_bootstrap": 0.14047644,
+        "sesgo_bootstrap": -0.00681016,
+        "intervalo_95": {
+          "inferior": 0.02374031,
+          "superior": 0.62536337,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos.",
+          "4 de 1000 réplicas no fueron aplicables para auc y se excluyeron del intervalo: no se sustituyeron por un valor por defecto."
+        ]
+      },
+      "auc_despues": {
+        "metrica": "auc",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 996,
+        "n_replicas_no_aplicables": 4,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.335,
+        "media_bootstrap": 0.32787804,
+        "desviacion_bootstrap": 0.14736635,
+        "sesgo_bootstrap": -0.00712196,
+        "intervalo_95": {
+          "inferior": 0.01187016,
+          "superior": 0.65116279,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos.",
+          "4 de 1000 réplicas no fueron aplicables para auc y se excluyeron del intervalo: no se sustituyeron por un valor por defecto."
+        ]
+      },
+      "comparacion_pareada": {
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_grupos": 45,
+        "metodo": "BOOTSTRAP_AGRUPADO_PAREADO_POR_UNIDAD_ANALITICA",
+        "metricas": {
+          "brier": {
+            "valor_antes": 0.21825685,
+            "valor_despues": 0.10362941,
+            "diferencia_despues_menos_antes": -0.11462744,
+            "intervalo_95_diferencia": {
+              "inferior": -0.16957056,
+              "superior": -0.04354481
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          },
+          "ece": {
+            "valor_antes": 0.37520218,
+            "valor_despues": 0.07277439,
+            "diferencia_despues_menos_antes": -0.30242779,
+            "intervalo_95_diferencia": {
+              "inferior": -0.36877173,
+              "superior": -0.18303435
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          },
+          "log_loss": {
+            "valor_antes": 0.6291587,
+            "valor_despues": 0.39688317,
+            "diferencia_despues_menos_antes": -0.23227553,
+            "intervalo_95_diferencia": {
+              "inferior": -0.43770236,
+              "superior": -0.00962927
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          }
+        },
+        "advertencia": "Un intervalo de la diferencia que contiene el cero indica que la diferencia observada no es distinguible del ruido de remuestreo. No se declara mejora en ese caso."
+      }
+    },
+    "J3_RELACIONES": {
+      "brier_antes": {
+        "metrica": "brier",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.31544418,
+        "media_bootstrap": 0.31613427,
+        "desviacion_bootstrap": 0.01951555,
+        "sesgo_bootstrap": 0.00069009,
+        "intervalo_95": {
+          "inferior": 0.27786228,
+          "superior": 0.35651179,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "brier_despues": {
+        "metrica": "brier",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.10010618,
+        "media_bootstrap": 0.10186404,
+        "desviacion_bootstrap": 0.04060944,
+        "sesgo_bootstrap": 0.00175787,
+        "intervalo_95": {
+          "inferior": 0.04329329,
+          "superior": 0.19378125,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "ece_antes": {
+        "metrica": "ece",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.44831209,
+        "media_bootstrap": 0.45497978,
+        "desviacion_bootstrap": 0.04699651,
+        "sesgo_bootstrap": 0.00666769,
+        "intervalo_95": {
+          "inferior": 0.35102351,
+          "superior": 0.53685293,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "ece_despues": {
+        "metrica": "ece",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.03357083,
+        "media_bootstrap": 0.04700662,
+        "desviacion_bootstrap": 0.03687911,
+        "sesgo_bootstrap": 0.01343578,
+        "intervalo_95": {
+          "inferior": 0.01017261,
+          "superior": 0.14450197,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "log_loss_antes": {
+        "metrica": "log_loss",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.83368373,
+        "media_bootstrap": 0.83515418,
+        "desviacion_bootstrap": 0.04293873,
+        "sesgo_bootstrap": 0.00147046,
+        "intervalo_95": {
+          "inferior": 0.75152972,
+          "superior": 0.92364058,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "log_loss_despues": {
+        "metrica": "log_loss",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.35741106,
+        "media_bootstrap": 0.36270027,
+        "desviacion_bootstrap": 0.1194882,
+        "sesgo_bootstrap": 0.00528921,
+        "intervalo_95": {
+          "inferior": 0.18869599,
+          "superior": 0.63137376,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "auc_antes": {
+        "metrica": "auc",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 996,
+        "n_replicas_no_aplicables": 4,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.4375,
+        "media_bootstrap": 0.42582656,
+        "desviacion_bootstrap": 0.15788242,
+        "sesgo_bootstrap": -0.01167344,
+        "intervalo_95": {
+          "inferior": 0.11953488,
+          "superior": 0.75,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos.",
+          "4 de 1000 réplicas no fueron aplicables para auc y se excluyeron del intervalo: no se sustituyeron por un valor por defecto."
+        ]
+      },
+      "auc_despues": {
+        "metrica": "auc",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 996,
+        "n_replicas_no_aplicables": 4,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.425,
+        "media_bootstrap": 0.41782188,
+        "desviacion_bootstrap": 0.12926303,
+        "sesgo_bootstrap": -0.00717812,
+        "intervalo_95": {
+          "inferior": 0.12564599,
+          "superior": 0.65116279,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos.",
+          "4 de 1000 réplicas no fueron aplicables para auc y se excluyeron del intervalo: no se sustituyeron por un valor por defecto."
+        ]
+      },
+      "comparacion_pareada": {
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_grupos": 45,
+        "metodo": "BOOTSTRAP_AGRUPADO_PAREADO_POR_UNIDAD_ANALITICA",
+        "metricas": {
+          "brier": {
+            "valor_antes": 0.31544418,
+            "valor_despues": 0.10010618,
+            "diferencia_despues_menos_antes": -0.215338,
+            "intervalo_95_diferencia": {
+              "inferior": -0.2980738,
+              "superior": -0.11409478
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          },
+          "ece": {
+            "valor_antes": 0.44831209,
+            "valor_despues": 0.03357083,
+            "diferencia_despues_menos_antes": -0.41474126,
+            "intervalo_95_diferencia": {
+              "inferior": -0.50544887,
+              "superior": -0.23383423
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          },
+          "log_loss": {
+            "valor_antes": 0.83368373,
+            "valor_despues": 0.35741106,
+            "diferencia_despues_menos_antes": -0.47627267,
+            "intervalo_95_diferencia": {
+              "inferior": -0.7270409,
+              "superior": -0.19844965
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          }
+        },
+        "advertencia": "Un intervalo de la diferencia que contiene el cero indica que la diferencia observada no es distinguible del ruido de remuestreo. No se declara mejora en ese caso."
+      }
+    },
+    "J4_CONDICIONES_INSTITUCIONALES": {
+      "brier_antes": {
+        "metrica": "brier",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.19813359,
+        "media_bootstrap": 0.20028613,
+        "desviacion_bootstrap": 0.02971333,
+        "sesgo_bootstrap": 0.00215255,
+        "intervalo_95": {
+          "inferior": 0.14869929,
+          "superior": 0.26266707,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "brier_despues": {
+        "metrica": "brier",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.09993425,
+        "media_bootstrap": 0.10166417,
+        "desviacion_bootstrap": 0.04058314,
+        "sesgo_bootstrap": 0.00172991,
+        "intervalo_95": {
+          "inferior": 0.043524,
+          "superior": 0.19395135,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "ece_antes": {
+        "metrica": "ece",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.32349338,
+        "media_bootstrap": 0.33328238,
+        "desviacion_bootstrap": 0.04312301,
+        "sesgo_bootstrap": 0.00978901,
+        "intervalo_95": {
+          "inferior": 0.24836812,
+          "superior": 0.41996352,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "ece_despues": {
+        "metrica": "ece",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.03418803,
+        "media_bootstrap": 0.04730598,
+        "desviacion_bootstrap": 0.03707227,
+        "sesgo_bootstrap": 0.01311795,
+        "intervalo_95": {
+          "inferior": 0.01025641,
+          "superior": 0.14529915,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "log_loss_antes": {
+        "metrica": "log_loss",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.61493152,
+        "media_bootstrap": 0.62212047,
+        "desviacion_bootstrap": 0.09550471,
+        "sesgo_bootstrap": 0.00718895,
+        "intervalo_95": {
+          "inferior": 0.46227992,
+          "superior": 0.82949404,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "log_loss_despues": {
+        "metrica": "log_loss",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.35614345,
+        "media_bootstrap": 0.3612237,
+        "desviacion_bootstrap": 0.11918082,
+        "sesgo_bootstrap": 0.00508025,
+        "intervalo_95": {
+          "inferior": 0.190483,
+          "superior": 0.63224419,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "auc_antes": {
+        "metrica": "auc",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 996,
+        "n_replicas_no_aplicables": 4,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.34,
+        "media_bootstrap": 0.33261059,
+        "desviacion_bootstrap": 0.14818152,
+        "sesgo_bootstrap": -0.00738941,
+        "intervalo_95": {
+          "inferior": 0.02325581,
+          "superior": 0.6627907,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos.",
+          "4 de 1000 réplicas no fueron aplicables para auc y se excluyeron del intervalo: no se sustituyeron por un valor por defecto."
+        ]
+      },
+      "auc_despues": {
+        "metrica": "auc",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 996,
+        "n_replicas_no_aplicables": 4,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.5,
+        "media_bootstrap": 0.5,
+        "desviacion_bootstrap": 0.0,
+        "sesgo_bootstrap": 0.0,
+        "intervalo_95": {
+          "inferior": 0.5,
+          "superior": 0.5,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos.",
+          "4 de 1000 réplicas no fueron aplicables para auc y se excluyeron del intervalo: no se sustituyeron por un valor por defecto."
+        ]
+      },
+      "comparacion_pareada": {
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_grupos": 45,
+        "metodo": "BOOTSTRAP_AGRUPADO_PAREADO_POR_UNIDAD_ANALITICA",
+        "metricas": {
+          "brier": {
+            "valor_antes": 0.19813359,
+            "valor_despues": 0.09993425,
+            "diferencia_despues_menos_antes": -0.09819933,
+            "intervalo_95_diferencia": {
+              "inferior": -0.14281413,
+              "superior": -0.04125711
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          },
+          "ece": {
+            "valor_antes": 0.32349338,
+            "valor_despues": 0.03418803,
+            "diferencia_despues_menos_antes": -0.28930534,
+            "intervalo_95_diferencia": {
+              "inferior": -0.38152137,
+              "superior": -0.15809538
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          },
+          "log_loss": {
+            "valor_antes": 0.61493152,
+            "valor_despues": 0.35614345,
+            "diferencia_despues_menos_antes": -0.25878807,
+            "intervalo_95_diferencia": {
+              "inferior": -0.40017539,
+              "superior": -0.0855149
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          }
+        },
+        "advertencia": "Un intervalo de la diferencia que contiene el cero indica que la diferencia observada no es distinguible del ruido de remuestreo. No se declara mejora en ese caso."
+      }
+    },
+    "J5_USO_REAL_Y_AUTORIDAD": {
+      "brier_antes": {
+        "metrica": "brier",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.13162805,
+        "media_bootstrap": 0.13379783,
+        "desviacion_bootstrap": 0.03354996,
+        "sesgo_bootstrap": 0.00216978,
+        "intervalo_95": {
+          "inferior": 0.07583023,
+          "superior": 0.20607818,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "brier_despues": {
+        "metrica": "brier",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.10587053,
+        "media_bootstrap": 0.10788168,
+        "desviacion_bootstrap": 0.0396629,
+        "sesgo_bootstrap": 0.00201115,
+        "intervalo_95": {
+          "inferior": 0.0449543,
+          "superior": 0.19020058,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "ece_antes": {
+        "metrica": "ece",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.17122078,
+        "media_bootstrap": 0.17916205,
+        "desviacion_bootstrap": 0.04517069,
+        "sesgo_bootstrap": 0.00794127,
+        "intervalo_95": {
+          "inferior": 0.09410232,
+          "superior": 0.27219474,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "ece_despues": {
+        "metrica": "ece",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.09024262,
+        "media_bootstrap": 0.0998107,
+        "desviacion_bootstrap": 0.04334846,
+        "sesgo_bootstrap": 0.00956808,
+        "intervalo_95": {
+          "inferior": 0.02753063,
+          "superior": 0.19147067,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "log_loss_antes": {
+        "metrica": "log_loss",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.44847469,
+        "media_bootstrap": 0.45517248,
+        "desviacion_bootstrap": 0.0963211,
+        "sesgo_bootstrap": 0.00669779,
+        "intervalo_95": {
+          "inferior": 0.28470279,
+          "superior": 0.66426524,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "log_loss_despues": {
+        "metrica": "log_loss",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.40534976,
+        "media_bootstrap": 0.41296625,
+        "desviacion_bootstrap": 0.13217329,
+        "sesgo_bootstrap": 0.0076165,
+        "intervalo_95": {
+          "inferior": 0.19450461,
+          "superior": 0.70141519,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "auc_antes": {
+        "metrica": "auc",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 996,
+        "n_replicas_no_aplicables": 4,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.42,
+        "media_bootstrap": 0.41290677,
+        "desviacion_bootstrap": 0.13565739,
+        "sesgo_bootstrap": -0.00709323,
+        "intervalo_95": {
+          "inferior": 0.13619318,
+          "superior": 0.70930233,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos.",
+          "4 de 1000 réplicas no fueron aplicables para auc y se excluyeron del intervalo: no se sustituyeron por un valor por defecto."
+        ]
+      },
+      "auc_despues": {
+        "metrica": "auc",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 996,
+        "n_replicas_no_aplicables": 4,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.42,
+        "media_bootstrap": 0.41290677,
+        "desviacion_bootstrap": 0.13565739,
+        "sesgo_bootstrap": -0.00709323,
+        "intervalo_95": {
+          "inferior": 0.13619318,
+          "superior": 0.70930233,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos.",
+          "4 de 1000 réplicas no fueron aplicables para auc y se excluyeron del intervalo: no se sustituyeron por un valor por defecto."
+        ]
+      },
+      "comparacion_pareada": {
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_grupos": 45,
+        "metodo": "BOOTSTRAP_AGRUPADO_PAREADO_POR_UNIDAD_ANALITICA",
+        "metricas": {
+          "brier": {
+            "valor_antes": 0.13162805,
+            "valor_despues": 0.10587053,
+            "diferencia_despues_menos_antes": -0.02575752,
+            "intervalo_95_diferencia": {
+              "inferior": -0.04484132,
+              "superior": -0.00180514
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          },
+          "ece": {
+            "valor_antes": 0.17122078,
+            "valor_despues": 0.09024262,
+            "diferencia_despues_menos_antes": -0.08097815,
+            "intervalo_95_diferencia": {
+              "inferior": -0.11062308,
+              "superior": -0.03714498
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          },
+          "log_loss": {
+            "valor_antes": 0.44847469,
+            "valor_despues": 0.40534976,
+            "diferencia_despues_menos_antes": -0.04312493,
+            "intervalo_95_diferencia": {
+              "inferior": -0.12513485,
+              "superior": 0.05182274
+            },
+            "contiene_cero": true,
+            "interpretacion": "El intervalo de la diferencia contiene el cero: no se declara mejora.",
+            "n_replicas_validas": 1000
+          }
+        },
+        "advertencia": "Un intervalo de la diferencia que contiene el cero indica que la diferencia observada no es distinguible del ruido de remuestreo. No se declara mejora en ese caso."
+      }
+    },
+    "ALGORITMO_COMBINADO": {
+      "brier_antes": {
+        "metrica": "brier",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.17910247,
+        "media_bootstrap": 0.18054808,
+        "desviacion_bootstrap": 0.02070561,
+        "sesgo_bootstrap": 0.00144562,
+        "intervalo_95": {
+          "inferior": 0.14468928,
+          "superior": 0.22597606,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "brier_despues": {
+        "metrica": "brier",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.10234156,
+        "media_bootstrap": 0.10412009,
+        "desviacion_bootstrap": 0.03735423,
+        "sesgo_bootstrap": 0.00177852,
+        "intervalo_95": {
+          "inferior": 0.04756894,
+          "superior": 0.18499446,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "ece_antes": {
+        "metrica": "ece",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.30584164,
+        "media_bootstrap": 0.30942061,
+        "desviacion_bootstrap": 0.04176617,
+        "sesgo_bootstrap": 0.00357896,
+        "intervalo_95": {
+          "inferior": 0.22434206,
+          "superior": 0.39289706,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "ece_despues": {
+        "metrica": "ece",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.06869417,
+        "media_bootstrap": 0.08025285,
+        "desviacion_bootstrap": 0.03860114,
+        "sesgo_bootstrap": 0.01155868,
+        "intervalo_95": {
+          "inferior": 0.01479539,
+          "superior": 0.16450294,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "log_loss_antes": {
+        "metrica": "log_loss",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.54955279,
+        "media_bootstrap": 0.55296425,
+        "desviacion_bootstrap": 0.04755329,
+        "sesgo_bootstrap": 0.00341147,
+        "intervalo_95": {
+          "inferior": 0.47027746,
+          "superior": 0.65637999,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "log_loss_despues": {
+        "metrica": "log_loss",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 1000,
+        "n_replicas_no_aplicables": 0,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.36772989,
+        "media_bootstrap": 0.37300636,
+        "desviacion_bootstrap": 0.10234306,
+        "sesgo_bootstrap": 0.00527647,
+        "intervalo_95": {
+          "inferior": 0.21198051,
+          "superior": 0.58692361,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos."
+        ]
+      },
+      "auc_antes": {
+        "metrica": "auc",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 996,
+        "n_replicas_no_aplicables": 4,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.375,
+        "media_bootstrap": 0.36564708,
+        "desviacion_bootstrap": 0.15849948,
+        "sesgo_bootstrap": -0.00935292,
+        "intervalo_95": {
+          "inferior": 0.04863531,
+          "superior": 0.69780486,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos.",
+          "4 de 1000 réplicas no fueron aplicables para auc y se excluyeron del intervalo: no se sustituyeron por un valor por defecto."
+        ]
+      },
+      "auc_despues": {
+        "metrica": "auc",
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_replicas_validas": 996,
+        "n_replicas_no_aplicables": 4,
+        "unidad_remuestreo": "BOOTSTRAP_AGRUPADO_POR_UNIDAD_ANALITICA",
+        "n_unidad_remuestreo": 45,
+        "n_grupos": 45,
+        "valor_puntual": 0.375,
+        "media_bootstrap": 0.36536375,
+        "desviacion_bootstrap": 0.15846709,
+        "sesgo_bootstrap": -0.00963625,
+        "intervalo_95": {
+          "inferior": 0.04761905,
+          "superior": 0.69544101,
+          "metodo": "PERCENTIL [Q2.5%, Q97.5%]"
+        },
+        "advertencias": [
+          "El bootstrap NO es validación externa: mide variabilidad bajo remuestreo de los datos observados.",
+          "La unidad de remuestreo es el grupo (unidad analítica), no la fila. Remuestrear filas habría producido intervalos demasiado estrechos.",
+          "4 de 1000 réplicas no fueron aplicables para auc y se excluyeron del intervalo: no se sustituyeron por un valor por defecto."
+        ]
+      },
+      "comparacion_pareada": {
+        "particion": "TEST",
+        "semilla": 20260101,
+        "n_replicas": 1000,
+        "n_grupos": 45,
+        "metodo": "BOOTSTRAP_AGRUPADO_PAREADO_POR_UNIDAD_ANALITICA",
+        "metricas": {
+          "brier": {
+            "valor_antes": 0.17910247,
+            "valor_despues": 0.10234156,
+            "diferencia_despues_menos_antes": -0.0767609,
+            "intervalo_95_diferencia": {
+              "inferior": -0.11364433,
+              "superior": -0.03012993
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          },
+          "ece": {
+            "valor_antes": 0.30584164,
+            "valor_despues": 0.06869417,
+            "diferencia_despues_menos_antes": -0.23714748,
+            "intervalo_95_diferencia": {
+              "inferior": -0.26350348,
+              "superior": -0.15646645
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          },
+          "log_loss": {
+            "valor_antes": 0.54955279,
+            "valor_despues": 0.36772989,
+            "diferencia_despues_menos_antes": -0.18182289,
+            "intervalo_95_diferencia": {
+              "inferior": -0.29721054,
+              "superior": -0.05223178
+            },
+            "contiene_cero": false,
+            "interpretacion": "El intervalo no contiene el cero: la diferencia es consistente bajo remuestreo.",
+            "n_replicas_validas": 1000
+          }
+        },
+        "advertencia": "Un intervalo de la diferencia que contiene el cero indica que la diferencia observada no es distinguible del ruido de remuestreo. No se declara mejora en ese caso."
+      }
+    }
+  }
+}

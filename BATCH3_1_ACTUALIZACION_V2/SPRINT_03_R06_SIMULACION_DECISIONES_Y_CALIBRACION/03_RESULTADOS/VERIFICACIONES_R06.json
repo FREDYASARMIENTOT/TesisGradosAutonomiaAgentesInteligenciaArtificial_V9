@@ -1,0 +1,66 @@
+{
+  "trazabilidad": {
+    "n_decisiones": 960,
+    "campos_faltantes": [],
+    "n_campos_faltantes": 0,
+    "decisiones_no_marcadas_como_simulacion": [],
+    "decisiones_sin_evidencias": [],
+    "decisiones_sin_reglas": [],
+    "probabilidades_fuera_de_rango": [],
+    "cumple_contrato_trazabilidad": true,
+    "veredicto": "PASA"
+  },
+  "no_circularidad": {
+    "n_trayectorias": 240,
+    "discrepancias_al_recomputar": [],
+    "n_discrepancias": 0,
+    "campos_de_juez_en_la_referencia": [],
+    "n_contaminaciones": 0,
+    "referencia_independiente_de_jueces": true,
+    "veredicto": "PASA",
+    "nota": "La referencia se reconstruye exclusivamente desde las decisiones simuladas. Las predicciones de los jueces no participan en su construcción."
+  },
+  "no_fuga_particiones": {
+    "interseccion_train_validation": [],
+    "interseccion_train_test": [],
+    "interseccion_validation_test": [],
+    "unidades_duplicadas": [],
+    "n_duplicados": 0,
+    "particiones_cubren_todo_sin_repetir": true,
+    "duplicados_intra_particion": {
+      "TRAIN": [],
+      "VALIDATION": [],
+      "TEST": []
+    },
+    "separacion_por_unidad_analitica": true,
+    "veredicto": "PASA"
+  },
+  "test_reservado": {
+    "n_test": 46,
+    "n_unidades_en_ajuste": 147,
+    "unidades_de_test_usadas_en_ajuste": [],
+    "n_contaminantes": 0,
+    "test_reservado": true,
+    "veredicto": "PASA"
+  },
+  "integridad_fuente": {
+    "archivo": "Oferta academica por 2026-1S.xlsx",
+    "sha256_previo": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+    "sha256_actual": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+    "no_modificado": true,
+    "veredicto": "PASA"
+  },
+  "pesos_roles": null,
+  "pesos_jueces": {
+    "pesos": {
+      "J1_IDENTIFICACION_CONTENIDO": 0.2,
+      "J2_PROCEDENCIA": 0.15,
+      "J3_RELACIONES": 0.2,
+      "J4_CONDICIONES_INSTITUCIONALES": 0.25,
+      "J5_USO_REAL_Y_AUTORIDAD": 0.2
+    },
+    "suma": 1.0,
+    "valida": true,
+    "fundamento": "PARAMETRICA — ponderación declarada del experimento."
+  }
+}

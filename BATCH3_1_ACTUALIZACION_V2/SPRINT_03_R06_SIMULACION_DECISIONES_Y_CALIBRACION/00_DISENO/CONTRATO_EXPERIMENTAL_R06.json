@@ -1,0 +1,268 @@
+{
+  "$schema": "contrato-experimental-r06-v1",
+  "identificador": "R06_SIMULACION_DECISIONES_Y_CALIBRACION",
+  "version_contrato": "1.0.0",
+  "version_algoritmo": "R06-1.0.0",
+  "version_algoritmo_mejorado": "R06A-1.1.0",
+  "version_simulador": "R06-SIM-1.0.0",
+  "idioma": "es-CO",
+  "fecha_congelamiento": "2026-12-10",
+
+  "naturaleza_referencia": {
+    "etiqueta": "Y_REF_SIMULADA",
+    "definicion": "Referencia construida por simulación explícita de decisiones institucionales a partir de huellas observables de la operación registrada.",
+    "no_es": [
+      "Y_REFERENCIA_HUMANA_REAL",
+      "Y_REFERENCIA_SINTETICA_POR_DISENO",
+      "Y_PREDICCION_AGENTICA"
+    ],
+    "declaracion_obligatoria_en_todo_artefacto": true,
+    "implica_validacion_humana": false,
+    "implica_validacion_institucional": false
+  },
+
+  "unidad_analitica": {
+    "definicion": "(Periodo, Id. Asignatura, Grupo)",
+    "claves": ["periodo", "id_asignatura", "grupo"],
+    "prohibicion": "Las filas NO son unidades independientes. La separación de particiones se hace por unidad, nunca por fila ni por registro dependiente.",
+    "universo": {
+      "2026-1S": {"filas_leidas": 31946, "unidades": 4274},
+      "2026-1E": {"filas_leidas": 7027, "unidades": 2123}
+    }
+  },
+
+  "fuentes": {
+    "2026-1S": {
+      "archivo": "Oferta academica por 2026-1S.xlsx",
+      "sha256": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+      "modo": "SOLO_LECTURA",
+      "verificacion_post_ejecucion": "OBLIGATORIA"
+    },
+    "2026-1E": {
+      "archivo": "Oferta academica por 2026-1E.xlsx",
+      "sha256": "3902be7614b63357ad7192cd8546ed890a22f85e1e90aa817f5f3becc9701b43",
+      "modo": "SOLO_LECTURA",
+      "verificacion_post_ejecucion": "OBLIGATORIA"
+    }
+  },
+
+  "muestreo": {
+    "metodo": "ESTRATIFICADO_PROPORCIONAL_SEMILLA_FIJA",
+    "tamano_objetivo": 240,
+    "regla_universo_menor": "Si el universo es menor que el objetivo, se usan todas las unidades disponibles y se documenta el tamaño real.",
+    "suelo_por_estrato": 1,
+    "estratos": [
+      "docente_presente_ausente",
+      "creditos_ausentes_cero_positivos",
+      "nivel_identificado_indeterminado",
+      "contradiccion_presente_ausente",
+      "inscritos_ausentes_cero_positivos",
+      "evidencia_suficiente_insuficiente"
+    ],
+    "prohibicion": "No se fuerza cuota para estratos inexistentes en el universo."
+  },
+
+  "particiones": {
+    "proporciones_objetivo": {"TRAIN": 0.60, "VALIDATION": 0.20, "TEST": 0.20},
+    "separacion_por": "UNIDAD_ANALITICA",
+    "sello": "SHA-256 sobre los identificadores ordenados de las tres particiones",
+    "reglas_duras": [
+      "TEST permanece reservado hasta terminar el ajuste.",
+      "TEST no se usa para ajustar parámetros, umbrales ni calibradores.",
+      "La intersección entre las tres particiones debe ser vacía.",
+      "Una unidad no puede aparecer en dos particiones."
+    ]
+  },
+
+  "roles_simulados": {
+    "orden_trayectoria": [
+      "COORDINADOR_ACADEMICO",
+      "SECRETARIA_ACADEMICA",
+      "REGISTRO_Y_CONTROL",
+      "AUTORIDAD_COMPETENTE"
+    ],
+    "pesos_ponderacion_final": {
+      "COORDINADOR_ACADEMICO": 0.15,
+      "SECRETARIA_ACADEMICA": 0.25,
+      "REGISTRO_Y_CONTROL": 0.25,
+      "AUTORIDAD_COMPETENTE": 0.35
+    },
+    "fundamento_pesos": "PARAMETRICA — parámetros declarados del experimento, no tasas históricas observadas.",
+    "regla_autoridad": "La autoridad NO aprueba automáticamente porque los demás roles hayan recomendado aprobar. Puede apartarse de una recomendación mayoritaria.",
+    "elemento_no_decisor": "RESPUESTA_OBSERVABLE_ESTUDIANTES"
+  },
+
+  "categorias_decision": [
+    "APROBAR",
+    "APROBAR_CON_OBSERVACIONES",
+    "DEVOLVER_PARA_AJUSTE",
+    "MANTENER_PENDIENTE",
+    "RECHAZAR",
+    "INDETERMINADO_POR_FALTA_DE_EVIDENCIA"
+  ],
+
+  "referencia_binaria": {
+    "positivas": ["APROBAR", "APROBAR_CON_OBSERVACIONES"],
+    "negativas": [
+      "DEVOLVER_PARA_AJUSTE",
+      "MANTENER_PENDIENTE",
+      "RECHAZAR",
+      "INDETERMINADO_POR_FALTA_DE_EVIDENCIA"
+    ],
+    "conserva_categorias_originales": true,
+    "prohibicion": "No se usan las predicciones de los jueces para construir la etiqueta de referencia."
+  },
+
+  "reglas_adjudicacion": [
+    {"id": "ADJ-01", "condicion": "La autoridad devolvió o rechazó", "resultado": "Esa decisión"},
+    {"id": "ADJ-02", "condicion": "La autoridad mantuvo pendiente", "resultado": "PENDIENTE"},
+    {"id": "ADJ-03", "condicion": "La autoridad quedó indeterminada", "resultado": "INDETERMINADO"},
+    {"id": "ADJ-04", "condicion": "La autoridad aprobó con observaciones", "resultado": "APROBAR_CON_OBSERVACIONES"},
+    {"id": "ADJ-05", "condicion": "La autoridad aprobó pero dos roles técnicos devolvieron", "resultado": "APROBAR_CON_OBSERVACIONES (se degrada)"},
+    {"id": "ADJ-06", "condicion": "La autoridad aprobó sin contradicción técnica unánime", "resultado": "APROBAR"}
+  ],
+
+  "jueces": {
+    "identificadores": [
+      "J1_IDENTIFICACION_CONTENIDO",
+      "J2_PROCEDENCIA",
+      "J3_RELACIONES",
+      "J4_CONDICIONES_INSTITUCIONALES",
+      "J5_USO_REAL_Y_AUTORIDAD"
+    ],
+    "pesos": {
+      "J1_IDENTIFICACION_CONTENIDO": 0.20,
+      "J2_PROCEDENCIA": 0.15,
+      "J3_RELACIONES": 0.20,
+      "J4_CONDICIONES_INSTITUCIONALES": 0.25,
+      "J5_USO_REAL_Y_AUTORIDAD": 0.20
+    },
+    "cegamiento": "Los jueces se ejecutan ANTES de conocer Y_ref_simulada. La función de juicio recibe únicamente evidencias.",
+    "conserva_probabilidades_originales": true
+  },
+
+  "cadena_probabilistica": {
+    "etapas": ["p_raw", "p_modelo", "p_calibrada", "p_decision"],
+    "prohibicion": "Ninguna etapa sobrescribe a otra."
+  },
+
+  "calibracion_pav": {
+    "particion_ajuste": "TRAIN",
+    "particiones_prohibidas_para_ajuste": ["TEST", "TEST_CIEGO"],
+    "monotonia": "NO_DECRECIENTE_OBLIGATORIA",
+    "publica_bloques": true,
+    "publica_bloques_pequenos": "Se identifican, no se ocultan.",
+    "regularizacion": {
+      "n_min_bloque": "Seleccionado con TRAIN+VALIDATION, nunca TEST.",
+      "criterio_seleccion": "Minimiza Brier en VALIDATION; ante empate, ECE; ante nuevo empate, menor intervención.",
+      "acotacion_laplace": "(k+1)/(n+2) para no emitir 0 ni 1."
+    },
+    "degeneracion": {
+      "deteccion": "OBLIGATORIA",
+      "accion": "Declarar NO_CALIBRABLE y publicar la discriminación sobre la señal cruda.",
+      "publica_n_valores_distintos": true
+    }
+  },
+
+  "metricas": {
+    "obligatorias": ["brier", "ece", "log_loss"],
+    "condicionales": ["auc_roc", "pr_auc"],
+    "condicion_auc": "Ambas clases presentes. Si no, declarar NO_APLICABLE con motivo; NUNCA publicar cero.",
+    "tratamiento_log_loss": {"epsilon": 1e-15, "publica_recortadas": true},
+    "linea_base_constante": "OBLIGATORIA junto a cada medida de calibración.",
+    "descomposicion_brier": "Murphy: fiabilidad - resolución + incertidumbre (publica término de agrupamiento)."
+  },
+
+  "bootstrap": {
+    "unidad_remuestreo": "UNIDAD_ANALITICA",
+    "replicas": 1000,
+    "intervalo": "PERCENTIL_95",
+    "agrupado": true,
+    "prohibicion": "No se remuestrean filas individuales de una misma unidad como si fueran independientes.",
+    "advertencia_obligatoria": "El bootstrap NO es validación externa."
+  },
+
+  "mejora_recursiva": {
+    "identificador": "R06A",
+    "que_cambia": "Únicamente la ponderación de los cinco jueces.",
+    "particion_ajuste_pesos": "TRAIN+VALIDATION",
+    "criterio_congelado_antes_de_test": [
+      "El Brier en TEST mejora.",
+      "El ECE en TEST no empeora.",
+      "El intervalo bootstrap de la diferencia de Brier no contiene el cero."
+    ],
+    "si_no_cumple": "MEJORA_RECHAZADA. Se conserva R06 y se publican ambas versiones.",
+    "conserva_version_anterior": true
+  },
+
+  "flujos_comparados": {
+    "H-SIM": "Cuatro roles institucionales simulados.",
+    "A-IA": "Cinco jueces y motor de discernimiento.",
+    "H+A": "Agentes con remisión a la autoridad simulada según umbrales de incertidumbre o contradicción.",
+    "condicion_comparabilidad": "Mismas unidades y misma referencia. Si difieren, NO se declara ganador.",
+    "declara_superioridad": false
+  },
+
+  "semillas": {
+    "principal": 20260101,
+    "sensibilidad": [20260101, 20260202, 20260303],
+    "particion": 20260101,
+    "bootstrap": 20260101
+  },
+
+  "estados": {
+    "declarados": [
+      "SIMULACION_EJECUTADA",
+      "EVALUACION_ESTADISTICA_EJECUTADA",
+      "VALIDACION_HUMANA_REAL_PENDIENTE",
+      "VALIDACION_INSTITUCIONAL_PENDIENTE"
+    ],
+    "prohibido": ["R06_VALIDADO"]
+  },
+
+  "declaraciones_prohibidas": [
+    "VALIDACION_HUMANA_REAL",
+    "VALIDACION_INSTITUCIONAL_REAL",
+    "INSTITUCIONALIZADO_VERIFICADO",
+    "GENERALIZACION_EMPIRICA_ENTRE_DOMINIOS",
+    "SUPERIORIDAD_DE_UN_FLUJO"
+  ],
+
+  "entregables": {
+    "diseno": [
+      "DIAGNOSTICO_R06.md",
+      "DISENO_EXPERIMENTAL_R06.md",
+      "PRECONDICIONES_R06.md",
+      "ARQUITECTURA_R06.md",
+      "CONTRATO_EXPERIMENTAL_R06.json"
+    ],
+    "resultados": [
+      "RESULTADOS_SIMULACION_HUMANA_R06.json",
+      "RESULTADOS_JUECES_R06.json",
+      "RESULTADOS_PAV_R06.json",
+      "RESULTADOS_CORP_R06.json",
+      "RESULTADOS_BOOTSTRAP_R06.json",
+      "COMPARACION_FLUJOS_R06.json",
+      "RESULTADOS_UNIDADES_R06.json"
+    ],
+    "graficas": "14 PNG obligatorias + 2 de las correcciones, con su código generador",
+    "presentacion": "PRESENTACION_R06_EXPERIMENTO_DISCERNIMIENTO_INSTITUCIONAL.pptx",
+    "informes": [
+      "INFORME_EJECUTIVO_R06.md",
+      "INFORME_CIENTIFICO_R06.md",
+      "LIMITACIONES_R06.md",
+      "GUIA_EJECUCION_R06.md",
+      "MATRIZ_ACEPTACION_R06.md",
+      "CIERRE_SPRINT_03.md"
+    ]
+  },
+
+  "prohibiciones_de_alcance": [
+    "No modificar las fuentes de 10_RefeConten.",
+    "No crear V10 ni trasladar el proyecto.",
+    "No sobrescribir R01, R02, R03, R04 ni R05.",
+    "No acceder a la bóveda de seudonimización.",
+    "No ejecutar git commit ni git push.",
+    "No incorporar datos personales a ningún artefacto."
+  ]
+}

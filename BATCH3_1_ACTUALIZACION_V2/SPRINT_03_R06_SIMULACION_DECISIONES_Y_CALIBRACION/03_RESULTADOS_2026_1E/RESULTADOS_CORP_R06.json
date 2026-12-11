@@ -1,0 +1,1291 @@
+{
+  "periodo": "2026-1E",
+  "naturaleza_referencia": "Y_REF_SIMULADA",
+  "particion_evaluacion": "TEST",
+  "particion_ajuste": "TRAIN",
+  "por_juez": {
+    "J1_IDENTIFICACION_CONTENIDO": {
+      "estado": "EVALUADO",
+      "n_test": 45,
+      "prevalencia_train": 0.878378,
+      "prevalencia_test": 0.888889,
+      "tabla_confiabilidad_antes": null,
+      "metricas_antes": {
+        "n": 45,
+        "brier": 0.1489351,
+        "log_loss": 0.48027919,
+        "ece": 0.22958838,
+        "auc": {
+          "aplicable": true,
+          "auc_roc": 0.315,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "0,5 corresponde a discriminación equivalente al azar. Un valor exactamente igual a 0,5 con un calibrador isotónico exige declarar que PAV preserva el orden de las predicciones."
+        },
+        "pr_auc": {
+          "aplicable": true,
+          "pr_auc": 0.778795,
+          "tasa_base_positivos": 0.888889,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "El PR-AUC debe compararse con la tasa base de positivos: sin esa comparación, un valor alto puede reflejar solo una prevalencia alta."
+        },
+        "probabilidad_media": 0.727933,
+        "sesgo": {
+          "sobreconfianza": 0.08677875555555556,
+          "subconfianza": 0.24773473333333335,
+          "sesgo_neto": -0.1609559777777778
+        }
+      },
+      "metricas_despues": {
+        "n": 45,
+        "brier": 0.10495545,
+        "log_loss": 0.38176895,
+        "ece": 0.08991989,
+        "auc": {
+          "aplicable": true,
+          "auc_roc": 0.385,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "0,5 corresponde a discriminación equivalente al azar. Un valor exactamente igual a 0,5 con un calibrador isotónico exige declarar que PAV preserva el orden de las predicciones."
+        },
+        "pr_auc": {
+          "aplicable": true,
+          "pr_auc": 0.416045,
+          "tasa_base_positivos": 0.888889,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "El PR-AUC debe compararse con la tasa base de positivos: sin esa comparación, un valor alto puede reflejar solo una prevalencia alta."
+        },
+        "probabilidad_media": 0.895074,
+        "sesgo": {
+          "sobreconfianza": 0.10134793613370628,
+          "subconfianza": 0.09516307653012311,
+          "sesgo_neto": 0.006184859603583163
+        }
+      },
+      "comparacion": {
+        "antes": {
+          "auc_roc": 0.315,
+          "brier": 0.14893509886606665,
+          "log_loss": 0.48027918551799725,
+          "ece": 0.22958837777777777,
+          "probabilidad_media": 0.7279329111111114
+        },
+        "despues": {
+          "auc_roc": 0.385,
+          "brier": 0.10495544737941326,
+          "log_loss": 0.3817689509600333,
+          "ece": 0.08991988938338977,
+          "probabilidad_media": 0.8950737484924719
+        },
+        "delta": {
+          "auc_roc": 0.07,
+          "brier": -0.04397965148665339,
+          "log_loss": -0.09851023455796393,
+          "ece": -0.139668488394388,
+          "probabilidad_media": 0.16714083738136054
+        },
+        "n": 45,
+        "advertencia_interpretacion": "Un cambio en la calibración (Brier, LogLoss, ECE) no demuestra por sí solo una mejora en la capacidad de discernimiento (AUC). Interprete ambos bloques por separado."
+      },
+      "linea_base_constante": {
+        "prevalencia_train": 0.878378,
+        "n_train": 148,
+        "n_eval": 45,
+        "brier_constante": 0.0988759,
+        "ece_constante": 0.01051051,
+        "log_loss_constante": 0.34936257,
+        "auc_constante": null,
+        "nota_auc": "La constante trivial produce empates en todas las predicciones: su AUC es 0,5 por definición y no aporta información de discriminación."
+      },
+      "descomposicion_antes": {
+        "formula": "Brier = fiabilidad - resolucion + incertidumbre (+ agrupamiento)",
+        "fiabilidad": 0.07016098,
+        "resolucion": 0.02379349,
+        "incertidumbre": 0.09876543,
+        "brier_directo": 0.1489351,
+        "brier_reconstruido": 0.14513292,
+        "termino_agrupamiento": 0.00380218,
+        "n_bins": 10,
+        "nota": "La identidad de Murphy es exacta sólo con bins no agrupados. El residuo es el término de agrupamiento esperado."
+      },
+      "descomposicion_despues": {
+        "formula": "Brier = fiabilidad - resolucion + incertidumbre (+ agrupamiento)",
+        "fiabilidad": 0.00823061,
+        "resolucion": 0.00205761,
+        "incertidumbre": 0.09876543,
+        "brier_directo": 0.10495545,
+        "brier_reconstruido": 0.10493843,
+        "termino_agrupamiento": 1.702e-05,
+        "n_bins": 10,
+        "nota": "La identidad de Murphy es exacta sólo con bins no agrupados. El residuo es el término de agrupamiento esperado."
+      },
+      "degeneracion": {
+        "calibrador_degenerado": false,
+        "estado": "CALIBRABLE",
+        "tipo": "NINGUNO",
+        "advertencia_rango": null,
+        "n_bloques": 4,
+        "rango_salida": 0.6,
+        "rango_minimo_declarado": 0.1,
+        "n_bloques_minimo_declarado": 2,
+        "n_valores_distintos_entrada": 17,
+        "niveles": [
+          0.333333,
+          0.8,
+          0.882353,
+          0.933333
+        ],
+        "motivos": [],
+        "accion_requerida": null
+      },
+      "monotonia": {
+        "es_monotona_no_decreciente": true,
+        "n_puntos": 11,
+        "violaciones": [],
+        "n_violaciones": 0,
+        "monotonia_vacua": false,
+        "veredicto": "PASA"
+      },
+      "estabilidad": {
+        "n_replicas": 100,
+        "semilla": 20260101,
+        "fraccion_submuestra": 0.8,
+        "variabilidad_media": 0.1544720758703988,
+        "variabilidad_maxima": 0.3365364919667271,
+        "transformacion_invariante": false,
+        "advertencia": null
+      },
+      "bloques_isotonicos": [
+        {
+          "bloque": 0,
+          "nivel_isotónico": 0.333333,
+          "frontera_inferior_x": 0.0,
+          "n": 0,
+          "n_positivos": 0,
+          "n_negativos": 0,
+          "probabilidad_media_cruda": null,
+          "frecuencia_observada_evaluacion": null,
+          "bloque_pequeno": true,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 5,
+          "n_positivos_ajuste": 4,
+          "n_negativos_ajuste": 1,
+          "frecuencia_observada_ajuste": 0.8
+        },
+        {
+          "bloque": 1,
+          "nivel_isotónico": 0.8,
+          "frontera_inferior_x": 0.439945,
+          "n": 17,
+          "n_positivos": 16,
+          "n_negativos": 1,
+          "probabilidad_media_cruda": 0.602322,
+          "frecuencia_observada_evaluacion": 0.941176,
+          "bloque_pequeno": false,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 68,
+          "n_positivos_ajuste": 58,
+          "n_negativos_ajuste": 10,
+          "frecuencia_observada_ajuste": 0.852941
+        },
+        {
+          "bloque": 2,
+          "nivel_isotónico": 0.882353,
+          "frontera_inferior_x": 0.69208,
+          "n": 3,
+          "n_positivos": 3,
+          "n_negativos": 0,
+          "probabilidad_media_cruda": 0.735265,
+          "frecuencia_observada_evaluacion": 1.0,
+          "bloque_pequeno": true,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 15,
+          "n_positivos_ajuste": 13,
+          "n_negativos_ajuste": 2,
+          "frecuencia_observada_ajuste": 0.866667
+        },
+        {
+          "bloque": 3,
+          "nivel_isotónico": 0.933333,
+          "frontera_inferior_x": 0.793222,
+          "n": 25,
+          "n_positivos": 21,
+          "n_negativos": 4,
+          "probabilidad_media_cruda": 0.812469,
+          "frecuencia_observada_evaluacion": 0.84,
+          "bloque_pequeno": false,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 60,
+          "n_positivos_ajuste": 55,
+          "n_negativos_ajuste": 5,
+          "frecuencia_observada_ajuste": 0.916667
+        }
+      ],
+      "advertencias": [
+        "La calibración de probabilidades NO es el desempeño de clasificación. PAV transforma monótonamente la señal: puede reducir el Brier y el ECE sin mejorar —y sin poder mejorar— el AUC, porque el AUC sólo depende del orden de las predicciones. Interprete los bloques por separado.",
+        "2 bloques isotónicos tienen menos de 5 casos: su frecuencia observada es inestable y se identifica en la tabla en lugar de ocultarse.",
+        "El calibrador NO supera la línea base de la constante trivial en Brier. Debe declararse: no aporta valor sobre predecir la prevalencia."
+      ]
+    },
+    "J2_PROCEDENCIA": {
+      "estado": "EVALUADO",
+      "n_test": 45,
+      "prevalencia_train": 0.878378,
+      "prevalencia_test": 0.888889,
+      "tabla_confiabilidad_antes": null,
+      "metricas_antes": {
+        "n": 45,
+        "brier": 0.21825685,
+        "log_loss": 0.6291587,
+        "ece": 0.37520218,
+        "auc": {
+          "aplicable": true,
+          "auc_roc": 0.33,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "0,5 corresponde a discriminación equivalente al azar. Un valor exactamente igual a 0,5 con un calibrador isotónico exige declarar que PAV preserva el orden de las predicciones."
+        },
+        "pr_auc": {
+          "aplicable": true,
+          "pr_auc": 0.815551,
+          "tasa_base_positivos": 0.888889,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "El PR-AUC debe compararse con la tasa base de positivos: sin esa comparación, un valor alto puede reflejar solo una prevalencia alta."
+        },
+        "probabilidad_media": 0.565118,
+        "sesgo": {
+          "sobreconfianza": 0.06775426666666667,
+          "subconfianza": 0.3915251999999999,
+          "sesgo_neto": -0.32377093333333334
+        }
+      },
+      "metricas_despues": {
+        "n": 45,
+        "brier": 0.10362941,
+        "log_loss": 0.39688317,
+        "ece": 0.07277439,
+        "auc": {
+          "aplicable": true,
+          "auc_roc": 0.335,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "0,5 corresponde a discriminación equivalente al azar. Un valor exactamente igual a 0,5 con un calibrador isotónico exige declarar que PAV preserva el orden de las predicciones."
+        },
+        "pr_auc": {
+          "aplicable": true,
+          "pr_auc": 0.808406,
+          "tasa_base_positivos": 0.888889,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "El PR-AUC debe compararse con la tasa base de positivos: sin esa comparación, un valor alto puede reflejar solo una prevalencia alta."
+        },
+        "probabilidad_media": 0.912077,
+        "sesgo": {
+          "sobreconfianza": 0.10310171597277785,
+          "subconfianza": 0.07991410448399282,
+          "sesgo_neto": 0.023187611488785047
+        }
+      },
+      "comparacion": {
+        "antes": {
+          "auc_roc": 0.33,
+          "brier": 0.21825684578084442,
+          "log_loss": 0.6291587030038632,
+          "ece": 0.37520217777777787,
+          "probabilidad_media": 0.5651179555555557
+        },
+        "despues": {
+          "auc_roc": 0.335,
+          "brier": 0.10362940715086345,
+          "log_loss": 0.39688317166961146,
+          "ece": 0.07277438834838487,
+          "probabilidad_media": 0.9120765003776741
+        },
+        "delta": {
+          "auc_roc": 0.0050000000000000044,
+          "brier": -0.11462743862998097,
+          "log_loss": -0.23227553133425177,
+          "ece": -0.30242778942939297,
+          "probabilidad_media": 0.3469585448221184
+        },
+        "n": 45,
+        "advertencia_interpretacion": "Un cambio en la calibración (Brier, LogLoss, ECE) no demuestra por sí solo una mejora en la capacidad de discernimiento (AUC). Interprete ambos bloques por separado."
+      },
+      "linea_base_constante": {
+        "prevalencia_train": 0.878378,
+        "n_train": 148,
+        "n_eval": 45,
+        "brier_constante": 0.0988759,
+        "ece_constante": 0.01051051,
+        "log_loss_constante": 0.34936257,
+        "auc_constante": null,
+        "nota_auc": "La constante trivial produce empates en todas las predicciones: su AUC es 0,5 por definición y no aporta información de discriminación."
+      },
+      "descomposicion_antes": {
+        "formula": "Brier = fiabilidad - resolucion + incertidumbre (+ agrupamiento)",
+        "fiabilidad": 0.1416334,
+        "resolucion": 0.02442681,
+        "incertidumbre": 0.09876543,
+        "brier_directo": 0.21825685,
+        "brier_reconstruido": 0.21597202,
+        "termino_agrupamiento": 0.00228482,
+        "n_bins": 10,
+        "nota": "La identidad de Murphy es exacta sólo con bins no agrupados. El residuo es el término de agrupamiento esperado."
+      },
+      "descomposicion_despues": {
+        "formula": "Brier = fiabilidad - resolucion + incertidumbre (+ agrupamiento)",
+        "fiabilidad": 0.00742873,
+        "resolucion": 0.00321946,
+        "incertidumbre": 0.09876543,
+        "brier_directo": 0.10362941,
+        "brier_reconstruido": 0.10297471,
+        "termino_agrupamiento": 0.0006547,
+        "n_bins": 10,
+        "nota": "La identidad de Murphy es exacta sólo con bins no agrupados. El residuo es el término de agrupamiento esperado."
+      },
+      "degeneracion": {
+        "calibrador_degenerado": true,
+        "estado": "NO_CALIBRABLE",
+        "tipo": "RANGO_ESTRECHO",
+        "advertencia_rango": "El calibrador cubre un rango de probabilidad estrecho (0.080411). Esto NO es un defecto del calibrador: refleja que la señal de entrada apenas separa las unidades. La calibración puede seguir siendo correcta dentro de ese rango, pero el algoritmo no podrá discriminar más de lo que su señal permite.",
+        "n_bloques": 3,
+        "rango_salida": 0.080411,
+        "rango_minimo_declarado": 0.1,
+        "n_bloques_minimo_declarado": 2,
+        "n_valores_distintos_entrada": 13,
+        "niveles": [
+          0.892562,
+          0.892562,
+          0.972973
+        ],
+        "motivos": [
+          "El rango de salida del calibrador es 0.080411, por debajo del mínimo declarado (0.1): la escalera apenas separa probabilidades y puede empeorar las métricas fuera de muestra."
+        ],
+        "accion_requerida": "Publicar el rango estrecho como limitación de la señal y no atribuirle capacidad de discriminación que la entrada no tiene."
+      },
+      "monotonia": {
+        "es_monotona_no_decreciente": true,
+        "n_puntos": 14,
+        "violaciones": [],
+        "n_violaciones": 0,
+        "monotonia_vacua": false,
+        "veredicto": "PASA"
+      },
+      "estabilidad": {
+        "n_replicas": 100,
+        "semilla": 20260101,
+        "fraccion_submuestra": 0.8,
+        "variabilidad_media": 0.14866366135319298,
+        "variabilidad_maxima": 0.2997955547450117,
+        "transformacion_invariante": false,
+        "advertencia": null
+      },
+      "bloques_isotonicos": [
+        {
+          "bloque": 0,
+          "nivel_isotónico": 0.892562,
+          "frontera_inferior_x": 0.0,
+          "n": 42,
+          "n_positivos": 39,
+          "n_negativos": 3,
+          "probabilidad_media_cruda": 0.554122,
+          "frecuencia_observada_evaluacion": 0.928571,
+          "bloque_pequeno": false,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 141,
+          "n_positivos_ajuste": 123,
+          "n_negativos_ajuste": 18,
+          "frecuencia_observada_ajuste": 0.87234
+        },
+        {
+          "bloque": 1,
+          "nivel_isotónico": 0.972973,
+          "frontera_inferior_x": 0.686854,
+          "n": 3,
+          "n_positivos": 1,
+          "n_negativos": 2,
+          "probabilidad_media_cruda": 0.719068,
+          "frecuencia_observada_evaluacion": 0.333333,
+          "bloque_pequeno": true,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 7,
+          "n_positivos_ajuste": 7,
+          "n_negativos_ajuste": 0,
+          "frecuencia_observada_ajuste": 1.0
+        }
+      ],
+      "advertencias": [
+        "La calibración de probabilidades NO es el desempeño de clasificación. PAV transforma monótonamente la señal: puede reducir el Brier y el ECE sin mejorar —y sin poder mejorar— el AUC, porque el AUC sólo depende del orden de las predicciones. Interprete los bloques por separado.",
+        "El calibrador PAV resultó degenerado en esta partición: El rango de salida del calibrador es 0.080411, por debajo del mínimo declarado (0.1): la escalera apenas separa probabilidades y puede empeorar las métricas fuera de muestra.",
+        "1 bloques isotónicos tienen menos de 5 casos: su frecuencia observada es inestable y se identifica en la tabla en lugar de ocultarse.",
+        "El calibrador NO supera la línea base de la constante trivial en Brier. Debe declararse: no aporta valor sobre predecir la prevalencia."
+      ]
+    },
+    "J3_RELACIONES": {
+      "estado": "EVALUADO",
+      "n_test": 45,
+      "prevalencia_train": 0.878378,
+      "prevalencia_test": 0.888889,
+      "tabla_confiabilidad_antes": null,
+      "metricas_antes": {
+        "n": 45,
+        "brier": 0.31544418,
+        "log_loss": 0.83368373,
+        "ece": 0.44831209,
+        "auc": {
+          "aplicable": true,
+          "auc_roc": 0.4375,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "0,5 corresponde a discriminación equivalente al azar. Un valor exactamente igual a 0,5 con un calibrador isotónico exige declarar que PAV preserva el orden de las predicciones."
+        },
+        "pr_auc": {
+          "aplicable": true,
+          "pr_auc": 0.846076,
+          "tasa_base_positivos": 0.888889,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "El PR-AUC debe compararse con la tasa base de positivos: sin esa comparación, un valor alto puede reflejar solo una prevalencia alta."
+        },
+        "probabilidad_media": 0.440577,
+        "sesgo": {
+          "sobreconfianza": 0.04981293333333334,
+          "subconfianza": 0.4981250222222222,
+          "sesgo_neto": -0.44831208888888885
+        }
+      },
+      "metricas_despues": {
+        "n": 45,
+        "brier": 0.10010618,
+        "log_loss": 0.35741106,
+        "ece": 0.03357083,
+        "auc": {
+          "aplicable": true,
+          "auc_roc": 0.425,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "0,5 corresponde a discriminación equivalente al azar. Un valor exactamente igual a 0,5 con un calibrador isotónico exige declarar que PAV preserva el orden de las predicciones."
+        },
+        "pr_auc": {
+          "aplicable": true,
+          "pr_auc": 0.837786,
+          "tasa_base_positivos": 0.888889,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "El PR-AUC debe compararse con la tasa base de positivos: sin esa comparación, un valor alto puede reflejar solo una prevalencia alta."
+        },
+        "probabilidad_media": 0.92246,
+        "sesgo": {
+          "sobreconfianza": 0.10259057065804836,
+          "subconfianza": 0.06901973709585162,
+          "sesgo_neto": 0.03357083356219676
+        }
+      },
+      "comparacion": {
+        "antes": {
+          "auc_roc": 0.4375,
+          "brier": 0.31544417563342225,
+          "log_loss": 0.8336837254955525,
+          "ece": 0.4483120888888889,
+          "probabilidad_media": 0.44057680000000005
+        },
+        "despues": {
+          "auc_roc": 0.425,
+          "brier": 0.10010617526519347,
+          "log_loss": 0.35741106024494584,
+          "ece": 0.0335708335621967,
+          "probabilidad_media": 0.9224597224510855
+        },
+        "delta": {
+          "auc_roc": -0.012500000000000011,
+          "brier": -0.21533800036822878,
+          "log_loss": -0.47627266525060663,
+          "ece": -0.4147412553266922,
+          "probabilidad_media": 0.4818829224510855
+        },
+        "n": 45,
+        "advertencia_interpretacion": "Un cambio en la calibración (Brier, LogLoss, ECE) no demuestra por sí solo una mejora en la capacidad de discernimiento (AUC). Interprete ambos bloques por separado."
+      },
+      "linea_base_constante": {
+        "prevalencia_train": 0.878378,
+        "n_train": 148,
+        "n_eval": 45,
+        "brier_constante": 0.0988759,
+        "ece_constante": 0.01051051,
+        "log_loss_constante": 0.34936257,
+        "auc_constante": null,
+        "nota_auc": "La constante trivial produce empates en todas las predicciones: su AUC es 0,5 por definición y no aporta información de discriminación."
+      },
+      "descomposicion_antes": {
+        "formula": "Brier = fiabilidad - resolucion + incertidumbre (+ agrupamiento)",
+        "fiabilidad": 0.22405215,
+        "resolucion": 0.00432099,
+        "incertidumbre": 0.09876543,
+        "brier_directo": 0.31544418,
+        "brier_reconstruido": 0.31849659,
+        "termino_agrupamiento": -0.00305242,
+        "n_bins": 10,
+        "nota": "La identidad de Murphy es exacta sólo con bins no agrupados. El residuo es el término de agrupamiento esperado."
+      },
+      "descomposicion_despues": {
+        "formula": "Brier = fiabilidad - resolucion + incertidumbre (+ agrupamiento)",
+        "fiabilidad": 0.001127,
+        "resolucion": 0.0,
+        "incertidumbre": 0.09876543,
+        "brier_directo": 0.10010618,
+        "brier_reconstruido": 0.09989243,
+        "termino_agrupamiento": 0.00021374,
+        "n_bins": 10,
+        "nota": "La identidad de Murphy es exacta sólo con bins no agrupados. El residuo es el término de agrupamiento esperado."
+      },
+      "degeneracion": {
+        "calibrador_degenerado": true,
+        "estado": "NO_CALIBRABLE",
+        "tipo": "RANGO_ESTRECHO",
+        "advertencia_rango": "El calibrador cubre un rango de probabilidad estrecho (0.0175). Esto NO es un defecto del calibrador: refleja que la señal de entrada apenas separa las unidades. La calibración puede seguir siendo correcta dentro de ese rango, pero el algoritmo no podrá discriminar más de lo que su señal permite.",
+        "n_bloques": 2,
+        "rango_salida": 0.0175,
+        "rango_minimo_declarado": 0.1,
+        "n_bloques_minimo_declarado": 2,
+        "n_valores_distintos_entrada": 21,
+        "niveles": [
+          0.92,
+          0.9375
+        ],
+        "motivos": [
+          "El rango de salida del calibrador es 0.0175, por debajo del mínimo declarado (0.1): la escalera apenas separa probabilidades y puede empeorar las métricas fuera de muestra."
+        ],
+        "accion_requerida": "Publicar el rango estrecho como limitación de la señal y no atribuirle capacidad de discriminación que la entrada no tiene."
+      },
+      "monotonia": {
+        "es_monotona_no_decreciente": true,
+        "n_puntos": 11,
+        "violaciones": [],
+        "n_violaciones": 0,
+        "monotonia_vacua": false,
+        "veredicto": "PASA"
+      },
+      "estabilidad": {
+        "n_replicas": 100,
+        "semilla": 20260101,
+        "fraccion_submuestra": 0.8,
+        "variabilidad_media": 0.051453893989796246,
+        "variabilidad_maxima": 0.19775491596061737,
+        "transformacion_invariante": false,
+        "advertencia": null
+      },
+      "bloques_isotonicos": [
+        {
+          "bloque": 0,
+          "nivel_isotónico": 0.92,
+          "frontera_inferior_x": 0.0,
+          "n": 44,
+          "n_positivos": 39,
+          "n_negativos": 5,
+          "probabilidad_media_cruda": 0.434829,
+          "frecuencia_observada_evaluacion": 0.886364,
+          "bloque_pequeno": false,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 144,
+          "n_positivos_ajuste": 126,
+          "n_negativos_ajuste": 18,
+          "frecuencia_observada_ajuste": 0.875
+        },
+        {
+          "bloque": 1,
+          "nivel_isotónico": 0.9375,
+          "frontera_inferior_x": 0.693496,
+          "n": 1,
+          "n_positivos": 1,
+          "n_negativos": 0,
+          "probabilidad_media_cruda": 0.693496,
+          "frecuencia_observada_evaluacion": 1.0,
+          "bloque_pequeno": true,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 4,
+          "n_positivos_ajuste": 4,
+          "n_negativos_ajuste": 0,
+          "frecuencia_observada_ajuste": 1.0
+        }
+      ],
+      "advertencias": [
+        "La calibración de probabilidades NO es el desempeño de clasificación. PAV transforma monótonamente la señal: puede reducir el Brier y el ECE sin mejorar —y sin poder mejorar— el AUC, porque el AUC sólo depende del orden de las predicciones. Interprete los bloques por separado.",
+        "El calibrador PAV resultó degenerado en esta partición: El rango de salida del calibrador es 0.0175, por debajo del mínimo declarado (0.1): la escalera apenas separa probabilidades y puede empeorar las métricas fuera de muestra.",
+        "1 bloques isotónicos tienen menos de 5 casos: su frecuencia observada es inestable y se identifica en la tabla en lugar de ocultarse.",
+        "El calibrador NO supera la línea base de la constante trivial en Brier. Debe declararse: no aporta valor sobre predecir la prevalencia."
+      ]
+    },
+    "J4_CONDICIONES_INSTITUCIONALES": {
+      "estado": "EVALUADO",
+      "n_test": 45,
+      "prevalencia_train": 0.878378,
+      "prevalencia_test": 0.888889,
+      "tabla_confiabilidad_antes": null,
+      "metricas_antes": {
+        "n": 45,
+        "brier": 0.19813359,
+        "log_loss": 0.61493152,
+        "ece": 0.32349338,
+        "auc": {
+          "aplicable": true,
+          "auc_roc": 0.34,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "0,5 corresponde a discriminación equivalente al azar. Un valor exactamente igual a 0,5 con un calibrador isotónico exige declarar que PAV preserva el orden de las predicciones."
+        },
+        "pr_auc": {
+          "aplicable": true,
+          "pr_auc": 0.805031,
+          "tasa_base_positivos": 0.888889,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "El PR-AUC debe compararse con la tasa base de positivos: sin esa comparación, un valor alto puede reflejar solo una prevalencia alta."
+        },
+        "probabilidad_media": 0.660228,
+        "sesgo": {
+          "sobreconfianza": 0.08350357777777777,
+          "subconfianza": 0.3121641111111111,
+          "sesgo_neto": -0.22866053333333333
+        }
+      },
+      "metricas_despues": {
+        "n": 45,
+        "brier": 0.09993425,
+        "log_loss": 0.35614345,
+        "ece": 0.03418803,
+        "auc": {
+          "aplicable": true,
+          "auc_roc": 0.5,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "0,5 corresponde a discriminación equivalente al azar. Un valor exactamente igual a 0,5 con un calibrador isotónico exige declarar que PAV preserva el orden de las predicciones."
+        },
+        "pr_auc": {
+          "aplicable": true,
+          "pr_auc": 0.0,
+          "tasa_base_positivos": 0.888889,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "El PR-AUC debe compararse con la tasa base de positivos: sin esa comparación, un valor alto puede reflejar solo una prevalencia alta."
+        },
+        "probabilidad_media": 0.923077,
+        "sesgo": {
+          "sobreconfianza": 0.1025641025641111,
+          "subconfianza": 0.06837606837600015,
+          "sesgo_neto": 0.034188034188110956
+        }
+      },
+      "comparacion": {
+        "antes": {
+          "auc_roc": 0.34,
+          "brier": 0.1981335873188444,
+          "log_loss": 0.6149315204809477,
+          "ece": 0.32349337777777776,
+          "probabilidad_media": 0.6602283555555556
+        },
+        "despues": {
+          "auc_roc": 0.5,
+          "brier": 0.09993425378041287,
+          "log_loss": 0.3561434465389067,
+          "ece": 0.034188034188110894,
+          "probabilidad_media": 0.9230769230769997
+        },
+        "delta": {
+          "auc_roc": 0.15999999999999998,
+          "brier": -0.09819933353843152,
+          "log_loss": -0.25878807394204095,
+          "ece": -0.28930534358966686,
+          "probabilidad_media": 0.26284856752144414
+        },
+        "n": 45,
+        "advertencia_interpretacion": "Un cambio en la calibración (Brier, LogLoss, ECE) no demuestra por sí solo una mejora en la capacidad de discernimiento (AUC). Interprete ambos bloques por separado."
+      },
+      "linea_base_constante": {
+        "prevalencia_train": 0.878378,
+        "n_train": 148,
+        "n_eval": 45,
+        "brier_constante": 0.0988759,
+        "ece_constante": 0.01051051,
+        "log_loss_constante": 0.34936257,
+        "auc_constante": null,
+        "nota_auc": "La constante trivial produce empates en todas las predicciones: su AUC es 0,5 por definición y no aporta información de discriminación."
+      },
+      "descomposicion_antes": {
+        "formula": "Brier = fiabilidad - resolucion + incertidumbre (+ agrupamiento)",
+        "fiabilidad": 0.11349745,
+        "resolucion": 0.01675485,
+        "incertidumbre": 0.09876543,
+        "brier_directo": 0.19813359,
+        "brier_reconstruido": 0.19550804,
+        "termino_agrupamiento": 0.00262555,
+        "n_bins": 10,
+        "nota": "La identidad de Murphy es exacta sólo con bins no agrupados. El residuo es el término de agrupamiento esperado."
+      },
+      "descomposicion_despues": {
+        "formula": "Brier = fiabilidad - resolucion + incertidumbre (+ agrupamiento)",
+        "fiabilidad": 0.00116882,
+        "resolucion": 0.0,
+        "incertidumbre": 0.09876543,
+        "brier_directo": 0.09993425,
+        "brier_reconstruido": 0.09993425,
+        "termino_agrupamiento": -0.0,
+        "n_bins": 10,
+        "nota": "La identidad de Murphy es exacta sólo con bins no agrupados. El residuo es el término de agrupamiento esperado."
+      },
+      "degeneracion": {
+        "calibrador_degenerado": true,
+        "estado": "NO_CALIBRABLE",
+        "tipo": "COLAPSO",
+        "advertencia_rango": null,
+        "n_bloques": 1,
+        "rango_salida": 0.0,
+        "rango_minimo_declarado": 0.1,
+        "n_bloques_minimo_declarado": 2,
+        "n_valores_distintos_entrada": 17,
+        "niveles": [
+          0.923077
+        ],
+        "motivos": [
+          "El calibrador colapsó a una constante: la escalera tiene un único nivel. Calibrador degenerado."
+        ],
+        "accion_requerida": "Publicar la discriminación sobre la señal cruda y declarar el calibrador como colapsado."
+      },
+      "monotonia": {
+        "es_monotona_no_decreciente": true,
+        "n_puntos": 11,
+        "violaciones": [],
+        "n_violaciones": 0,
+        "monotonia_vacua": false,
+        "veredicto": "PASA"
+      },
+      "estabilidad": {
+        "n_replicas": 100,
+        "semilla": 20260101,
+        "fraccion_submuestra": 0.8,
+        "variabilidad_media": 0.1680896004782244,
+        "variabilidad_maxima": 0.28241986377572775,
+        "transformacion_invariante": false,
+        "advertencia": null
+      },
+      "bloques_isotonicos": [
+        {
+          "bloque": 0,
+          "nivel_isotónico": 0.9230769230769998,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "probabilidad_media_cruda": 0.660228,
+          "frecuencia_observada_evaluacion": 0.888889,
+          "bloque_pequeno": false,
+          "es_bloque_unico_degenerado": true,
+          "n_ajuste": 148,
+          "n_positivos_ajuste": 130,
+          "n_negativos_ajuste": 18,
+          "frecuencia_observada_ajuste": 0.878378
+        }
+      ],
+      "advertencias": [
+        "La calibración de probabilidades NO es el desempeño de clasificación. PAV transforma monótonamente la señal: puede reducir el Brier y el ECE sin mejorar —y sin poder mejorar— el AUC, porque el AUC sólo depende del orden de las predicciones. Interprete los bloques por separado.",
+        "El calibrador PAV resultó degenerado en esta partición: El calibrador colapsó a una constante: la escalera tiene un único nivel. Calibrador degenerado.",
+        "El calibrador NO supera la línea base de la constante trivial en Brier. Debe declararse: no aporta valor sobre predecir la prevalencia."
+      ]
+    },
+    "J5_USO_REAL_Y_AUTORIDAD": {
+      "estado": "EVALUADO",
+      "n_test": 45,
+      "prevalencia_train": 0.878378,
+      "prevalencia_test": 0.888889,
+      "tabla_confiabilidad_antes": null,
+      "metricas_antes": {
+        "n": 45,
+        "brier": 0.13162805,
+        "log_loss": 0.44847469,
+        "ece": 0.17122078,
+        "auc": {
+          "aplicable": true,
+          "auc_roc": 0.42,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "0,5 corresponde a discriminación equivalente al azar. Un valor exactamente igual a 0,5 con un calibrador isotónico exige declarar que PAV preserva el orden de las predicciones."
+        },
+        "pr_auc": {
+          "aplicable": true,
+          "pr_auc": 0.630407,
+          "tasa_base_positivos": 0.888889,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "El PR-AUC debe compararse con la tasa base de positivos: sin esa comparación, un valor alto puede reflejar solo una prevalencia alta."
+        },
+        "probabilidad_media": 0.790389,
+        "sesgo": {
+          "sobreconfianza": 0.09209426666666667,
+          "subconfianza": 0.19059455555555552,
+          "sesgo_neto": -0.0985002888888889
+        }
+      },
+      "metricas_despues": {
+        "n": 45,
+        "brier": 0.10587053,
+        "log_loss": 0.40534976,
+        "ece": 0.09024262,
+        "auc": {
+          "aplicable": true,
+          "auc_roc": 0.42,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "0,5 corresponde a discriminación equivalente al azar. Un valor exactamente igual a 0,5 con un calibrador isotónico exige declarar que PAV preserva el orden de las predicciones."
+        },
+        "pr_auc": {
+          "aplicable": true,
+          "pr_auc": 0.630407,
+          "tasa_base_positivos": 0.888889,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "El PR-AUC debe compararse con la tasa base de positivos: sin esa comparación, un valor alto puede reflejar solo una prevalencia alta."
+        },
+        "probabilidad_media": 0.892248,
+        "sesgo": {
+          "sobreconfianza": 0.10105110308863242,
+          "subconfianza": 0.0976919360026772,
+          "sesgo_neto": 0.003359167085955233
+        }
+      },
+      "comparacion": {
+        "antes": {
+          "auc_roc": 0.42,
+          "brier": 0.1316280479270889,
+          "log_loss": 0.44847468996055706,
+          "ece": 0.17122077777777786,
+          "probabilidad_media": 0.7903886
+        },
+        "despues": {
+          "auc_roc": 0.42,
+          "brier": 0.10587052604458219,
+          "log_loss": 0.4053497573851928,
+          "ece": 0.09024262283193947,
+          "probabilidad_media": 0.8922480559748442
+        },
+        "delta": {
+          "auc_roc": 0.0,
+          "brier": -0.025757521882506712,
+          "log_loss": -0.04312493257536426,
+          "ece": -0.08097815494583839,
+          "probabilidad_media": 0.10185945597484425
+        },
+        "n": 45,
+        "advertencia_interpretacion": "Un cambio en la calibración (Brier, LogLoss, ECE) no demuestra por sí solo una mejora en la capacidad de discernimiento (AUC). Interprete ambos bloques por separado."
+      },
+      "linea_base_constante": {
+        "prevalencia_train": 0.878378,
+        "n_train": 148,
+        "n_eval": 45,
+        "brier_constante": 0.0988759,
+        "ece_constante": 0.01051051,
+        "log_loss_constante": 0.34936257,
+        "auc_constante": null,
+        "nota_auc": "La constante trivial produce empates en todas las predicciones: su AUC es 0,5 por definición y no aporta información de discriminación."
+      },
+      "descomposicion_antes": {
+        "formula": "Brier = fiabilidad - resolucion + incertidumbre (+ agrupamiento)",
+        "fiabilidad": 0.03548886,
+        "resolucion": 0.00204537,
+        "incertidumbre": 0.09876543,
+        "brier_directo": 0.13162805,
+        "brier_reconstruido": 0.13220892,
+        "termino_agrupamiento": -0.00058087,
+        "n_bins": 10,
+        "nota": "La identidad de Murphy es exacta sólo con bins no agrupados. El residuo es el término de agrupamiento esperado."
+      },
+      "descomposicion_despues": {
+        "formula": "Brier = fiabilidad - resolucion + incertidumbre (+ agrupamiento)",
+        "fiabilidad": 0.00882744,
+        "resolucion": 0.00173619,
+        "incertidumbre": 0.09876543,
+        "brier_directo": 0.10587053,
+        "brier_reconstruido": 0.10585668,
+        "termino_agrupamiento": 1.385e-05,
+        "n_bins": 10,
+        "nota": "La identidad de Murphy es exacta sólo con bins no agrupados. El residuo es el término de agrupamiento esperado."
+      },
+      "degeneracion": {
+        "calibrador_degenerado": false,
+        "estado": "CALIBRABLE",
+        "tipo": "NINGUNO",
+        "advertencia_rango": null,
+        "n_bloques": 4,
+        "rango_salida": 0.22561,
+        "rango_minimo_declarado": 0.1,
+        "n_bloques_minimo_declarado": 2,
+        "n_valores_distintos_entrada": 8,
+        "niveles": [
+          0.75,
+          0.876106,
+          0.904762,
+          0.97561
+        ],
+        "motivos": [],
+        "accion_requerida": null
+      },
+      "monotonia": {
+        "es_monotona_no_decreciente": true,
+        "n_puntos": 11,
+        "violaciones": [],
+        "n_violaciones": 0,
+        "monotonia_vacua": false,
+        "veredicto": "PASA"
+      },
+      "estabilidad": {
+        "n_replicas": 100,
+        "semilla": 20260101,
+        "fraccion_submuestra": 0.8,
+        "variabilidad_media": 0.05392722881177498,
+        "variabilidad_maxima": 0.07442886932460718,
+        "transformacion_invariante": false,
+        "advertencia": null
+      },
+      "bloques_isotonicos": [
+        {
+          "bloque": 0,
+          "nivel_isotónico": 0.75,
+          "frontera_inferior_x": 0.0,
+          "n": 24,
+          "n_positivos": 22,
+          "n_negativos": 2,
+          "probabilidad_media_cruda": 0.681692,
+          "frecuencia_observada_evaluacion": 0.916667,
+          "bloque_pequeno": false,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 86,
+          "n_positivos_ajuste": 78,
+          "n_negativos_ajuste": 8,
+          "frecuencia_observada_ajuste": 0.906977
+        },
+        {
+          "bloque": 1,
+          "nivel_isotónico": 0.876106,
+          "frontera_inferior_x": 0.7526,
+          "n": 8,
+          "n_positivos": 7,
+          "n_negativos": 1,
+          "probabilidad_media_cruda": 0.889609,
+          "frecuencia_observada_evaluacion": 0.875,
+          "bloque_pequeno": false,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 23,
+          "n_positivos_ajuste": 18,
+          "n_negativos_ajuste": 5,
+          "frecuencia_observada_ajuste": 0.782609
+        },
+        {
+          "bloque": 2,
+          "nivel_isotónico": 0.904762,
+          "frontera_inferior_x": 0.93,
+          "n": 0,
+          "n_positivos": 0,
+          "n_negativos": 0,
+          "probabilidad_media_cruda": null,
+          "frecuencia_observada_evaluacion": null,
+          "bloque_pequeno": true,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 0,
+          "n_positivos_ajuste": 0,
+          "n_negativos_ajuste": 0,
+          "frecuencia_observada_ajuste": null
+        },
+        {
+          "bloque": 3,
+          "nivel_isotónico": 0.97561,
+          "frontera_inferior_x": 0.93,
+          "n": 13,
+          "n_positivos": 11,
+          "n_negativos": 2,
+          "probabilidad_media_cruda": 0.93,
+          "frecuencia_observada_evaluacion": 0.846154,
+          "bloque_pequeno": false,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 39,
+          "n_positivos_ajuste": 34,
+          "n_negativos_ajuste": 5,
+          "frecuencia_observada_ajuste": 0.871795
+        }
+      ],
+      "advertencias": [
+        "La calibración de probabilidades NO es el desempeño de clasificación. PAV transforma monótonamente la señal: puede reducir el Brier y el ECE sin mejorar —y sin poder mejorar— el AUC, porque el AUC sólo depende del orden de las predicciones. Interprete los bloques por separado.",
+        "1 bloques isotónicos tienen menos de 5 casos: su frecuencia observada es inestable y se identifica en la tabla en lugar de ocultarse.",
+        "El calibrador NO supera la línea base de la constante trivial en Brier. Debe declararse: no aporta valor sobre predecir la prevalencia."
+      ]
+    },
+    "ALGORITMO_COMBINADO": {
+      "estado": "EVALUADO",
+      "n_test": 45,
+      "prevalencia_train": 0.878378,
+      "prevalencia_test": 0.888889,
+      "tabla_confiabilidad_antes": null,
+      "metricas_antes": {
+        "n": 45,
+        "brier": 0.17910247,
+        "log_loss": 0.54955279,
+        "ece": 0.30584164,
+        "auc": {
+          "aplicable": true,
+          "auc_roc": 0.375,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "0,5 corresponde a discriminación equivalente al azar. Un valor exactamente igual a 0,5 con un calibrador isotónico exige declarar que PAV preserva el orden de las predicciones."
+        },
+        "pr_auc": {
+          "aplicable": true,
+          "pr_auc": 0.818946,
+          "tasa_base_positivos": 0.888889,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "El PR-AUC debe compararse con la tasa base de positivos: sin esa comparación, un valor alto puede reflejar solo una prevalencia alta."
+        },
+        "probabilidad_media": 0.641604,
+        "sesgo": {
+          "sobreconfianza": 0.07677624444444445,
+          "subconfianza": 0.32406086666666667,
+          "sesgo_neto": -0.24728462222222225
+        }
+      },
+      "metricas_despues": {
+        "n": 45,
+        "brier": 0.10234156,
+        "log_loss": 0.36772989,
+        "ece": 0.06869417,
+        "auc": {
+          "aplicable": true,
+          "auc_roc": 0.375,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "0,5 corresponde a discriminación equivalente al azar. Un valor exactamente igual a 0,5 con un calibrador isotónico exige declarar que PAV preserva el orden de las predicciones."
+        },
+        "pr_auc": {
+          "aplicable": true,
+          "pr_auc": 0.764361,
+          "tasa_base_positivos": 0.888889,
+          "n": 45,
+          "n_positivos": 40,
+          "n_negativos": 5,
+          "interpretacion": "El PR-AUC debe compararse con la tasa base de positivos: sin esa comparación, un valor alto puede reflejar solo una prevalencia alta."
+        },
+        "probabilidad_media": 0.876161,
+        "sesgo": {
+          "sobreconfianza": 0.09873716590959017,
+          "subconfianza": 0.11146539503693352,
+          "sesgo_neto": -0.012728229127343334
+        }
+      },
+      "comparacion": {
+        "antes": {
+          "auc_roc": 0.375,
+          "brier": 0.1791024652115111,
+          "log_loss": 0.5495527851147619,
+          "ece": 0.30584164444444434,
+          "probabilidad_media": 0.6416042666666667
+        },
+        "despues": {
+          "auc_roc": 0.375,
+          "brier": 0.10234156479749107,
+          "log_loss": 0.36772989156609287,
+          "ece": 0.06869416509379074,
+          "probabilidad_media": 0.8761606597615453
+        },
+        "delta": {
+          "auc_roc": 0.0,
+          "brier": -0.07676090041402003,
+          "log_loss": -0.18182289354866904,
+          "ece": -0.2371474793506536,
+          "probabilidad_media": 0.23455639309487863
+        },
+        "n": 45,
+        "advertencia_interpretacion": "Un cambio en la calibración (Brier, LogLoss, ECE) no demuestra por sí solo una mejora en la capacidad de discernimiento (AUC). Interprete ambos bloques por separado."
+      },
+      "linea_base_constante": {
+        "prevalencia_train": 0.878378,
+        "n_train": 148,
+        "n_eval": 45,
+        "brier_constante": 0.0988759,
+        "ece_constante": 0.01051051,
+        "log_loss_constante": 0.34936257,
+        "auc_constante": null,
+        "nota_auc": "La constante trivial produce empates en todas las predicciones: su AUC es 0,5 por definición y no aporta información de discriminación."
+      },
+      "descomposicion_antes": {
+        "formula": "Brier = fiabilidad - resolucion + incertidumbre (+ agrupamiento)",
+        "fiabilidad": 0.09621247,
+        "resolucion": 0.0159635,
+        "incertidumbre": 0.09876543,
+        "brier_directo": 0.17910247,
+        "brier_reconstruido": 0.1790144,
+        "termino_agrupamiento": 8.806e-05,
+        "n_bins": 10,
+        "nota": "La identidad de Murphy es exacta sólo con bins no agrupados. El residuo es el término de agrupamiento esperado."
+      },
+      "descomposicion_despues": {
+        "formula": "Brier = fiabilidad - resolucion + incertidumbre (+ agrupamiento)",
+        "fiabilidad": 0.00598698,
+        "resolucion": 0.00308642,
+        "incertidumbre": 0.09876543,
+        "brier_directo": 0.10234156,
+        "brier_reconstruido": 0.101666,
+        "termino_agrupamiento": 0.00067557,
+        "n_bins": 10,
+        "nota": "La identidad de Murphy es exacta sólo con bins no agrupados. El residuo es el término de agrupamiento esperado."
+      },
+      "degeneracion": {
+        "calibrador_degenerado": true,
+        "estado": "NO_CALIBRABLE",
+        "tipo": "RANGO_ESTRECHO",
+        "advertencia_rango": "El calibrador cubre un rango de probabilidad estrecho (0.076923). Esto NO es un defecto del calibrador: refleja que la señal de entrada apenas separa las unidades. La calibración puede seguir siendo correcta dentro de ese rango, pero el algoritmo no podrá discriminar más de lo que su señal permite.",
+        "n_bloques": 5,
+        "rango_salida": 0.076923,
+        "rango_minimo_declarado": 0.1,
+        "n_bloques_minimo_declarado": 2,
+        "n_valores_distintos_entrada": 25,
+        "niveles": [
+          0.846154,
+          0.857143,
+          0.878788,
+          0.9,
+          0.923077
+        ],
+        "motivos": [
+          "El rango de salida del calibrador es 0.076923, por debajo del mínimo declarado (0.1): la escalera apenas separa probabilidades y puede empeorar las métricas fuera de muestra."
+        ],
+        "accion_requerida": "Publicar el rango estrecho como limitación de la señal y no atribuirle capacidad de discriminación que la entrada no tiene."
+      },
+      "monotonia": {
+        "es_monotona_no_decreciente": true,
+        "n_puntos": 13,
+        "violaciones": [],
+        "n_violaciones": 0,
+        "monotonia_vacua": false,
+        "veredicto": "PASA"
+      },
+      "estabilidad": {
+        "n_replicas": 100,
+        "semilla": 20260101,
+        "fraccion_submuestra": 0.8,
+        "variabilidad_media": 0.021114926081534376,
+        "variabilidad_maxima": 0.03840406968185971,
+        "transformacion_invariante": false,
+        "advertencia": null
+      },
+      "bloques_isotonicos": [
+        {
+          "bloque": 0,
+          "nivel_isotónico": 0.846154,
+          "frontera_inferior_x": 0.0,
+          "n": 8,
+          "n_positivos": 7,
+          "n_negativos": 1,
+          "probabilidad_media_cruda": 0.530576,
+          "frecuencia_observada_evaluacion": 0.875,
+          "bloque_pequeno": false,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 41,
+          "n_positivos_ajuste": 35,
+          "n_negativos_ajuste": 6,
+          "frecuencia_observada_ajuste": 0.853659
+        },
+        {
+          "bloque": 1,
+          "nivel_isotónico": 0.857143,
+          "frontera_inferior_x": 0.592233,
+          "n": 17,
+          "n_positivos": 16,
+          "n_negativos": 1,
+          "probabilidad_media_cruda": 0.597095,
+          "frecuencia_observada_evaluacion": 0.941176,
+          "bloque_pequeno": false,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 51,
+          "n_positivos_ajuste": 46,
+          "n_negativos_ajuste": 5,
+          "frecuencia_observada_ajuste": 0.901961
+        },
+        {
+          "bloque": 2,
+          "nivel_isotónico": 0.878788,
+          "frontera_inferior_x": 0.631521,
+          "n": 11,
+          "n_positivos": 10,
+          "n_negativos": 1,
+          "probabilidad_media_cruda": 0.669595,
+          "frecuencia_observada_evaluacion": 0.909091,
+          "bloque_pequeno": false,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 32,
+          "n_positivos_ajuste": 27,
+          "n_negativos_ajuste": 5,
+          "frecuencia_observada_ajuste": 0.84375
+        },
+        {
+          "bloque": 3,
+          "nivel_isotónico": 0.9,
+          "frontera_inferior_x": 0.724872,
+          "n": 3,
+          "n_positivos": 3,
+          "n_negativos": 0,
+          "probabilidad_media_cruda": 0.733716,
+          "frecuencia_observada_evaluacion": 1.0,
+          "bloque_pequeno": true,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 14,
+          "n_positivos_ajuste": 13,
+          "n_negativos_ajuste": 1,
+          "frecuencia_observada_ajuste": 0.928571
+        },
+        {
+          "bloque": 4,
+          "nivel_isotónico": 0.923077,
+          "frontera_inferior_x": 0.754349,
+          "n": 6,
+          "n_positivos": 4,
+          "n_negativos": 2,
+          "probabilidad_media_cruda": 0.818381,
+          "frecuencia_observada_evaluacion": 0.666667,
+          "bloque_pequeno": false,
+          "es_bloque_unico_degenerado": false,
+          "n_ajuste": 10,
+          "n_positivos_ajuste": 9,
+          "n_negativos_ajuste": 1,
+          "frecuencia_observada_ajuste": 0.9
+        }
+      ],
+      "advertencias": [
+        "La calibración de probabilidades NO es el desempeño de clasificación. PAV transforma monótonamente la señal: puede reducir el Brier y el ECE sin mejorar —y sin poder mejorar— el AUC, porque el AUC sólo depende del orden de las predicciones. Interprete los bloques por separado.",
+        "El calibrador PAV resultó degenerado en esta partición: El rango de salida del calibrador es 0.076923, por debajo del mínimo declarado (0.1): la escalera apenas separa probabilidades y puede empeorar las métricas fuera de muestra.",
+        "1 bloques isotónicos tienen menos de 5 casos: su frecuencia observada es inestable y se identifica en la tabla en lugar de ocultarse.",
+        "El calibrador NO supera la línea base de la constante trivial en Brier. Debe declararse: no aporta valor sobre predecir la prevalencia."
+      ]
+    }
+  }
+}

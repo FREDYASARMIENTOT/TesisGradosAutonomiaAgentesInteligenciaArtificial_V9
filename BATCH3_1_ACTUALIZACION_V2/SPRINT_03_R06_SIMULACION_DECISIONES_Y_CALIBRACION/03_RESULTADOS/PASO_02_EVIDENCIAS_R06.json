@@ -1,0 +1,157 @@
+{
+  "periodo": "2026-1S",
+  "n_unidades": 50,
+  "clasificacion_temporal": {
+    "PREVIA": "Disponible al construir la oferta.",
+    "POSTERIOR": "Posterior a la publicación. NO disponible al decidir.",
+    "AUSENTE": "La fuente no informa. No es evidencia negativa.",
+    "INFERIDA": "Derivada por regla declarada, no leída de la fuente."
+  },
+  "conteo_por_tipo": {
+    "AUSENTE": 52,
+    "INFERIDA": 600,
+    "POSTERIOR": 98,
+    "PREVIA": 350
+  },
+  "conteo_por_evidencia": {
+    "activo": {
+      "AUSENTE": 50
+    },
+    "capacidad": {
+      "PREVIA": 50
+    },
+    "cobertura_docente": {
+      "INFERIDA": 50
+    },
+    "completitud_campos": {
+      "INFERIDA": 50
+    },
+    "contradicciones": {
+      "INFERIDA": 50
+    },
+    "creditos": {
+      "PREVIA": 50
+    },
+    "creditos_relativos": {
+      "INFERIDA": 50
+    },
+    "densidad_actividades": {
+      "INFERIDA": 50
+    },
+    "diversidad_temporal": {
+      "INFERIDA": 50
+    },
+    "evidencia_suficiente": {
+      "INFERIDA": 50
+    },
+    "filas_sobrecupo": {
+      "INFERIDA": 50
+    },
+    "inscritos": {
+      "AUSENTE": 1,
+      "POSTERIOR": 49
+    },
+    "mediana_creditos_periodo": {
+      "INFERIDA": 50
+    },
+    "n_docentes": {
+      "PREVIA": 50
+    },
+    "n_filas": {
+      "PREVIA": 50
+    },
+    "nivel_mixto": {
+      "INFERIDA": 50
+    },
+    "nivel_unidad": {
+      "INFERIDA": 50
+    },
+    "nombre_area": {
+      "PREVIA": 50
+    },
+    "ocupacion": {
+      "AUSENTE": 1,
+      "POSTERIOR": 49
+    },
+    "sobrecupo": {
+      "INFERIDA": 50
+    },
+    "tiene_aula": {
+      "PREVIA": 50
+    },
+    "tiene_horario": {
+      "PREVIA": 50
+    }
+  },
+  "evidencia_posterior_declarada": [
+    "inscritos (respuesta observable de estudiantes)"
+  ],
+  "correspondencia_campos": [
+    {
+      "columna_fuente": "Periodo",
+      "campo_modelo": "periodo",
+      "uso": "Clave de unidad y delimitación del caso."
+    },
+    {
+      "columna_fuente": "Id. Asignatura",
+      "campo_modelo": "id_asignatura",
+      "uso": "Clave de unidad."
+    },
+    {
+      "columna_fuente": "Grupo",
+      "campo_modelo": "grupo",
+      "uso": "Clave de unidad."
+    },
+    {
+      "columna_fuente": "Nombre Area",
+      "campo_modelo": "nombre_area",
+      "uso": "Evidencia previa; sostiene la derivación del nivel."
+    },
+    {
+      "columna_fuente": "Nombre Asignatura",
+      "campo_modelo": "nombre_asignatura",
+      "uso": "Identificación del contenido. No se usa como predictor."
+    },
+    {
+      "columna_fuente": "Creditos",
+      "campo_modelo": "creditos",
+      "uso": "Evidencia previa de estructura académica."
+    },
+    {
+      "columna_fuente": "Capacidad",
+      "campo_modelo": "capacidad",
+      "uso": "Evidencia previa; contraste fila a fila con inscritos."
+    },
+    {
+      "columna_fuente": "Inscritos",
+      "campo_modelo": "inscritos",
+      "uso": "Evidencia POSTERIOR: respuesta observable de estudiantes."
+    },
+    {
+      "columna_fuente": "Doc Profesor / Nombre Profesor",
+      "campo_modelo": "n_docentes",
+      "uso": "Evidencia previa. Se cuenta, no se identifica: dato personal no se incorpora a artefactos."
+    },
+    {
+      "columna_fuente": "Dia / Hora Ini / Hora Fin",
+      "campo_modelo": "tiene_horario",
+      "uso": "Evidencia previa de completitud de la propuesta."
+    },
+    {
+      "columna_fuente": "Salon / Edificio",
+      "campo_modelo": "tiene_aula",
+      "uso": "Evidencia previa de completitud de la propuesta."
+    },
+    {
+      "columna_fuente": "(no existe)",
+      "campo_modelo": "nivel_academico",
+      "uso": "NO_DISPONIBLE: la fuente no provee columna de nivel fiable. Se deriva de Nombre Area y se marca como derivado."
+    },
+    {
+      "columna_fuente": "(no existe)",
+      "campo_modelo": "actividad_academica_posterior",
+      "uso": "NO_DISPONIBLE en la fuente de oferta. Si existiera un registro de notas, sería evidencia posterior de actividad."
+    }
+  ],
+  "disciplina_temporal": "El motor filtra las evidencias por rol: los tres roles técnicos solo ven evidencia disponible al construir la oferta; la autoridad competente puede ver el expediente completo. La información futura no se usa como si hubiera estado disponible."
+}

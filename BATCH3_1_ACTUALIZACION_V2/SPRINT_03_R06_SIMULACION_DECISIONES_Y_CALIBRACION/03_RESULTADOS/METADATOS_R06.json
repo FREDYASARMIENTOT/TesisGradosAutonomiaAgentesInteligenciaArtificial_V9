@@ -1,0 +1,163 @@
+{
+  "experimento": "R06_SIMULACION_DECISIONES_Y_CALIBRACION",
+  "version": "R06-1.0.0",
+  "periodo": "2026-1S",
+  "fuente": {
+    "archivo": "Oferta academica por 2026-1S.xlsx",
+    "sha256_antes": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+    "sha256_despues": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+    "no_modificado": true
+  },
+  "semilla_principal": 20260101,
+  "semilla_particion": 20260101,
+  "semilla_bootstrap": 20260101,
+  "n_replicas_bootstrap": 1000,
+  "tamano_muestra": 240,
+  "naturaleza_referencia": "Y_REF_SIMULADA",
+  "estado_simulacion": "SIMULACION_EJECUTADA",
+  "estado_evaluacion": "EVALUACION_ESTADISTICA_EJECUTADA",
+  "estado_validacion_humana": "VALIDACION_HUMANA_REAL_PENDIENTE",
+  "estado_validacion_institucional": "VALIDACION_INSTITUCIONAL_PENDIENTE",
+  "bitacora_pasos": [
+    {
+      "paso": 1,
+      "nombre": "Identificar y delimitar la unidad analítica",
+      "instante": "2026-12-10T21:14:39-05:00",
+      "tiempo_acumulado_segundos": 56.481,
+      "detalle": {
+        "total_filas": 31946,
+        "total_unidades": 4274,
+        "filas_promedio": 7.4745,
+        "pct_sin_docente": 40.27
+      }
+    },
+    {
+      "paso": 2,
+      "nombre": "Reconstruir las evidencias institucionales",
+      "instante": "2026-12-10T21:15:13-05:00",
+      "tiempo_acumulado_segundos": 89.832,
+      "detalle": {
+        "conteo_por_tipo": {
+          "AUSENTE": 52,
+          "INFERIDA": 600,
+          "POSTERIOR": 98,
+          "PREVIA": 350
+        }
+      }
+    },
+    {
+      "paso": 6,
+      "nombre": "Construir las particiones experimentales",
+      "instante": "2026-12-10T21:16:07-05:00",
+      "tiempo_acumulado_segundos": 144.285,
+      "detalle": {
+        "tamano_muestra": 240,
+        "n_train": 147,
+        "n_validation": 47,
+        "n_test": 46,
+        "no_fuga": "PASA"
+      }
+    },
+    {
+      "paso": 3,
+      "nombre": "Simular las decisiones humanas",
+      "instante": "2026-12-10T21:16:10-05:00",
+      "tiempo_acumulado_segundos": 146.984,
+      "detalle": {
+        "n_unidades_simuladas": 240,
+        "n_decisiones": 960,
+        "n_desacuerdos": 396,
+        "trazabilidad": "PASA"
+      }
+    },
+    {
+      "paso": 4,
+      "nombre": "Construir la referencia experimental",
+      "instante": "2026-12-10T21:16:10-05:00",
+      "tiempo_acumulado_segundos": 146.984,
+      "detalle": {
+        "distribucion_final": {
+          "APROBAR": 136,
+          "APROBAR_CON_OBSERVACIONES": 72,
+          "DEVOLVER_PARA_AJUSTE": 26,
+          "MANTENER_PENDIENTE": 5,
+          "RECHAZAR": 1
+        },
+        "no_circularidad": "PASA"
+      }
+    },
+    {
+      "paso": 5,
+      "nombre": "Ejecutar los cinco jueces artificiales",
+      "instante": "2026-12-10T21:16:14-05:00",
+      "tiempo_acumulado_segundos": 150.896,
+      "detalle": {
+        "n_jueces": 5,
+        "n_unidades": 240,
+        "medias": {
+          "J1_IDENTIFICACION_CONTENIDO": 0.654582,
+          "J2_PROCEDENCIA": 0.599753,
+          "J3_RELACIONES": 0.353483,
+          "J4_CONDICIONES_INSTITUCIONALES": 0.834645,
+          "J5_USO_REAL_Y_AUTORIDAD": 0.861112
+        }
+      }
+    },
+    {
+      "paso": 7,
+      "nombre": "Calibrar con PAV",
+      "instante": "2026-12-10T21:16:18-05:00",
+      "tiempo_acumulado_segundos": 155.573,
+      "detalle": {
+        "particion_ajuste": "TRAIN",
+        "jueces_calibrados": 6
+      }
+    },
+    {
+      "paso": 8,
+      "nombre": "Evaluar con CORP y métricas",
+      "instante": "2026-12-10T21:16:18-05:00",
+      "tiempo_acumulado_segundos": 155.573,
+      "detalle": {
+        "particion": "TEST",
+        "n_jueces_evaluados": 6
+      }
+    },
+    {
+      "paso": 9,
+      "nombre": "Bootstrap agrupado",
+      "instante": "2026-12-10T21:16:18-05:00",
+      "tiempo_acumulado_segundos": 155.573,
+      "detalle": {
+        "n_replicas": 1000,
+        "unidad_remuestreo": "UNIDAD_ANALITICA"
+      }
+    },
+    {
+      "paso": 10,
+      "nombre": "Evaluar, corregir y generar versión R06A",
+      "instante": "2026-12-10T21:16:19-05:00",
+      "tiempo_acumulado_segundos": 155.887,
+      "detalle": {
+        "decision": "MEJORA_RECHAZADA",
+        "brier_r06": 0.1498063,
+        "brier_r06a": 0.11880649,
+        "pesos_r06a": {
+          "J1_IDENTIFICACION_CONTENIDO": 0.0,
+          "J2_PROCEDENCIA": 0.0,
+          "J3_RELACIONES": 0.05,
+          "J4_CONDICIONES_INSTITUCIONALES": 0.4,
+          "J5_USO_REAL_Y_AUTORIDAD": 0.55
+        }
+      }
+    }
+  ],
+  "integridad_fuente": {
+    "archivo": "Oferta academica por 2026-1S.xlsx",
+    "sha256_previo": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+    "sha256_actual": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+    "no_modificado": true,
+    "veredicto": "PASA"
+  },
+  "tiempo_total_segundos": null
+}

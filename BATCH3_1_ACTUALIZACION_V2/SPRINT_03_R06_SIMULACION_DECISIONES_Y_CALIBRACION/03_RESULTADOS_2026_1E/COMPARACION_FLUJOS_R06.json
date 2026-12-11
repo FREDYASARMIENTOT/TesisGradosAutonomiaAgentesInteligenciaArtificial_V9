@@ -1,0 +1,91 @@
+{
+  "comparable": true,
+  "particion": "TEST",
+  "n_unidades_comunes": 45,
+  "unidad_de_comparacion": "UNIDAD_ANALITICA (misma unidad en los tres flujos)",
+  "misma_referencia": true,
+  "flujos": {
+    "H-SIM": {
+      "n": 45,
+      "n_positivos_ref": 40,
+      "n_negativos_ref": 5,
+      "umbral_decision": 0.5,
+      "verdadero_positivo": 37,
+      "verdadero_negativo": 4,
+      "falso_positivo": 1,
+      "falso_negativo": 3,
+      "exactitud": 0.911111,
+      "brier": 0.10298076,
+      "n_revisiones": 0,
+      "tasa_revision": 0.0,
+      "tiempo_segundos": 0.0,
+      "tiempo_medio_ms": 0.0,
+      "n_indeterminados": 0,
+      "tasa_indeterminados": 0.0,
+      "contradicciones_remitidas": 0
+    },
+    "A-IA": {
+      "n": 45,
+      "n_positivos_ref": 40,
+      "n_negativos_ref": 5,
+      "umbral_decision": 0.5,
+      "verdadero_positivo": 39,
+      "verdadero_negativo": 0,
+      "falso_positivo": 5,
+      "falso_negativo": 1,
+      "exactitud": 0.866667,
+      "brier": 0.17910247,
+      "n_revisiones": 0,
+      "tasa_revision": 0.0,
+      "tiempo_segundos": 0.0,
+      "tiempo_medio_ms": 0.0,
+      "n_indeterminados": 29,
+      "tasa_indeterminados": 0.644444,
+      "contradicciones_remitidas": 0
+    },
+    "H+A": {
+      "n": 45,
+      "n_positivos_ref": 40,
+      "n_negativos_ref": 5,
+      "umbral_decision": 0.5,
+      "verdadero_positivo": 35,
+      "verdadero_negativo": 2,
+      "falso_positivo": 3,
+      "falso_negativo": 5,
+      "exactitud": 0.822222,
+      "brier": 0.14106966,
+      "n_revisiones": 29,
+      "tasa_revision": 0.644444,
+      "tiempo_segundos": 0.0,
+      "tiempo_medio_ms": 0.0,
+      "n_indeterminados": 0,
+      "tasa_indeterminados": 0.0,
+      "contradicciones_remitidas": 0
+    }
+  },
+  "concordancia": {
+    "H-SIM_vs_A-IA": {
+      "n_coinciden": 15,
+      "tasa": 0.333333
+    },
+    "A-IA_vs_H+A": {
+      "n_coinciden": 18,
+      "tasa": 0.4
+    },
+    "H-SIM_vs_H+A": {
+      "n_coinciden": 42,
+      "tasa": 0.933333
+    }
+  },
+  "parametros_hibrido": {
+    "umbral_incertidumbre": 0.45,
+    "umbral_contradiccion": 0,
+    "criterio_remision": "Se remite a la autoridad simulada cuando la incertidumbre combinada alcanza el umbral, cuando existe contradicción abierta o cuando el agente queda indeterminado."
+  },
+  "advertencias": [
+    "H-SIM NO equivale a decisiones humanas reales: es una simulación explícita derivada de huellas observables.",
+    "La comparación es pareada: las mismas unidades y la misma referencia en los tres flujos.",
+    "No se declara superioridad de un flujo: las diferencias se publican con sus intervalos y su interpretación."
+  ],
+  "declara_superioridad_de_flujo": false
+}
