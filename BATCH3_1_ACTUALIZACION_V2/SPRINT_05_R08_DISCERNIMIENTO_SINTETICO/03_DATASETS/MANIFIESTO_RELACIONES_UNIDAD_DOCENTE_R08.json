@@ -1,0 +1,18 @@
+{
+  "dataset": "RELACIONES_UNIDAD_DOCENTE_R08",
+  "n_filas": 4242,
+  "n_columnas": 6,
+  "columnas": [
+    "unidad_analisis_id",
+    "docente_sintetico_id",
+    "rol_docente",
+    "area_sintetica",
+    "estado_elegibilidad",
+    "es_identidad_real"
+  ],
+  "dataset_kind": "SYNTHETIC",
+  "experiment_id": "R08_SYNTHETIC_OFFERING_WORLD",
+  "is_real_institutional_record": false,
+  "escenario": "A_IDEAL_CONTROLADO",
+  "advertencia": "Dataset SINTETICO. Ningun registro corresponde a persona u operacion institucional real."
+}

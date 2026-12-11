@@ -1,0 +1,22 @@
+{
+  "dataset": "TRAYECTORIA_10_PASOS_R08",
+  "n_filas": 40000,
+  "n_columnas": 10,
+  "columnas": [
+    "unidad_analisis_id",
+    "etapa_alcanzada",
+    "nombre_etapa",
+    "fecha_entrada_etapa",
+    "fecha_salida_etapa",
+    "estado_etapa",
+    "ultima_etapa_completada",
+    "motivo_no_avance",
+    "resultado_etapa",
+    "particion"
+  ],
+  "dataset_kind": "SYNTHETIC",
+  "experiment_id": "R08_SYNTHETIC_OFFERING_WORLD",
+  "is_real_institutional_record": false,
+  "escenario": "A_IDEAL_CONTROLADO",
+  "advertencia": "Dataset SINTETICO. Ningun registro corresponde a persona u operacion institucional real."
+}

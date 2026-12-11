@@ -1,0 +1,127 @@
+[
+  {
+    "archivo": "F01_unidades_por_nivel.png",
+    "titulo": "Unidades por nivel",
+    "metodo": "conteo directo"
+  },
+  {
+    "archivo": "F02_registros_vs_unidades.png",
+    "titulo": "Registros vs unidades",
+    "metodo": "agregador R08-AGG-V1"
+  },
+  {
+    "archivo": "F03_etapas_alcanzadas.png",
+    "titulo": "Etapas alcanzadas",
+    "metodo": "trayectoria real por unidad"
+  },
+  {
+    "archivo": "F04_embudo_diez_pasos.png",
+    "titulo": "Embudo de 10 pasos",
+    "metodo": "pipeline integrado"
+  },
+  {
+    "archivo": "F05_decisiones_roles_simulados.png",
+    "titulo": "Decisiones de roles simulados",
+    "metodo": "roles simulados"
+  },
+  {
+    "archivo": "F06_distribucion_probabilidades_jueces.png",
+    "titulo": "Probabilidades por juez",
+    "metodo": "jueces R08"
+  },
+  {
+    "archivo": "F07_correlacion_jueces.png",
+    "titulo": "Correlacion entre jueces",
+    "metodo": "Pearson sobre desarrollo"
+  },
+  {
+    "archivo": "F08_ablacion_jueces.png",
+    "titulo": "Ablacion de jueces",
+    "metodo": "ablacion dejar-uno-fuera"
+  },
+  {
+    "archivo": "F09_pesos_ensemble.png",
+    "titulo": "Pesos del ensemble",
+    "metodo": "estimado solo en desarrollo"
+  },
+  {
+    "archivo": "F10_auc_por_juez_y_ensemble.png",
+    "titulo": "AUC por juez y senal del ensemble",
+    "metodo": "AUC sobre la senal cruda; la decision usa p_calibrada"
+  },
+  {
+    "archivo": "F11_curva_roc.png",
+    "titulo": "Curva ROC",
+    "metodo": "senal de decision = p_calibrada (TEST reservado)"
+  },
+  {
+    "archivo": "F12_curva_precision_recall.png",
+    "titulo": "Curva PR",
+    "metodo": "senal de decision = p_calibrada (TEST reservado)"
+  },
+  {
+    "archivo": "F13_matrices_confusion.png",
+    "titulo": "Matrices de confusion",
+    "metodo": "TEST reservado"
+  },
+  {
+    "archivo": "F14_calibracion_original.png",
+    "titulo": "Calibracion original",
+    "metodo": "TEST reservado"
+  },
+  {
+    "archivo": "F15_calibracion_pav.png",
+    "titulo": "Calibracion PAV",
+    "metodo": "TEST; calibrador ajustado en TRAIN y aplicado a p_decision"
+  },
+  {
+    "archivo": "F16_bloques_isotonicos.png",
+    "titulo": "Bloques isotonicos",
+    "metodo": "PAV ajustado en TRAIN"
+  },
+  {
+    "archivo": "F17_corp_independiente.png",
+    "titulo": "CORP independiente",
+    "metodo": "CORP_R08 en TEST"
+  },
+  {
+    "archivo": "F18_brier_antes_despues.png",
+    "titulo": "Brier antes/despues",
+    "metodo": "PAV ajustado en TRAIN"
+  },
+  {
+    "archivo": "F19_ece_antes_despues.png",
+    "titulo": "ECE antes/despues",
+    "metodo": "PAV ajustado en TRAIN"
+  },
+  {
+    "archivo": "F20_logloss_antes_despues.png",
+    "titulo": "Log Loss antes/despues",
+    "metodo": "PAV ajustado en TRAIN"
+  },
+  {
+    "archivo": "F21_distribucion_bootstrap.png",
+    "titulo": "Distribucion bootstrap",
+    "metodo": "grupos completos por asignatura"
+  },
+  {
+    "archivo": "F22_intervalos_confianza.png",
+    "titulo": "Intervalos de confianza",
+    "metodo": "bootstrap agrupado"
+  },
+  {
+    "archivo": "F23_pregrado_vs_posgrado.png",
+    "titulo": "Pregrado vs posgrado",
+    "metodo": "TEST reservado, senal cruda"
+  },
+  {
+    "archivo": "F24_comparacion_escenarios.png",
+    "titulo": "Comparacion de escenarios",
+    "metodo": "TEST por escenario"
+  },
+  {
+    "archivo": "F25_casos_hitl.png",
+    "titulo": "Casos HITL",
+    "metodo": "gobernanza en TEST"
+  }
+]

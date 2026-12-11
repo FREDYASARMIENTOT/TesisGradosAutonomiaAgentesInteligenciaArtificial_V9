@@ -1,0 +1,21 @@
+{
+  "dataset": "REPLICAS_BOOTSTRAP_R08",
+  "n_filas": 1000,
+  "n_columnas": 9,
+  "columnas": [
+    "auc_roc",
+    "auc_pr",
+    "balanced_accuracy",
+    "macro_f1",
+    "brier_score",
+    "ece",
+    "log_loss",
+    "mcc",
+    "replica"
+  ],
+  "dataset_kind": "SYNTHETIC",
+  "experiment_id": "R08_SYNTHETIC_OFFERING_WORLD",
+  "is_real_institutional_record": false,
+  "escenario": "A_IDEAL_CONTROLADO",
+  "advertencia": "Dataset SINTETICO. Ningun registro corresponde a persona u operacion institucional real."
+}

@@ -1,0 +1,27 @@
+{
+  "dataset": "DECISIONES_HUMANAS_SIMULADAS_R08",
+  "n_filas": 16000,
+  "n_columnas": 15,
+  "columnas": [
+    "rol_id",
+    "rol_funcional",
+    "unidad_analisis_id",
+    "alcance",
+    "reglas_aplicables",
+    "tolerancia_incertidumbre",
+    "sesgo_simulado",
+    "evidencias_disponibles",
+    "probabilidad_estimada",
+    "decision",
+    "justificacion",
+    "evidencias_citadas",
+    "razon_abstencion",
+    "naturaleza",
+    "es_evaluacion_humana_real"
+  ],
+  "dataset_kind": "SYNTHETIC",
+  "experiment_id": "R08_SYNTHETIC_OFFERING_WORLD",
+  "is_real_institutional_record": false,
+  "escenario": "A_IDEAL_CONTROLADO",
+  "advertencia": "Dataset SINTETICO. Ningun registro corresponde a persona u operacion institucional real."
+}

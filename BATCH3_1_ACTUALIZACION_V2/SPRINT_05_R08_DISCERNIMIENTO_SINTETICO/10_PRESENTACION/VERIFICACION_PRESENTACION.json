@@ -1,0 +1,332 @@
+{
+  "pptx": "PRESENTACION_DISCERNIMIENTO_INSTITUCIONAL.pptx",
+  "n_diapositivas": 35,
+  "todas_con_notas": true,
+  "n_problemas": 0,
+  "problemas": [],
+  "avisos": [],
+  "pdf": {
+    "existe": true,
+    "n_paginas": 35,
+    "coincide_con_pptx": true,
+    "bytes": 624405
+  },
+  "detalle_diapositivas": [
+    {
+      "diapositiva": 1,
+      "formas": 10,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 619,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 2,
+      "formas": 37,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 938,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 3,
+      "formas": 43,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 905,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 4,
+      "formas": 19,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1149,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 5,
+      "formas": 47,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 964,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 6,
+      "formas": 33,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 835,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 7,
+      "formas": 56,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 988,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 8,
+      "formas": 68,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1311,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 9,
+      "formas": 87,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1664,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 10,
+      "formas": 27,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1162,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 11,
+      "formas": 43,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 906,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 12,
+      "formas": 26,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 962,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 13,
+      "formas": 34,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1363,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 14,
+      "formas": 56,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1111,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 15,
+      "formas": 59,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1322,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 16,
+      "formas": 23,
+      "graficas": 1,
+      "tiene_notas": true,
+      "longitud_texto": 941,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 17,
+      "formas": 26,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1566,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 18,
+      "formas": 16,
+      "graficas": 1,
+      "tiene_notas": true,
+      "longitud_texto": 860,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 19,
+      "formas": 51,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1195,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 20,
+      "formas": 45,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 989,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 21,
+      "formas": 40,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1240,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 22,
+      "formas": 63,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1203,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 23,
+      "formas": 47,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1276,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 24,
+      "formas": 41,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1329,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 25,
+      "formas": 15,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1170,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 26,
+      "formas": 15,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1257,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 27,
+      "formas": 15,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1197,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 28,
+      "formas": 30,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1275,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 29,
+      "formas": 30,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1393,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 30,
+      "formas": 21,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1393,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 31,
+      "formas": 18,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1591,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 32,
+      "formas": 30,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1077,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 33,
+      "formas": 30,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1498,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 34,
+      "formas": 37,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 1410,
+      "desbordes": 0,
+      "contenido_faltante": []
+    },
+    {
+      "diapositiva": 35,
+      "formas": 32,
+      "graficas": 0,
+      "tiene_notas": true,
+      "longitud_texto": 896,
+      "desbordes": 0,
+      "contenido_faltante": []
+    }
+  ],
+  "veredicto": "PASA"
+}

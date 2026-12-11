@@ -1,0 +1,103 @@
+{
+  "documento": "CONSENTIMIENTOS_SIMULADOS_R08",
+  "version": "R08-ETICA-SIM-1.0.0",
+  "ronda": "R08",
+  "experiment_id": "R08_SYNTHETIC_OFFERING_WORLD",
+  "fecha_generacion": "2026-12-11",
+  "declaraciones_obligatorias": [
+    "SIMULACION_NO_OPERATIVA",
+    "NO_VALIDO_PARA_PARTICIPANTES_REALES",
+    "NO_EQUIVALE_A_AUTORIZACION_ETICA_INSTITUCIONAL",
+    "NO_EQUIVALE_A_CONSENTIMIENTO_INFORMADO_REAL"
+  ],
+  "advertencia_principal": "Estos registros son EVENTOS ARTIFICIALES DE PRUEBA asociados exclusivamente a identidades computacionales sinteticas. NO son consentimientos de personas. Ninguna persona acepto, firmo, fue contactada ni participo. No se crearon firmas reales ni se usaron nombres reales. Este archivo NO es una aprobacion institucional ni un consentimiento informado real.",
+  "es_consentimiento_real": false,
+  "equivale_a_autorizacion_institucional": false,
+  "n_humanos_reales_involucrados": 0,
+  "n_firmas_reales": 0,
+  "n_nombres_reales": 0,
+  "consentimientos": [
+    {
+      "consentimiento_id": "CONS_SIM_R08_0001",
+      "sujeto_tipo": "IDENTIDAD_COMPUTACIONAL_SINTETICA",
+      "sujeto_id": "H-SIM-COORDINACION",
+      "rol_funcional": "COORDINACION_DE_PROGRAMA",
+      "alcance": "Contenido academico del plan: creditos, tipo de asignatura, prerrequisitos.",
+      "naturaleza_sujeto": "PERFIL_SIMULADO_NO_HUMANO",
+      "estado": "EVENTO_ARTIFICIAL_DE_PRUEBA",
+      "firma_real": false,
+      "nombre_real": false,
+      "contacto_real": false,
+      "participacion_real": false,
+      "es_consentimiento_real": false,
+      "base": "Generado por reglas declaradas del mundo sintetico.",
+      "declaracion": "NO_EQUIVALE_A_CONSENTIMIENTO_INFORMADO_REAL"
+    },
+    {
+      "consentimiento_id": "CONS_SIM_R08_0002",
+      "sujeto_tipo": "IDENTIDAD_COMPUTACIONAL_SINTETICA",
+      "sujeto_id": "H-SIM-DECANATURA",
+      "rol_funcional": "DECANATURA",
+      "alcance": "Viabilidad academica agregada: capacidad, franja, espacio, coherencia.",
+      "naturaleza_sujeto": "PERFIL_SIMULADO_NO_HUMANO",
+      "estado": "EVENTO_ARTIFICIAL_DE_PRUEBA",
+      "firma_real": false,
+      "nombre_real": false,
+      "contacto_real": false,
+      "participacion_real": false,
+      "es_consentimiento_real": false,
+      "base": "Generado por reglas declaradas del mundo sintetico.",
+      "declaracion": "NO_EQUIVALE_A_CONSENTIMIENTO_INFORMADO_REAL"
+    },
+    {
+      "consentimiento_id": "CONS_SIM_R08_0003",
+      "sujeto_tipo": "IDENTIDAD_COMPUTACIONAL_SINTETICA",
+      "sujeto_id": "H-SIM-SECRETARIA",
+      "rol_funcional": "SECRETARIA_ACADEMICA",
+      "alcance": "Registro y trazabilidad: grupo, tipo de grupo, evento de oferta, programa.",
+      "naturaleza_sujeto": "PERFIL_SIMULADO_NO_HUMANO",
+      "estado": "EVENTO_ARTIFICIAL_DE_PRUEBA",
+      "firma_real": false,
+      "nombre_real": false,
+      "contacto_real": false,
+      "participacion_real": false,
+      "es_consentimiento_real": false,
+      "base": "Generado por reglas declaradas del mundo sintetico.",
+      "declaracion": "NO_EQUIVALE_A_CONSENTIMIENTO_INFORMADO_REAL"
+    },
+    {
+      "consentimiento_id": "CONS_SIM_R08_0004",
+      "sujeto_tipo": "IDENTIDAD_COMPUTACIONAL_SINTETICA",
+      "sujeto_id": "H-SIM-REGISTRO",
+      "rol_funcional": "REGISTRO_Y_CONTROL",
+      "alcance": "Autoridad de proceso simulada: reglas aplicables y contradicciones.",
+      "naturaleza_sujeto": "PERFIL_SIMULADO_NO_HUMANO",
+      "estado": "EVENTO_ARTIFICIAL_DE_PRUEBA",
+      "firma_real": false,
+      "nombre_real": false,
+      "contacto_real": false,
+      "participacion_real": false,
+      "es_consentimiento_real": false,
+      "base": "Generado por reglas declaradas del mundo sintetico.",
+      "declaracion": "NO_EQUIVALE_A_CONSENTIMIENTO_INFORMADO_REAL"
+    }
+  ],
+  "docentes_sinteticos": {
+    "nota": "Los perfiles DOC_SIM_* son identidades computacionales generadas. NO requieren consentimiento porque NO son personas y NO corresponden a ninguna persona.",
+    "rango_identificadores": "DOC_SIM_0001 a DOC_SIM_0450",
+    "n_perfiles": 450,
+    "contienen_datos_personales": false,
+    "es_identidad_real": false
+  },
+  "relacion_con_r07_hv1": {
+    "instrumento": "R07-HV1",
+    "estado": "PREPARADO_NO_EJECUTADO",
+    "sustituido_por_r08": false,
+    "estado_evaluacion_humana": "EVALUACION_HUMANA_NO_DISPONIBLE",
+    "requisitos_pendientes": [
+      "Autorizacion institucional",
+      "Consentimiento informado real",
+      "Revision por comite de etica"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version": "R08-RECONCILIACION-1.0.0",
+  "json_canonico": "RESULTADOS_EXPERIMENTALES_SINTETICOS_R08.json",
+  "informe": "INFORME_CIENTIFICO_R08_SINTETICO.md",
+  "n_cifras_verificadas": 57,
+  "n_cifras_presentes": 57,
+  "n_cifras_ausentes": 0,
+  "cobertura": 1.0,
+  "cifras_ausentes": [],
+  "veredicto": "RECONCILIADO",
+  "regla": "Toda cifra publicada en el informe debe existir en el JSON canonico con el mismo valor. Una cifra que no coincida impide declarar el informe reconciliado.",
+  "nota": "La comparacion es textual sobre el valor formateado con coma decimal, que es el formato del informe. Una cifra ausente puede deberse a que el informe la exprese con otro redondeo y debe revisarse manualmente."
+}

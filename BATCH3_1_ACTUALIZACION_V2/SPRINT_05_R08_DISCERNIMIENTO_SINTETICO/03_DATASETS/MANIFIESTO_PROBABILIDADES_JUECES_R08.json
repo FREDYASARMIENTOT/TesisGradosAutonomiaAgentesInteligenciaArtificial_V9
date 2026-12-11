@@ -1,0 +1,20 @@
+{
+  "dataset": "PROBABILIDADES_JUECES_R08",
+  "n_filas": 4000,
+  "n_columnas": 8,
+  "columnas": [
+    "unidad_analisis_id",
+    "J1_IDENTIFICACION_CONTENIDO",
+    "J2_PROCEDENCIA_EVIDENCIA",
+    "J3_RELACIONES_COHERENCIA",
+    "J4_CONDICIONES_NORMATIVAS",
+    "J5_TEMPORALIDAD_CONTRADICCION_HITL",
+    "y_ref_synthetic",
+    "y_ref_categoria"
+  ],
+  "dataset_kind": "SYNTHETIC",
+  "experiment_id": "R08_SYNTHETIC_OFFERING_WORLD",
+  "is_real_institutional_record": false,
+  "escenario": "A_IDEAL_CONTROLADO",
+  "advertencia": "Dataset SINTETICO. Ningun registro corresponde a persona u operacion institucional real."
+}

@@ -1,0 +1,27 @@
+{
+  "dataset": "REGISTROS_ORIGEN_R08",
+  "n_filas": 62297,
+  "n_columnas": 15,
+  "columnas": [
+    "registro_origen_id",
+    "tipo_fuente",
+    "unidad_analisis_id",
+    "clave_natural_fuente",
+    "fecha_disponibilidad",
+    "fecha_registro",
+    "valor",
+    "estado_evidencia",
+    "procedencia",
+    "version_fuente",
+    "temporalidad",
+    "nombre_campo",
+    "es_duplicado_exacto",
+    "es_duplicado_semantico",
+    "hash_registro"
+  ],
+  "dataset_kind": "SYNTHETIC",
+  "experiment_id": "R08_SYNTHETIC_OFFERING_WORLD",
+  "is_real_institutional_record": false,
+  "escenario": "A_IDEAL_CONTROLADO",
+  "advertencia": "Dataset SINTETICO. Ningun registro corresponde a persona u operacion institucional real."
+}

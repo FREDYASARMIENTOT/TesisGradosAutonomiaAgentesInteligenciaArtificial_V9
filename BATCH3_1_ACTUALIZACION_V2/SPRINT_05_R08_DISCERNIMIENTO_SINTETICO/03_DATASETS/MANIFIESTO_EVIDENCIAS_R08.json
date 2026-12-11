@@ -1,0 +1,24 @@
+{
+  "dataset": "EVIDENCIAS_R08",
+  "n_filas": 68000,
+  "n_columnas": 12,
+  "columnas": [
+    "evidencia_id",
+    "nombre",
+    "valor",
+    "tipo",
+    "estado",
+    "procedencia",
+    "constructo",
+    "fecha_disponibilidad",
+    "fuente",
+    "regla_relacionada",
+    "nivel_suficiencia",
+    "es_supuesto_sintetico"
+  ],
+  "dataset_kind": "SYNTHETIC",
+  "experiment_id": "R08_SYNTHETIC_OFFERING_WORLD",
+  "is_real_institutional_record": false,
+  "escenario": "A_IDEAL_CONTROLADO",
+  "advertencia": "Dataset SINTETICO. Ningun registro corresponde a persona u operacion institucional real."
+}

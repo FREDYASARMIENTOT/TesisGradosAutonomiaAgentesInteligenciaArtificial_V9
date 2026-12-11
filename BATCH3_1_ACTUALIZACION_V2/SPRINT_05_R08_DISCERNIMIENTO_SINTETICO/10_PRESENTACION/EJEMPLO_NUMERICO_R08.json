@@ -1,0 +1,375 @@
+{
+  "documento": "EJEMPLO_NUMERICO_CADENA_PROBABILISTICA_R08",
+  "unidad_analisis_id": "2026-1S::ASIG_PRE_0000::G01",
+  "nombre_didactico": "CALCULO_I_SIM",
+  "naturaleza": "EJEMPLO_VERIFICABLE_SOBRE_EJECUCION_SINTETICA",
+  "advertencia": "Todos los valores provienen de una ejecucion SINTETICA reproducible. No son datos institucionales ni evaluacion humana real.",
+  "identidad_unidad": {
+    "unidad_analisis_id": "2026-1S::ASIG_PRE_0000::G01",
+    "periodo": "2026-1S",
+    "id_asignatura_sintetico": "ASIG_PRE_0000",
+    "nivel_formacion": "PREGRADO",
+    "docente_sintetico_id": "DOC_SIM_0382",
+    "hash_unidad_consolidada": "1e0bc72d7fcc3f878befe6a17fb09ecb77872a2b7b6641fa5c8dc70d76bbdfbf",
+    "n_registros_origen": "15"
+  },
+  "registros_origen": [
+    {
+      "tipo_fuente": "CATALOGO_ASIGNATURAS",
+      "nombre_campo": "creditos",
+      "valor": "3",
+      "temporalidad": "PREVIA",
+      "procedencia": "CATALOGO_ASIGNATURAS"
+    },
+    {
+      "tipo_fuente": "CATALOGO_ASIGNATURAS",
+      "nombre_campo": "tipo_asignatura",
+      "valor": "BASICA",
+      "temporalidad": "PREVIA",
+      "procedencia": "CATALOGO_ASIGNATURAS"
+    },
+    {
+      "tipo_fuente": "GRUPOS",
+      "nombre_campo": "grupo",
+      "valor": "G01",
+      "temporalidad": "PREVIA",
+      "procedencia": "GRUPOS"
+    },
+    {
+      "tipo_fuente": "GRUPOS",
+      "nombre_campo": "tipo_grupo",
+      "valor": "ESPECIAL",
+      "temporalidad": "PREVIA",
+      "procedencia": "GRUPOS"
+    },
+    {
+      "tipo_fuente": "OFERTA",
+      "nombre_campo": "plan",
+      "valor": "PLAN_PRE_2020",
+      "temporalidad": "PREVIA",
+      "procedencia": "OFERTA"
+    },
+    {
+      "tipo_fuente": "OFERTA",
+      "nombre_campo": "programa",
+      "valor": "PROG_PRE_00",
+      "temporalidad": "PREVIA",
+      "procedencia": "OFERTA"
+    },
+    {
+      "tipo_fuente": "CAPACIDAD",
+      "nombre_campo": "capacidad",
+      "valor": "30",
+      "temporalidad": "PREVIA",
+      "procedencia": "CAPACIDAD"
+    },
+    {
+      "tipo_fuente": "PROGRAMACION",
+      "nombre_campo": "franja",
+      "valor": "MANANA",
+      "temporalidad": "PREVIA",
+      "procedencia": "PROGRAMACION"
+    },
+    {
+      "tipo_fuente": "PROGRAMACION",
+      "nombre_campo": "horas_semana",
+      "valor": "4",
+      "temporalidad": "PREVIA",
+      "procedencia": "PROGRAMACION"
+    },
+    {
+      "tipo_fuente": "ASIGNACION_DOCENTE",
+      "nombre_campo": "docente",
+      "valor": "DOC_SIM_0382",
+      "temporalidad": "PREVIA",
+      "procedencia": "ASIGNACION_DOCENTE"
+    },
+    {
+      "tipo_fuente": "ESPACIOS",
+      "nombre_campo": "espacio",
+      "valor": "AULA",
+      "temporalidad": "PREVIA",
+      "procedencia": "ESPACIOS"
+    },
+    {
+      "tipo_fuente": "REQUISITOS_CURRICULARES",
+      "nombre_campo": "prerrequisito",
+      "valor": "",
+      "temporalidad": "PREVIA",
+      "procedencia": "REQUISITOS_CURRICULARES"
+    },
+    {
+      "tipo_fuente": "REGLAS",
+      "nombre_campo": "regla_aplicable",
+      "valor": "REGLA_VIGENTE_ESCENARIO",
+      "temporalidad": "PREVIA",
+      "procedencia": "REGLAS"
+    },
+    {
+      "tipo_fuente": "EVENTOS_DECISIONES",
+      "nombre_campo": "evento_oferta",
+      "valor": "EVT_000001",
+      "temporalidad": "PREVIA",
+      "procedencia": "EVENTOS_DECISIONES"
+    },
+    {
+      "tipo_fuente": "EVENTOS_DECISIONES",
+      "nombre_campo": "inscritos",
+      "valor": "30",
+      "temporalidad": "POSTERIOR",
+      "procedencia": "USO_OPERATIVO_POSTERIOR"
+    }
+  ],
+  "evidencias": [
+    {
+      "nombre": "creditos",
+      "valor": "3",
+      "tipo": "PREVIA",
+      "estado": "POSITIVA",
+      "es_predictora": true
+    },
+    {
+      "nombre": "tipo_asignatura",
+      "valor": "BASICA",
+      "tipo": "PREVIA",
+      "estado": "POSITIVA",
+      "es_predictora": true
+    },
+    {
+      "nombre": "grupo",
+      "valor": "G01",
+      "tipo": "PREVIA",
+      "estado": "POSITIVA",
+      "es_predictora": true
+    },
+    {
+      "nombre": "tipo_grupo",
+      "valor": "ESPECIAL",
+      "tipo": "PREVIA",
+      "estado": "POSITIVA",
+      "es_predictora": true
+    },
+    {
+      "nombre": "plan",
+      "valor": "PLAN_PRE_2020",
+      "tipo": "PREVIA",
+      "estado": "POSITIVA",
+      "es_predictora": true
+    },
+    {
+      "nombre": "programa",
+      "valor": "PROG_PRE_00",
+      "tipo": "PREVIA",
+      "estado": "POSITIVA",
+      "es_predictora": true
+    },
+    {
+      "nombre": "capacidad",
+      "valor": "30",
+      "tipo": "PREVIA",
+      "estado": "POSITIVA",
+      "es_predictora": true
+    },
+    {
+      "nombre": "franja",
+      "valor": "MANANA",
+      "tipo": "PREVIA",
+      "estado": "POSITIVA",
+      "es_predictora": true
+    },
+    {
+      "nombre": "horas_semana",
+      "valor": "4",
+      "tipo": "PREVIA",
+      "estado": "POSITIVA",
+      "es_predictora": true
+    },
+    {
+      "nombre": "espacio",
+      "valor": "",
+      "tipo": "PREVIA",
+      "estado": "AUSENTE",
+      "es_predictora": false
+    },
+    {
+      "nombre": "prerrequisito",
+      "valor": "",
+      "tipo": "PREVIA",
+      "estado": "AUSENTE",
+      "es_predictora": false
+    },
+    {
+      "nombre": "evento_oferta",
+      "valor": "EVT_000001",
+      "tipo": "PREVIA",
+      "estado": "POSITIVA",
+      "es_predictora": true
+    },
+    {
+      "nombre": "docente_multiple",
+      "valor": "['DOC_SIM_0382']",
+      "tipo": "PREVIA",
+      "estado": "POSITIVA",
+      "es_predictora": true
+    },
+    {
+      "nombre": "espacio_multiple",
+      "valor": "['AULA']",
+      "tipo": "PREVIA",
+      "estado": "POSITIVA",
+      "es_predictora": true
+    },
+    {
+      "nombre": "regla_aplicable_multiple",
+      "valor": "['REGLA_VIGENTE_ESCENARIO']",
+      "tipo": "PREVIA",
+      "estado": "POSITIVA",
+      "es_predictora": true
+    },
+    {
+      "nombre": "inscritos",
+      "valor": "30",
+      "tipo": "POSTERIOR",
+      "estado": "POSTERIOR",
+      "es_predictora": false
+    },
+    {
+      "nombre": "regla_aplicable",
+      "valor": "REGLA_VIGENTE_ESCENARIO",
+      "tipo": "PREVIA",
+      "estado": "POSITIVA",
+      "es_predictora": true
+    }
+  ],
+  "relaciones_docente": [
+    {
+      "docente_sintetico_id": "DOC_SIM_0382",
+      "rol": "RESPONSABLE"
+    }
+  ],
+  "decisiones_roles_simulados": [
+    {
+      "rol_id": "H-SIM-COORDINACION",
+      "probabilidad_estimada": 0.783333,
+      "decision": "CONSISTENTE",
+      "naturaleza": "DECISION_HUMANA_SIMULADA"
+    },
+    {
+      "rol_id": "H-SIM-DECANATURA",
+      "probabilidad_estimada": 0.708889,
+      "decision": "CONSISTENTE",
+      "naturaleza": "DECISION_HUMANA_SIMULADA"
+    },
+    {
+      "rol_id": "H-SIM-SECRETARIA",
+      "probabilidad_estimada": 0.92,
+      "decision": "CONSISTENTE",
+      "naturaleza": "DECISION_HUMANA_SIMULADA"
+    },
+    {
+      "rol_id": "H-SIM-REGISTRO",
+      "probabilidad_estimada": 0.9,
+      "decision": "CONSISTENTE",
+      "naturaleza": "DECISION_HUMANA_SIMULADA"
+    }
+  ],
+  "cadena_probabilistica": {
+    "etapa_1_p_raw": {
+      "descripcion": "Probabilidad original de cada juez sobre el mismo evento objetivo.",
+      "evento_objetivo": "Y = 1 si la unidad cumple los criterios de consistencia del escenario.",
+      "valores": {
+        "j1": 0.6594475603735515,
+        "j2": 0.7290879223493065,
+        "j3": 0.5719961329315186,
+        "j4": 0.7037042379997707,
+        "j5": 0.7569444774246672
+      },
+      "nombres_juez": {
+        "j1": "J1 · Identificación del contenido",
+        "j2": "J2 · Procedencia y trazabilidad",
+        "j3": "J3 · Relaciones y coherencia",
+        "j4": "J4 · Condiciones normativas",
+        "j5": "J5 · Temporalidad y gobernanza"
+      }
+    },
+    "etapa_2_p_modelo": {
+      "descripcion": "Combinacion convexa de los cinco jueces: p_modelo = suma(w_j * p_j), con w_j >= 0 y suma(w_j) = 1.",
+      "pesos": {
+        "j1": 0.1812401,
+        "j2": 0.0,
+        "j3": 0.0,
+        "j4": 0.43183286,
+        "j5": 0.38692703
+      },
+      "contribuciones": {
+        "j1": 0.1195183417868585,
+        "j2": 0.0,
+        "j3": 0.0,
+        "j4": 0.30388261368956165,
+        "j5": 0.2928822785248285
+      },
+      "suma_pesos": 0.99999999,
+      "tolerancia_suma_pesos": 1e-06,
+      "nota_precision": "Los pesos se publican redondeados a 8 decimales en la tabla de resultados; el JSON canonico los conserva sin redondear.",
+      "p_modelo_calculada": 0.7162832340012486,
+      "p_modelo_publicada": 0.7162832410423012
+    },
+    "etapa_3_p_calibrada": {
+      "descripcion": "Probabilidad calibrada por regresion isotonica PAV, ajustada SOLO con TRAIN. Responde: si el modelo anuncia 0,80, ocurre en ~80 por ciento.",
+      "particion_ajuste": "TRAIN",
+      "n_ajuste": 2301,
+      "n_bloques": 19,
+      "monotono": true,
+      "hash_calibrador": "f7dddc80eded3faba71e61f25156b653a69e3cda81ad4bd7080444c9c4f4ba14",
+      "bloque_aplicado": {
+        "bloque": 0,
+        "corte_inferior": 0.35000559,
+        "corte_superior": 0.71774744,
+        "n": 1685,
+        "n_positivos": 458,
+        "n_negativos": 1227,
+        "frecuencia_observada": 0.27181009,
+        "valor_calibrado": 0.27181009,
+        "probabilidad_media_original": 0.64748654
+      },
+      "p_calibrada": 0.27181008902077153
+    },
+    "etapa_4_p_decision": {
+      "descripcion": "Probabilidad usada por la gobernanza. Un umbral convierte una probabilidad en una ACCION; no es una nueva probabilidad.",
+      "regla": "p_decision = p_calibrada",
+      "umbral": 0.44763344,
+      "umbral_origen": "TRAIN",
+      "criterio_umbral": "balanced_accuracy",
+      "banda_indiferencia": [
+        0.38306,
+        0.512206
+      ],
+      "decision": "NO_CONSISTENTE",
+      "decision_hitl": "DEVOLVER_PARA_AJUSTE",
+      "requiere_hitl": "False"
+    }
+  },
+  "referencia_comparacion": {
+    "y_ref_synthetic": 0.0,
+    "y_ref_categoria": "NO_CONSISTENTE",
+    "origen": "Estados latentes del escenario sintetico. NO proviene de ningun juez ni del algoritmo.",
+    "es_referencia_humana_real": false,
+    "coincide_con_la_decision": true
+  },
+  "metricas_globales_test": {
+    "n_evaluables": 764,
+    "auc_roc": 0.7940855164735762,
+    "balanced_accuracy": 0.4966878892252027,
+    "macro_f1": 0.30550581585413444,
+    "advertencia": "Un acierto individual no es evidencia de validez del sistema."
+  },
+  "verificaciones": {
+    "p_modelo_calculada_coincide_con_publicada": true,
+    "suma_de_pesos_es_uno": true,
+    "todas_las_probabilidades_en_rango": true,
+    "bloque_isotonico_identificado": true,
+    "p_calibrada_coincide_con_frecuencia_del_bloque": true,
+    "evidencia_posterior_excluida": true
+  },
+  "todas_las_verificaciones_pasan": true
+}
