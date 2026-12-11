@@ -1,0 +1,133 @@
+{
+  "identificador": "R06_SIMULADOR_DECISIONES_HUMANAS",
+  "version": "R06-SIM-1.0.0",
+  "periodo_declarado": ["2026-1S", "2026-1E"],
+  "naturaleza": {
+    "etiqueta": "Y_REF_SIMULADA",
+    "es_simulacion": true,
+    "advertencia": "Las decisiones que produce este simulador son SIMULADAS. No son decisiones de funcionarios reales, no se recuperaron de ningún sistema y no constituyen validación humana ni institucional.",
+    "implica_validacion_humana": false,
+    "implica_validacion_institucional": false
+  },
+  "trayectoria": [
+    "COORDINADOR_ACADEMICO",
+    "SECRETARIA_ACADEMICA",
+    "REGISTRO_Y_CONTROL",
+    "AUTORIDAD_COMPETENTE"
+  ],
+  "elemento_no_decisor": "RESPUESTA_OBSERVABLE_ESTUDIANTES",
+  "semillas": {
+    "principal": 20260101,
+    "sensibilidad": [20260101, 20260202, 20260303]
+  },
+  "pesos_ponderacion_final": {
+    "COORDINADOR_ACADEMICO": 0.15,
+    "SECRETARIA_ACADEMICA": 0.25,
+    "REGISTRO_Y_CONTROL": 0.25,
+    "AUTORIDAD_COMPETENTE": 0.35,
+    "fundamento": "PARAMETRICA — parámetros declarados del experimento, no tasas históricas observadas.",
+    "suma_verificada": 1.0
+  },
+  "categorias_decision": [
+    "APROBAR",
+    "APROBAR_CON_OBSERVACIONES",
+    "DEVOLVER_PARA_AJUSTE",
+    "MANTENER_PENDIENTE",
+    "RECHAZAR",
+    "INDETERMINADO_POR_FALTA_DE_EVIDENCIA"
+  ],
+  "roles": {
+    "COORDINADOR_ACADEMICO": {
+      "responsabilidad": "Proponer la asignatura, definir el grupo, proponer profesor, horario y aula, y revisar la consistencia de la oferta.",
+      "evidencias_consultables": ["creditos", "n_docentes", "nombre_area", "tiene_horario", "tiene_aula", "n_filas"],
+      "decisiones_posibles": ["APROBAR", "APROBAR_CON_OBSERVACIONES"],
+      "escala_a": "SECRETARIA_ACADEMICA",
+      "reglas": [
+        {"regla_id": "SIM-CO-001", "nombre": "Propuesta sin docente declarado", "fundamento": "OBSERVADA", "parametros": {"p_observacion": 0.72}},
+        {"regla_id": "SIM-CO-002", "nombre": "Estructura académica completa", "fundamento": "OBSERVADA", "parametros": {"p_limpia": 0.88}},
+        {"regla_id": "SIM-CO-003", "nombre": "Créditos iguales a cero", "fundamento": "DOCUMENTADA", "parametros": {"p_devolucion": 0.55}},
+        {"regla_id": "SIM-CO-004", "nombre": "Multiplicidad docente", "fundamento": "OBSERVADA", "parametros": {"p_observacion": 0.65}},
+        {"regla_id": "SIM-CO-005", "nombre": "Sin horario ni aula declarados", "fundamento": "OBSERVADA", "parametros": {"p_observacion": 0.70}}
+      ]
+    },
+    "SECRETARIA_ACADEMICA": {
+      "responsabilidad": "Verificar la correspondencia con el plan de estudios, revisar créditos y estructura académica, comprobar coherencia y recomendar aprobación o devolución.",
+      "evidencias_consultables": ["creditos", "nombre_area", "nivel_unidad", "nivel_mixto", "n_docentes", "inscritos"],
+      "decisiones_posibles": ["APROBAR", "APROBAR_CON_OBSERVACIONES", "MANTENER_PENDIENTE", "DEVOLVER_PARA_AJUSTE"],
+      "condiciones_de_devolucion": ["Nivel académico mixto entre filas de la unidad"],
+      "reglas": [
+        {"regla_id": "SIM-SA-001", "nombre": "Correspondencia con el plan de estudios", "fundamento": "DOCUMENTADA", "parametros": {"p_favorable": 0.86}},
+        {"regla_id": "SIM-SA-002", "nombre": "Nivel académico no sostenido por la evidencia", "fundamento": "OBSERVADA", "parametros": {"p_aclaracion": 0.42}},
+        {"regla_id": "SIM-SA-003", "nombre": "Nivel académico mixto entre filas", "fundamento": "OBSERVADA", "parametros": {"p_devolucion": 0.90}},
+        {"regla_id": "SIM-SA-004", "nombre": "Estructura de créditos coherente", "fundamento": "DOCUMENTADA", "parametros": {"p_favorable": 0.90}},
+        {"regla_id": "SIM-SA-005", "nombre": "Créditos en cero con nivel identificado", "fundamento": "DOCUMENTADA", "parametros": {"p_favorable": 0.48}},
+        {"regla_id": "SIM-SA-006", "nombre": "Créditos no informados por la fuente", "fundamento": "OBSERVADA", "parametros": {"p_favorable": 0.45}}
+      ]
+    },
+    "REGISTRO_Y_CONTROL": {
+      "responsabilidad": "Verificar la consistencia de los registros, contrastar capacidad e inscritos, identificar inconsistencias administrativas y registrar observaciones.",
+      "evidencias_consultables": ["inscritos", "capacidad", "sobrecupo", "nivel_unidad", "n_filas", "activo"],
+      "decisiones_posibles": ["APROBAR", "APROBAR_CON_OBSERVACIONES", "MANTENER_PENDIENTE", "DEVOLVER_PARA_AJUSTE"],
+      "condiciones_de_devolucion": ["Inscritos superan la capacidad declarada dentro de una fila"],
+      "reglas": [
+        {"regla_id": "SIM-RC-001", "nombre": "Inscritos por encima de la capacidad", "fundamento": "OBSERVADA", "parametros": {"p_observacion": 0.95, "p_devolucion": 0.80}},
+        {"regla_id": "SIM-RC-002", "nombre": "Consistencia de los registros publicados", "fundamento": "DOCUMENTADA", "parametros": {"p_favorable": 0.84}},
+        {"regla_id": "SIM-RC-003", "nombre": "Inscritos ausentes en posgrado", "fundamento": "DOCUMENTADA", "parametros": {"p_favorable": 0.78}},
+        {"regla_id": "SIM-RC-004", "nombre": "Sin inscritos declarados en pregrado", "fundamento": "PARAMETRICA", "parametros": {"p_observacion": 0.55}}
+      ]
+    },
+    "AUTORIDAD_COMPETENTE": {
+      "responsabilidad": "Aprobar, aprobar con observaciones, devolver para ajuste, mantener pendiente o rechazar cuando exista evidencia suficiente.",
+      "evidencias_consultables": ["recomendaciones_previas", "sobrecupo", "evidencia_suficiente", "nivel_unidad", "contradicciones"],
+      "decisiones_posibles": ["APROBAR", "APROBAR_CON_OBSERVACIONES", "DEVOLVER_PARA_AJUSTE", "MANTENER_PENDIENTE", "RECHAZAR", "INDETERMINADO_POR_FALTA_DE_EVIDENCIA"],
+      "regla_de_diseno": "La autoridad NO aprueba automáticamente porque los demás roles hayan recomendado aprobar. Ejerce criterio propio y puede apartarse de una recomendación mayoritaria.",
+      "reglas": [
+        {"regla_id": "SIM-AU-001", "nombre": "Dos recomendaciones favorables concordantes", "fundamento": "DOCUMENTADA", "parametros": {"p_aprobar": 0.90, "p_observaciones": 0.08}},
+        {"regla_id": "SIM-AU-002", "nombre": "Recomendaciones favorables con observaciones", "fundamento": "DOCUMENTADA", "parametros": {"p_observaciones": 0.62, "p_devolucion": 0.24}},
+        {"regla_id": "SIM-AU-003", "nombre": "Inconsistencia administrativa verificable", "fundamento": "OBSERVADA", "parametros": {"p_devolucion": 0.78, "p_rechazo": 0.10}},
+        {"regla_id": "SIM-AU-004", "nombre": "Recomendación de devolución de un rol previo", "fundamento": "DOCUMENTADA", "parametros": {"p_devolucion": 0.58, "p_pendiente": 0.30}},
+        {"regla_id": "SIM-AU-005", "nombre": "Expediente sin evidencia suficiente", "fundamento": "PARAMETRICA", "parametros": {"p_pendiente": 0.70}},
+        {"regla_id": "SIM-AU-006", "nombre": "Desacuerdo entre roles previos", "fundamento": "PARAMETRICA", "parametros": {"p_aprobar": 0.48, "p_observaciones": 0.24, "p_devolucion": 0.18, "p_pendiente": 0.10}}
+      ]
+    }
+  },
+  "reglas_de_adjudicacion": [
+    {"id": "ADJ-01", "condicion": "La autoridad devolvió o rechazó", "resultado": "Esa decisión"},
+    {"id": "ADJ-02", "condicion": "La autoridad mantuvo pendiente", "resultado": "MANTENER_PENDIENTE"},
+    {"id": "ADJ-03", "condicion": "La autoridad quedó indeterminada", "resultado": "INDETERMINADO_POR_FALTA_DE_EVIDENCIA"},
+    {"id": "ADJ-04", "condicion": "La autoridad aprobó con observaciones", "resultado": "APROBAR_CON_OBSERVACIONES"},
+    {"id": "ADJ-05", "condicion": "La autoridad aprobó pero DOS roles técnicos devolvieron o mantuvieron pendiente", "resultado": "APROBAR_CON_OBSERVACIONES (se degrada)"},
+    {"id": "ADJ-06", "condicion": "La autoridad aprobó sin contradicción técnica unánime", "resultado": "APROBAR"}
+  ],
+  "referencia_binaria": {
+    "regla": "Y_ref_simulada = 1 si la decisión final es APROBAR o APROBAR_CON_OBSERVACIONES; 0 en caso contrario.",
+    "positivas": ["APROBAR", "APROBAR_CON_OBSERVACIONES"],
+    "negativas": ["DEVOLVER_PARA_AJUSTE", "MANTENER_PENDIENTE", "RECHAZAR", "INDETERMINADO_POR_FALTA_DE_EVIDENCIA"],
+    "conserva_categorias_originales": true,
+    "prohibicion": "No se usan las predicciones de los jueces para construir la etiqueta."
+  },
+  "etapas_institucionalizacion": [
+    "01_PROPUESTA_COORDINADOR",
+    "02_VERIFICACION_SECRETARIA",
+    "03_CONSISTENCIA_REGISTRO",
+    "04_DECISION_AUTORIDAD",
+    "05_APROBADA_PARA_PUBLICACION",
+    "06_APROBADA_CON_OBSERVACIONES",
+    "07_DEVUELTA_PARA_AJUSTE",
+    "08_PENDIENTE_DE_DECISION",
+    "09_RECHAZADA",
+    "10_INDETERMINADA_POR_EVIDENCIA"
+  ],
+  "contrato_de_trazabilidad": [
+    "id_unidad", "periodo", "id_asignatura", "grupo", "rol_simulado",
+    "evidencias_consultadas", "reglas_aplicadas", "decision",
+    "probabilidad_decision", "justificacion", "incertidumbre", "semilla",
+    "version_simulador", "es_simulacion"
+  ],
+  "garantia_estructural": "El simulador lanza excepción si un rol produce una decisión sin reglas aplicadas: una decisión sin regla es una decisión sin justificación auditable.",
+  "limitacion_critica_declarada": {
+    "id": "R06-A12-06",
+    "descripcion": "Y_ref_simulada resultó ser función determinista de la decisión de la AUTORIDAD_COMPETENTE en 240/240 unidades de ambos periodos. Como H-SIM la pondera y H+A la sustituye, la comparación de flujos queda predeterminada por construcción.",
+    "fuente": "08_AUDITORIA/AUDITORIA_ADVERSARIAL_R06.md"
+  }
+}

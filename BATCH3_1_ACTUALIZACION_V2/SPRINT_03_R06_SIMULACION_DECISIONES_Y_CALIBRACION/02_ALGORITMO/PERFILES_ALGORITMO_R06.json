@@ -1,0 +1,141 @@
+{
+  "identificador": "R06_ALGORITMO_GENERAL",
+  "perfil_especializado": "R06_OFERTA_ACADEMICA",
+  "version": "R06-1.0.0",
+  "version_mejorada": "R06A-1.1.0",
+  "advertencia_de_alcance": "El núcleo no contiene reglas de asignaturas, docentes, grupos, periodos ni facultades. Que se ejecute sin el perfil académico demuestra GENERALIDAD ESTRUCTURAL Y FUNCIONAL, no generalización empírica entre dominios: eso exigiría datos reales de un segundo dominio autorizado.",
+
+  "separacion_de_niveles": {
+    "nucleo_general": {
+      "ubicacion": "engines/simulation/",
+      "modulos": [
+        {"modulo": "contratos.py", "responsabilidad": "Constantes, categorías, etapas, EvidenciaSimulada, DecisionSimulada, TrayectoriaUnidad, referencia_binaria, validar_trazabilidad"},
+        {"modulo": "roles.py", "responsabilidad": "Reglas de los cuatro roles decisores"},
+        {"modulo": "adjudicacion.py", "responsabilidad": "PESOS_ROLES, ponderar_probabilidades, detectar_desacuerdos, adjudicar, construir_referencia"},
+        {"modulo": "simulador.py", "responsabilidad": "SimuladorDecisionesHumanas, ContextoUnidad, sensibilidad, no circularidad"},
+        {"modulo": "jueces.py", "responsabilidad": "Cinco jueces, PESOS_JUECES, combinacion_ponderada, ejecutar_jueces"},
+        {"modulo": "particiones.py", "responsabilidad": "Muestreo estratificado, particiones, verificación de no fuga"}
+      ],
+      "dependencias_permitidas": ["numpy", "módulos propios del núcleo"],
+      "dependencias_prohibidas": ["app.*", "domain.*", "openpyxl"],
+      "prohibicion": "No puede contener reglas codificadas para asignaturas, docentes, grupos, periodos, oferta académica ni facultades."
+    },
+    "perfil_de_dominio": {
+      "ubicacion": "app/services/",
+      "modulos": [
+        {"modulo": "r06_adaptador_oferta.py", "responsabilidad": "Convierte unidades reales en contextos con evidencias clasificadas por temporalidad; documenta la correspondencia de columnas"},
+        {"modulo": "r06_calibracion.py", "responsabilidad": "PAV regularizado, acotación de Laplace, selección de n_min_bloque, cálculo paso a paso, línea base constante"},
+        {"modulo": "r06_bootstrap.py", "responsabilidad": "Bootstrap agrupado por unidad y comparación pareada"},
+        {"modulo": "r06_ejecutor.py", "responsabilidad": "Los diez pasos del experimento"},
+        {"modulo": "r06_flujos.py", "responsabilidad": "Comparación de flujos y exportación por unidad"},
+        {"modulo": "r06_exportacion.py", "responsabilidad": "Excel con etapa alcanzada y probabilidades por agente"}
+      ]
+    }
+  },
+
+  "perfil_r06_oferta_academica": {
+    "unidad_de_analisis": "(Periodo, Id. Asignatura, Grupo)",
+    "universo": {"2026-1S": 4274, "2026-1E": 2123},
+    "evidencias_academicas": {
+      "PREVIA": ["creditos", "n_docentes", "nombre_area", "n_filas", "tiene_horario", "tiene_aula", "capacidad", "activo"],
+      "POSTERIOR": ["inscritos", "ocupacion"],
+      "INFERIDA": ["nivel_unidad", "nivel_mixto", "sobrecupo", "evidencia_suficiente", "contradicciones", "densidad_actividades", "creditos_relativos", "cobertura_docente", "diversidad_temporal", "completitud_campos", "mediana_creditos_periodo"],
+      "AUSENTE": "Se declara como AUSENTE. Nunca se completa con cero."
+    },
+    "reglas_de_oferta": {
+      "ubicacion": "app/services/r05_ejecutor.py::construir_reglas",
+      "nota": "R06 reutiliza las reglas del perfil de R05 sin modificarlas."
+    },
+    "componentes": [
+      "Adaptador de oferta académica",
+      "Unidad asignatura-grupo-periodo",
+      "Evidencias académicas con clasificación temporal",
+      "Reglas de oferta declaradas y versionadas",
+      "Simulador de roles institucionales",
+      "Cinco jueces artificiales",
+      "Motor de discernimiento y reglas",
+      "Calibrador PAV con regularización y acotación",
+      "Servicio CORP y bootstrap agrupado",
+      "Trazabilidad por unidad y exportación Excel"
+    ]
+  },
+
+  "jueces": {
+    "identificadores": [
+      "J1_IDENTIFICACION_CONTENIDO",
+      "J2_PROCEDENCIA",
+      "J3_RELACIONES",
+      "J4_CONDICIONES_INSTITUCIONALES",
+      "J5_USO_REAL_Y_AUTORIDAD"
+    ],
+    "pesos": {
+      "J1_IDENTIFICACION_CONTENIDO": 0.20,
+      "J2_PROCEDENCIA": 0.15,
+      "J3_RELACIONES": 0.20,
+      "J4_CONDICIONES_INSTITUCIONALES": 0.25,
+      "J5_USO_REAL_Y_AUTORIDAD": 0.20,
+      "suma_verificada": 1.0,
+      "fundamento": "PARAMETRICA — ponderación declarada del experimento"
+    },
+    "evidencia_continua": {
+      "justificacion": "Corrección del defecto medido: los indicadores binarios eran casi constantes (area_presente 100 %, creditos_presentes 100 %, capacidad_presente 100 %, tiene_aula 100 % falso, sobrecupo 100 % falso) y tres de los cinco jueces producían sólo 2 valores distintos.",
+      "componentes": ["ocupacion", "densidad_actividades", "creditos_relativos", "completitud_campos", "cobertura_docente", "diversidad_temporal"],
+      "resultado": "Los jueces pasaron a producir entre 22 y 72 valores distintos."
+    },
+    "cegamiento": "Los jueces se ejecutan ANTES de conocer Y_ref_simulada. La función de juicio recibe únicamente evidencias y no tiene parámetro por el que la referencia pueda entrar.",
+    "atenuacion_por_cobertura": "Corrección del defecto R06-D08: la señal se atenúa por la cobertura de evidencia, de modo que una unidad con poca evidencia tienda a la incertidumbre. Sin esta corrección, la ausencia declarada producía una probabilidad superior al uso observado."
+  },
+
+  "cadena_probabilistica": {
+    "etapas": ["p_raw", "p_modelo", "p_calibrada", "p_decision"],
+    "prohibicion": "Ninguna etapa sobrescribe a otra. Cada una se publica con su procedencia."
+  },
+
+  "calibracion": {
+    "particion_ajuste": "TRAIN",
+    "particiones_prohibidas": ["TEST", "TEST_CIEGO"],
+    "monotonia": "NO_DECRECIENTE_OBLIGATORIA",
+    "regularizacion": {
+      "n_min_bloque": "Seleccionado exclusivamente con TRAIN+VALIDATION",
+      "criterio": "Minimiza Brier en VALIDATION; ante empate, ECE; ante nuevo empate, menor intervención",
+      "candidatos": [0, 2, 3, 5, 8, 12],
+      "tope_de_iteraciones": "Acotado para que la fusión no pueda degradar el calibrador",
+      "niveles_minimos_protegidos": 2,
+      "hallazgo_declarado": "En ambos periodos se seleccionó n_min_bloque = 0 y las fusiones fueron 0: la regularización de bloques NO actuó en esta muestra."
+    },
+    "acotacion_laplace": {
+      "formula": "(k+1)/(n+2)",
+      "justificacion": "Una probabilidad de 0 o 1 afirma certeza absoluta que ninguna evidencia finita sostiene, y su tratamiento numérico produce errores extremos fuera de muestra.",
+      "efecto_medido": "Log Loss de J5: 3,1769 -> 0,5809 (2026-1S). En 2026-1E, PAV puro 1,7817 frente a regularizado 0,3677."
+    },
+    "clasificacion_de_degeneracion": {
+      "COLAPSO": "Un único nivel o menos bloques que el mínimo. El calibrador no aporta nada: debe sustituirse por la señal cruda.",
+      "RANGO_ESTRECHO": "El calibrador cubre un rango estrecho pero calibra correctamente dentro de él. NO es un defecto del calibrador: refleja que la señal apenas separa las unidades.",
+      "resultado_en_r06": "Ambos periodos reportan RANGO_ESTRECTO con rango 0,076, y aun así el ECE del combinado baja de 0,1872 a 0,0102 en 2026-1S."
+    }
+  },
+
+  "limitaciones_declaradas": [
+    {"id": "R06-A12-06", "descripcion": "La referencia es función determinista de la autoridad: la comparación de flujos no es interpretable."},
+    {"id": "R06-A04-07", "descripcion": "Un calibrador degenerado se publicó como azar en lugar de colapso."},
+    {"id": "R06-A06-01", "descripcion": "El AUC varió tras una transformación monótona, lo que es imposible: la escalera introduce empates."},
+    {"id": "R06-A11-04", "descripcion": "La regularización por tamaño de bloque nunca actuó."},
+    {"id": "R06-A03-07", "descripcion": "TEST se consumió en la decisión de promoción de R06A."},
+    {"id": "R06-A04-05", "descripcion": "El algoritmo no supera la línea base constante en calibración."}
+  ],
+
+  "estados_declarados": [
+    "SIMULACION_EJECUTADA",
+    "EVALUACION_ESTADISTICA_EJECUTADA",
+    "VALIDACION_HUMANA_REAL_PENDIENTE",
+    "VALIDACION_INSTITUCIONAL_PENDIENTE"
+  ],
+
+  "declaraciones_prohibidas": [
+    "VALIDACION_HUMANA_REAL",
+    "VALIDACION_INSTITUCIONAL_REAL",
+    "INSTITUCIONALIZADO_VERIFICADO",
+    "GENERALIZACION_EMPIRICA_ENTRE_DOMINIOS",
+    "SUPERIORIDAD_DE_UN_FLUJO"
+  ]
+}
