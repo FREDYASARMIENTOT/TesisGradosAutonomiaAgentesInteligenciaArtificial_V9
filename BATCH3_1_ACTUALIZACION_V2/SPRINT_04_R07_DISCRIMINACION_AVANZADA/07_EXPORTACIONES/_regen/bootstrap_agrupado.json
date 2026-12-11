@@ -1,0 +1,90 @@
+{
+  "2026-1S": {
+    "particion_huella": "ac1100ecf2219f93f3edd312920dfa8efedfcbff591abf4635cc516e7b80ae19",
+    "huella_coincide_con_json": true,
+    "estrategia": "E1_MEJOR_JUEZ_INDIVIDUAL",
+    "n_desarrollo": 80,
+    "n_test": 20,
+    "bootstrap": {
+      "filas": {
+        "metodo_remuestreo": "filas",
+        "metodo_ic": "percentil",
+        "n_replicas_solicitadas": 1000,
+        "n_replicas_validas": 1000,
+        "semilla": 20260707,
+        "confianza": 0.95,
+        "estimacion_puntual": 1.0,
+        "error_estandar": 0.0,
+        "intervalo": [
+          1.0,
+          1.0
+        ],
+        "advertencia_pseudorreplicacion": "Intervalos calculados por bootstrap de filas. Si existen grupos relacionados (asignatura, docente, institución), esta estimación es demasiado optimista y debe recalcularse por grupos."
+      },
+      "grupos": {
+        "metodo_remuestreo": "grupos",
+        "metodo_ic": "percentil",
+        "n_replicas_solicitadas": 1000,
+        "n_replicas_validas": 1000,
+        "semilla": 20260707,
+        "confianza": 0.95,
+        "estimacion_puntual": 1.0,
+        "error_estandar": 0.0,
+        "intervalo": [
+          1.0,
+          1.0
+        ],
+        "advertencia_pseudorreplicacion": "Intervalos calculados por bootstrap de grupos completos (73 grupos). No se remuestrearon filas."
+      },
+      "ancho_filas": 0.0,
+      "ancho_grupos": 0.0,
+      "n_grupos": 73,
+      "n_unidades_desarrollo": 80,
+      "grupos_con_mas_de_una_unidad": 6
+    }
+  },
+  "2026-1E": {
+    "particion_huella": "25c5a5334f8b79dc52c6d7eec7461775801d5d8cf70a9106e8b08253bbae721e",
+    "huella_coincide_con_json": true,
+    "estrategia": "E1_MEJOR_JUEZ_INDIVIDUAL",
+    "n_desarrollo": 80,
+    "n_test": 20,
+    "bootstrap": {
+      "filas": {
+        "metodo_remuestreo": "filas",
+        "metodo_ic": "percentil",
+        "n_replicas_solicitadas": 1000,
+        "n_replicas_validas": 1000,
+        "semilla": 20260707,
+        "confianza": 0.95,
+        "estimacion_puntual": 0.981735480181161,
+        "error_estandar": 0.018535609918798972,
+        "intervalo": [
+          0.9384765625,
+          1.0
+        ],
+        "advertencia_pseudorreplicacion": "Intervalos calculados por bootstrap de filas. Si existen grupos relacionados (asignatura, docente, institución), esta estimación es demasiado optimista y debe recalcularse por grupos."
+      },
+      "grupos": {
+        "metodo_remuestreo": "grupos",
+        "metodo_ic": "percentil",
+        "n_replicas_solicitadas": 1000,
+        "n_replicas_validas": 1000,
+        "semilla": 20260707,
+        "confianza": 0.95,
+        "estimacion_puntual": 0.9815157015452894,
+        "error_estandar": 0.018828715523248166,
+        "intervalo": [
+          0.9381042184765589,
+          1.0
+        ],
+        "advertencia_pseudorreplicacion": "Intervalos calculados por bootstrap de grupos completos (80 grupos). No se remuestrearon filas."
+      },
+      "ancho_filas": 0.061523,
+      "ancho_grupos": 0.061896,
+      "n_grupos": 80,
+      "n_unidades_desarrollo": 80,
+      "grupos_con_mas_de_una_unidad": 0
+    }
+  }
+}

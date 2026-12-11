@@ -1,0 +1,502 @@
+{
+  "2026-1S": [
+    {
+      "cifra": "n_unidades",
+      "valor_en_informe": "100",
+      "valor_en_json": 100,
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_01_UNIDAD_ANALITICA.n_unidades"
+    },
+    {
+      "cifra": "Referencia positivos/negativos",
+      "valor_en_informe": "58 / 42",
+      "valor_en_json": "58 / 42",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_04_REFERENCIA.n_positivos|n_negativos"
+    },
+    {
+      "cifra": "Coincidencia con autoridad",
+      "valor_en_informe": "0,42",
+      "valor_en_json": "0.42",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_04_REFERENCIA.coincidencia_con_decision_autoridad.tasa"
+    },
+    {
+      "cifra": "Indeterminados",
+      "valor_en_informe": "0",
+      "valor_en_json": 0,
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_04_REFERENCIA.n_indeterminados"
+    },
+    {
+      "cifra": "AUC desarrollo (estrategia seleccionada)",
+      "valor_en_informe": "1,000",
+      "valor_en_json": "1.0",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08.evaluacion.tabla_desarrollo.resultados.E1_MEJOR_JUEZ_INDIVIDUAL.discriminacion.auc_roc"
+    },
+    {
+      "cifra": "Brier desarrollo",
+      "valor_en_informe": "0,0893",
+      "valor_en_json": "0.089316",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08...E1_MEJOR_JUEZ_INDIVIDUAL.calibracion.brier"
+    },
+    {
+      "cifra": "ECE desarrollo",
+      "valor_en_informe": "0,2297",
+      "valor_en_json": "0.229662",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08...E1_MEJOR_JUEZ_INDIVIDUAL.calibracion.ece"
+    },
+    {
+      "cifra": "CV anidada (auc_medio)",
+      "valor_en_informe": "0,971",
+      "valor_en_json": "0.971429",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_07_DISCRIMINADOR.validacion_cruzada_anidada.auc_medio"
+    },
+    {
+      "cifra": "AUC en TEST (ciego)",
+      "valor_en_informe": "1,000",
+      "valor_en_json": "1.0",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08.evaluacion.tabla_test.resultados[*].discriminacion.auc_roc"
+    },
+    {
+      "cifra": "Brier en TEST",
+      "valor_en_informe": "0,0599",
+      "valor_en_json": "0.059934",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08.evaluacion.tabla_test.resultados[*].calibracion.brier"
+    },
+    {
+      "cifra": "Bootstrap: metodo_remuestreo",
+      "valor_en_informe": "bootstrap POR FILAS (informe cientifico §9.6; RESULTADO §1.10)",
+      "valor_en_json": "filas",
+      "veredicto": "COINCIDE",
+      "accion": "El informe acierta al declarar 'por filas'. Se CONSERVA la etiqueta del JSON.",
+      "evidencia_json": "PASO_09_INCERTIDUMBRE.bootstrap_auc_desarrollo.metodo_remuestreo"
+    },
+    {
+      "cifra": "Bootstrap: unidad_remuestreo declarada",
+      "valor_en_informe": "no declarada en los informes",
+      "valor_en_json": "unidad analitica (no fila)",
+      "veredicto": "DISCREPANCIA_INTERNA_DEL_JSON",
+      "accion": "El propio JSON se contradice: metodo_remuestreo='filas' frente a unidad_remuestreo='unidad analitica (no fila)'. Gana metodo_remuestreo, que es lo que el MOTOR ejecuto realmente (bootstrap_metrica sin 'grupos'). La etiqueta 'unidad analitica (no fila)' es un rotulo incorrecto del ejecutor.",
+      "evidencia_json": "PASO_09_INCERTIDUMBRE.unidad_remuestreo vs metodo_remuestreo"
+    },
+    {
+      "cifra": "Bootstrap: replicas",
+      "valor_en_informe": "300 replicas (RESULTADO ambos periodos) · 1000 no aparece",
+      "valor_en_json": "1000 solicitadas / 1000 validas",
+      "veredicto": "DISCREPANCIA",
+      "accion": "La corrida regenerada con --n-bootstrap 1000 produce 1000 replicas. El 300 del RESULTADO corresponde a la corrida ANTERIOR (n-bootstrap 300, segun MANIFIESTO_DATASET_R07.json). Se registra y se publica la cifra del JSON vigente: 1000.",
+      "evidencia_json": "PASO_09_INCERTIDUMBRE.bootstrap_auc_desarrollo.n_replicas_solicitadas"
+    },
+    {
+      "cifra": "Bootstrap: IC95 del AUC",
+      "valor_en_informe": "1S [1,000; 1,000] EE 0,000 · 1E [0,940; 1,000] EE 0,018",
+      "valor_en_json": "[1.0, 1.0] EE=0.0",
+      "veredicto": "COINCIDE",
+      "accion": "Coincide con lo publicado tras redondear. Se publica ademas el IC agrupado.",
+      "evidencia_json": "PASO_09_INCERTIDUMBRE.bootstrap_auc_desarrollo.intervalo"
+    },
+    {
+      "cifra": "Bootstrap agrupado por asignatura",
+      "valor_en_informe": "NO DECLARADO en ningun informe ni en el JSON",
+      "valor_en_json": "CALCULADO en esta reconciliacion (ver bootstrap_agrupado.json)",
+      "veredicto": "AGREGADO_POR_RECONCILIACION",
+      "accion": "El JSON no lo contenia. La sonda demuestra que id_asignatura SI existe (90 grupos en 1S, 98 en 1E), de modo que el bootstrap por filas era evitable. Se calcula y se conserva. La identidad del DOCENTE no existe en la fuente: la agrupacion por docente queda NO VERIFICABLE.",
+      "evidencia_json": "sonda_agrupamiento.py + bootstrap_agrupado_r07.py"
+    },
+    {
+      "cifra": "Permutaciones efectivamente ejecutadas",
+      "valor_en_informe": "100 (INFORME_CIENTIFICO §5 '100 permutaciones'; RESOLUCION A-04) frente a 30 (RESULTADO_R07 §2 '30 permutaciones')",
+      "valor_en_json": 100,
+      "veredicto": "DISCREPANCIA",
+      "accion": "El JSON vigente (regenerado con --n-permutaciones 100) ejecuto 100. El '30' del RESULTADO proviene de la corrida anterior con --n-permutaciones 30. Gana el JSON: 100 permutaciones por periodo.",
+      "evidencia_json": "escenario_b.prueba_permutacion.n_permutaciones"
+    },
+    {
+      "cifra": "Permutacion: AUC medio",
+      "valor_en_informe": "0,480 (RESULTADO, corrida de 30) frente a 0,4969 (INFORME_CIENTIFICO, 100)",
+      "valor_en_json": "0.496857",
+      "veredicto": "DISCREPANCIA",
+      "accion": "Gana el JSON: 0,496857 con 100 permutaciones. La cifra 0,480 del RESULTADO pertenece a la corrida de 30 permutaciones y queda OBSOLETA.",
+      "evidencia_json": "escenario_b.prueba_permutacion.auc_medio"
+    },
+    {
+      "cifra": "Permutacion: desviacion de azar",
+      "valor_en_informe": "0,020 (RESULTADO) · 0,003 (INFORME_CIENTIFICO)",
+      "valor_en_json": "0.003143",
+      "veredicto": "DISCREPANCIA",
+      "accion": "Gana el JSON: 0,003143 (<= tolerancia 0,05). La cifra 0,020 es de la corrida de 30 permutaciones.",
+      "evidencia_json": "escenario_b.prueba_permutacion.desviacion_de_azar"
+    },
+    {
+      "cifra": "Permutacion: veredicto",
+      "valor_en_informe": "PASA",
+      "valor_en_json": "PASA",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "escenario_b.prueba_permutacion.veredicto"
+    },
+    {
+      "cifra": "Benchmark AUC ruido_0.05",
+      "valor_en_informe": "0,998",
+      "valor_en_json": "0.998578",
+      "veredicto": "DISCREPANCIA",
+      "accion": "Gana el JSON: 0.998578. El informe redondea 0,998 de forma incorrecta (el valor real es 0.998578, que redondea a 0.999). Se CORRIGE a favor del JSON.",
+      "evidencia_json": "escenario_b.resultados_por_ruido.ruido_0.05.auc_validacion_cruzada"
+    },
+    {
+      "cifra": "Benchmark AUC ruido_0.15",
+      "valor_en_informe": "0,990",
+      "valor_en_json": "0.986011",
+      "veredicto": "DISCREPANCIA",
+      "accion": "Gana el JSON: 0.986011. El informe redondea 0,990 de forma incorrecta (el valor real es 0.986011, que redondea a 0.986). Se CORRIGE a favor del JSON.",
+      "evidencia_json": "escenario_b.resultados_por_ruido.ruido_0.15.auc_validacion_cruzada"
+    },
+    {
+      "cifra": "Benchmark AUC ruido_0.30",
+      "valor_en_informe": "0,971",
+      "valor_en_json": "0.965868",
+      "veredicto": "DISCREPANCIA",
+      "accion": "Gana el JSON: 0.965868. El informe redondea 0,971 de forma incorrecta (el valor real es 0.965868, que redondea a 0.966). Se CORRIGE a favor del JSON.",
+      "evidencia_json": "escenario_b.resultados_por_ruido.ruido_0.30.auc_validacion_cruzada"
+    },
+    {
+      "cifra": "Gobernanza HITL",
+      "valor_en_informe": "1S 44/47/9 · 1E 16/70/14",
+      "valor_en_json": "{'APOYAR_PUBLICACION': 44, 'DEVOLVER_PARA_AJUSTE': 47, 'REQUIERE_REVISION_HUMANA': 9}",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_10_ITERACION_Y_GOBERNANZA.gobernanza.distribucion_estados"
+    },
+    {
+      "cifra": "Acta del ciego: consumido",
+      "valor_en_informe": "una sola vez",
+      "valor_en_json": "consumido=True n_evaluaciones=1",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08_EVALUACION.acta_ciego.consumido"
+    },
+    {
+      "cifra": "Acta del ciego: huella",
+      "valor_en_informe": "daf40298935e2d3a",
+      "valor_en_json": "daf40298935e2d3a",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08_EVALUACION.acta_ciego.huella"
+    },
+    {
+      "cifra": "Acta del ciego: hash del modelo",
+      "valor_en_informe": "f7fe02380e4175f6…",
+      "valor_en_json": "f7fe02380e4175f6…",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08_EVALUACION.acta_ciego.hash_modelo_evaluado"
+    },
+    {
+      "cifra": "Hash hash_fuente",
+      "valor_en_informe": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+      "valor_en_json": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "manifiesto.hash_fuente vs JSON"
+    },
+    {
+      "cifra": "Hash hash_dataset_derivado",
+      "valor_en_informe": "3a5a3659649e23c63cb16fb86341fbfbda3794f48d11f37712525131f0c92401",
+      "valor_en_json": "3a5a3659649e23c63cb16fb86341fbfbda3794f48d11f37712525131f0c92401",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "manifiesto.hash_dataset_derivado vs JSON"
+    },
+    {
+      "cifra": "Hash hash_rubrica",
+      "valor_en_informe": "509e869ef69f771b01e9ef675b70ba705cc7d6c3e2593ada2990d104da399130",
+      "valor_en_json": "509e869ef69f771b01e9ef675b70ba705cc7d6c3e2593ada2990d104da399130",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "manifiesto.hash_rubrica vs JSON"
+    },
+    {
+      "cifra": "Hash hash_modelo",
+      "valor_en_informe": "f7fe02380e4175f60c8a836992dcb301ca6ad2f5bf8e539bbcfda3c31e2b57a2",
+      "valor_en_json": "f7fe02380e4175f60c8a836992dcb301ca6ad2f5bf8e539bbcfda3c31e2b57a2",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "manifiesto.hash_modelo vs JSON"
+    },
+    {
+      "cifra": "hash_fuente (coincide con el informe)",
+      "valor_en_informe": "47d76e67…6e1b0",
+      "valor_en_json": "47d76e67…6e1b0",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "seleccion.sha256"
+    }
+  ],
+  "2026-1E": [
+    {
+      "cifra": "n_unidades",
+      "valor_en_informe": "100",
+      "valor_en_json": 100,
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_01_UNIDAD_ANALITICA.n_unidades"
+    },
+    {
+      "cifra": "Referencia positivos/negativos",
+      "valor_en_informe": "38 / 62",
+      "valor_en_json": "38 / 62",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_04_REFERENCIA.n_positivos|n_negativos"
+    },
+    {
+      "cifra": "Coincidencia con autoridad",
+      "valor_en_informe": "0,62",
+      "valor_en_json": "0.62",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_04_REFERENCIA.coincidencia_con_decision_autoridad.tasa"
+    },
+    {
+      "cifra": "Indeterminados",
+      "valor_en_informe": "0",
+      "valor_en_json": 0,
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_04_REFERENCIA.n_indeterminados"
+    },
+    {
+      "cifra": "AUC desarrollo (estrategia seleccionada)",
+      "valor_en_informe": "0,981",
+      "valor_en_json": "0.981333",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08.evaluacion.tabla_desarrollo.resultados.E1_MEJOR_JUEZ_INDIVIDUAL.discriminacion.auc_roc"
+    },
+    {
+      "cifra": "Brier desarrollo",
+      "valor_en_informe": "0,1196",
+      "valor_en_json": "0.11961",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08...E1_MEJOR_JUEZ_INDIVIDUAL.calibracion.brier"
+    },
+    {
+      "cifra": "ECE desarrollo",
+      "valor_en_informe": "0,2669",
+      "valor_en_json": "0.266864",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08...E1_MEJOR_JUEZ_INDIVIDUAL.calibracion.ece"
+    },
+    {
+      "cifra": "CV anidada (auc_medio)",
+      "valor_en_informe": "0,960",
+      "valor_en_json": "0.96",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_07_DISCRIMINADOR.validacion_cruzada_anidada.auc_medio"
+    },
+    {
+      "cifra": "AUC en TEST (ciego)",
+      "valor_en_informe": "1,000",
+      "valor_en_json": "1.0",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08.evaluacion.tabla_test.resultados[*].discriminacion.auc_roc"
+    },
+    {
+      "cifra": "Brier en TEST",
+      "valor_en_informe": "0,1456",
+      "valor_en_json": "0.145646",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08.evaluacion.tabla_test.resultados[*].calibracion.brier"
+    },
+    {
+      "cifra": "Bootstrap: metodo_remuestreo",
+      "valor_en_informe": "bootstrap POR FILAS (informe cientifico §9.6; RESULTADO §1.10)",
+      "valor_en_json": "filas",
+      "veredicto": "COINCIDE",
+      "accion": "El informe acierta al declarar 'por filas'. Se CONSERVA la etiqueta del JSON.",
+      "evidencia_json": "PASO_09_INCERTIDUMBRE.bootstrap_auc_desarrollo.metodo_remuestreo"
+    },
+    {
+      "cifra": "Bootstrap: unidad_remuestreo declarada",
+      "valor_en_informe": "no declarada en los informes",
+      "valor_en_json": "unidad analitica (no fila)",
+      "veredicto": "DISCREPANCIA_INTERNA_DEL_JSON",
+      "accion": "El propio JSON se contradice: metodo_remuestreo='filas' frente a unidad_remuestreo='unidad analitica (no fila)'. Gana metodo_remuestreo, que es lo que el MOTOR ejecuto realmente (bootstrap_metrica sin 'grupos'). La etiqueta 'unidad analitica (no fila)' es un rotulo incorrecto del ejecutor.",
+      "evidencia_json": "PASO_09_INCERTIDUMBRE.unidad_remuestreo vs metodo_remuestreo"
+    },
+    {
+      "cifra": "Bootstrap: replicas",
+      "valor_en_informe": "300 replicas (RESULTADO ambos periodos) · 1000 no aparece",
+      "valor_en_json": "1000 solicitadas / 1000 validas",
+      "veredicto": "DISCREPANCIA",
+      "accion": "La corrida regenerada con --n-bootstrap 1000 produce 1000 replicas. El 300 del RESULTADO corresponde a la corrida ANTERIOR (n-bootstrap 300, segun MANIFIESTO_DATASET_R07.json). Se registra y se publica la cifra del JSON vigente: 1000.",
+      "evidencia_json": "PASO_09_INCERTIDUMBRE.bootstrap_auc_desarrollo.n_replicas_solicitadas"
+    },
+    {
+      "cifra": "Bootstrap: IC95 del AUC",
+      "valor_en_informe": "1S [1,000; 1,000] EE 0,000 · 1E [0,940; 1,000] EE 0,018",
+      "valor_en_json": "[0.9384765625, 1.0] EE=0.018536",
+      "veredicto": "COINCIDE",
+      "accion": "Coincide con lo publicado tras redondear. Se publica ademas el IC agrupado.",
+      "evidencia_json": "PASO_09_INCERTIDUMBRE.bootstrap_auc_desarrollo.intervalo"
+    },
+    {
+      "cifra": "Bootstrap agrupado por asignatura",
+      "valor_en_informe": "NO DECLARADO en ningun informe ni en el JSON",
+      "valor_en_json": "CALCULADO en esta reconciliacion (ver bootstrap_agrupado.json)",
+      "veredicto": "AGREGADO_POR_RECONCILIACION",
+      "accion": "El JSON no lo contenia. La sonda demuestra que id_asignatura SI existe (90 grupos en 1S, 98 en 1E), de modo que el bootstrap por filas era evitable. Se calcula y se conserva. La identidad del DOCENTE no existe en la fuente: la agrupacion por docente queda NO VERIFICABLE.",
+      "evidencia_json": "sonda_agrupamiento.py + bootstrap_agrupado_r07.py"
+    },
+    {
+      "cifra": "Permutaciones efectivamente ejecutadas",
+      "valor_en_informe": "100 (INFORME_CIENTIFICO §5 '100 permutaciones'; RESOLUCION A-04) frente a 30 (RESULTADO_R07 §2 '30 permutaciones')",
+      "valor_en_json": 100,
+      "veredicto": "DISCREPANCIA",
+      "accion": "El JSON vigente (regenerado con --n-permutaciones 100) ejecuto 100. El '30' del RESULTADO proviene de la corrida anterior con --n-permutaciones 30. Gana el JSON: 100 permutaciones por periodo.",
+      "evidencia_json": "escenario_b.prueba_permutacion.n_permutaciones"
+    },
+    {
+      "cifra": "Permutacion: AUC medio",
+      "valor_en_informe": "0,480 (RESULTADO, corrida de 30) frente a 0,4969 (INFORME_CIENTIFICO, 100)",
+      "valor_en_json": "0.496857",
+      "veredicto": "DISCREPANCIA",
+      "accion": "Gana el JSON: 0,496857 con 100 permutaciones. La cifra 0,480 del RESULTADO pertenece a la corrida de 30 permutaciones y queda OBSOLETA.",
+      "evidencia_json": "escenario_b.prueba_permutacion.auc_medio"
+    },
+    {
+      "cifra": "Permutacion: desviacion de azar",
+      "valor_en_informe": "0,020 (RESULTADO) · 0,003 (INFORME_CIENTIFICO)",
+      "valor_en_json": "0.003143",
+      "veredicto": "DISCREPANCIA",
+      "accion": "Gana el JSON: 0,003143 (<= tolerancia 0,05). La cifra 0,020 es de la corrida de 30 permutaciones.",
+      "evidencia_json": "escenario_b.prueba_permutacion.desviacion_de_azar"
+    },
+    {
+      "cifra": "Permutacion: veredicto",
+      "valor_en_informe": "PASA",
+      "valor_en_json": "PASA",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "escenario_b.prueba_permutacion.veredicto"
+    },
+    {
+      "cifra": "Benchmark AUC ruido_0.05",
+      "valor_en_informe": "0,998",
+      "valor_en_json": "0.998578",
+      "veredicto": "DISCREPANCIA",
+      "accion": "Gana el JSON: 0.998578. El informe redondea 0,998 de forma incorrecta (el valor real es 0.998578, que redondea a 0.999). Se CORRIGE a favor del JSON.",
+      "evidencia_json": "escenario_b.resultados_por_ruido.ruido_0.05.auc_validacion_cruzada"
+    },
+    {
+      "cifra": "Benchmark AUC ruido_0.15",
+      "valor_en_informe": "0,990",
+      "valor_en_json": "0.986011",
+      "veredicto": "DISCREPANCIA",
+      "accion": "Gana el JSON: 0.986011. El informe redondea 0,990 de forma incorrecta (el valor real es 0.986011, que redondea a 0.986). Se CORRIGE a favor del JSON.",
+      "evidencia_json": "escenario_b.resultados_por_ruido.ruido_0.15.auc_validacion_cruzada"
+    },
+    {
+      "cifra": "Benchmark AUC ruido_0.30",
+      "valor_en_informe": "0,971",
+      "valor_en_json": "0.965868",
+      "veredicto": "DISCREPANCIA",
+      "accion": "Gana el JSON: 0.965868. El informe redondea 0,971 de forma incorrecta (el valor real es 0.965868, que redondea a 0.966). Se CORRIGE a favor del JSON.",
+      "evidencia_json": "escenario_b.resultados_por_ruido.ruido_0.30.auc_validacion_cruzada"
+    },
+    {
+      "cifra": "Gobernanza HITL",
+      "valor_en_informe": "1E 16/70/14",
+      "valor_en_json": "{'APOYAR_PUBLICACION': 16, 'DEVOLVER_PARA_AJUSTE': 70, 'REQUIERE_REVISION_HUMANA': 14}",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_10_ITERACION_Y_GOBERNANZA.gobernanza.distribucion_estados"
+    },
+    {
+      "cifra": "Acta del ciego: consumido",
+      "valor_en_informe": "una sola vez",
+      "valor_en_json": "consumido=True n_evaluaciones=1",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08_EVALUACION.acta_ciego.consumido"
+    },
+    {
+      "cifra": "Acta del ciego: huella",
+      "valor_en_informe": "3e758ef58d24422a",
+      "valor_en_json": "3e758ef58d24422a",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08_EVALUACION.acta_ciego.huella"
+    },
+    {
+      "cifra": "Acta del ciego: hash del modelo",
+      "valor_en_informe": "4dff37c9e01e6c84…",
+      "valor_en_json": "4dff37c9e01e6c84…",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "PASO_08_EVALUACION.acta_ciego.hash_modelo_evaluado"
+    },
+    {
+      "cifra": "Hash hash_fuente",
+      "valor_en_informe": "3902be7614b63357ad7192cd8546ed890a22f85e1e90aa817f5f3becc9701b43",
+      "valor_en_json": "3902be7614b63357ad7192cd8546ed890a22f85e1e90aa817f5f3becc9701b43",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "manifiesto.hash_fuente vs JSON"
+    },
+    {
+      "cifra": "Hash hash_dataset_derivado",
+      "valor_en_informe": "189f8477a01cff5fd64c0bd7b35788f99738abf5ec240b903b2be473a95f9117",
+      "valor_en_json": "189f8477a01cff5fd64c0bd7b35788f99738abf5ec240b903b2be473a95f9117",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "manifiesto.hash_dataset_derivado vs JSON"
+    },
+    {
+      "cifra": "Hash hash_rubrica",
+      "valor_en_informe": "509e869ef69f771b01e9ef675b70ba705cc7d6c3e2593ada2990d104da399130",
+      "valor_en_json": "509e869ef69f771b01e9ef675b70ba705cc7d6c3e2593ada2990d104da399130",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "manifiesto.hash_rubrica vs JSON"
+    },
+    {
+      "cifra": "Hash hash_modelo",
+      "valor_en_informe": "4dff37c9e01e6c841d665faf45986bb95682e8debf37aebebdd37967514d6cda",
+      "valor_en_json": "4dff37c9e01e6c841d665faf45986bb95682e8debf37aebebdd37967514d6cda",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "manifiesto.hash_modelo vs JSON"
+    },
+    {
+      "cifra": "hash_fuente (coincide con el informe)",
+      "valor_en_informe": "3902be76…01b43",
+      "valor_en_json": "3902be76…01b43",
+      "veredicto": "COINCIDE",
+      "accion": "Ninguna",
+      "evidencia_json": "seleccion.sha256"
+    }
+  ]
+}

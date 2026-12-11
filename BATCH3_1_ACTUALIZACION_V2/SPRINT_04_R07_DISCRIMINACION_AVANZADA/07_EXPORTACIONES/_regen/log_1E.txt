@@ -1,0 +1,33 @@
+==============================================================================
+R07 - EJECUCION - periodo 2026-1E
+==============================================================================
+  universo=2123 validas=2123 seleccionadas=100
+  fuente no modificada: True
+  sha256=3902be7614b63357...
+  unidades adaptadas=100
+
+  escrito: D:\Proyectos\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\BATCH3_1_ACTUALIZACION_V2\SPRINT_04_R07_DISCRIMINACION_AVANZADA\07_EXPORTACIONES\_regen\R07_2026_1E\RESULTADO_R07_2026_1E.json
+
+--- ESCENARIO A (institucional derivado) ---
+  referencia: pos=38 neg=62 indet=0
+  coincidencia con autoridad: 0.62
+  firma oraculo: PASA  contrafactual: PASA
+    J1_ESTRUCTURA_ACADEMICA          distintos=  7 r_ref=-0.542604
+    J2_COBERTURA_DOCENTE             distintos= 15 r_ref=0.521589
+    J3_COHERENCIA_INTERNA            distintos= 14 r_ref=-0.691856
+    J4_COMPLETITUD_EFECTIVA          distintos=  1 r_ref=-0.0
+    J5_INTEGRIDAD_REFERENCIAS        distintos=  1 r_ref=-0.0
+  redundancia: REDUNDANCIA_DETECTADA (pares=1)
+  estrategia=E1_MEJOR_JUEZ_INDIVIDUAL
+    desarrollo: AUC=0.981333 Brier=0.11961 ECE=0.266864
+    TEST: AUC=1.0 Brier=0.145646
+  gobernanza: {'APOYAR_PUBLICACION': 16, 'DEVOLVER_PARA_AJUSTE': 70, 'REQUIERE_REVISION_HUMANA': 14}
+
+--- ESCENARIO B (benchmark sintetico) ---
+  ruido_0.05: AUC=0.998578
+  ruido_0.15: AUC=0.986011
+  ruido_0.30: AUC=0.965868
+  permutacion: PASA (auc_medio=0.496857)
+  veredicto benchmark: PASA
+
+  separacion escenarios: PASA

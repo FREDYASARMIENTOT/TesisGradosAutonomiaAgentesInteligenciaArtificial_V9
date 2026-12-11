@@ -1,0 +1,39 @@
+{
+  "ronda": "R07",
+  "periodo": "2026-1S",
+  "version_nucleo": "R07-CORE-1.0.0",
+  "estado": "NO_VALIDADO_REFERENCIA_INDEPENDIENTE_PENDIENTE",
+  "git_sha": "34c2256dcefb9ca5ab3e885a50be399697c8f15a",
+  "rama": "feature/sprint-03-r06-simulacion-evolucion",
+  "python": "3.14.0",
+  "semilla": 20260707,
+  "comando": "python scripts/ejecutar_r07.py --periodo 2026-1S --n-unidades 100 --n-bootstrap 300 --n-benchmark 400 --n-permutaciones 30",
+  "fecha_ejecucion": "2026-12-11T03:19:08.227106+00:00",
+  "hash_fuente": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+  "fuente_no_modificada": true,
+  "hash_dataset_derivado": "3a5a3659649e23c63cb16fb86341fbfbda3794f48d11f37712525131f0c92401",
+  "hash_rubrica": "509e869ef69f771b01e9ef675b70ba705cc7d6c3e2593ada2990d104da399130",
+  "version_rubrica": "RUBRICA_R07_V2.0.0",
+  "hash_modelo": "f7fe02380e4175f60c8a836992dcb301ca6ad2f5bf8e539bbcfda3c31e2b57a2",
+  "hash_skills": "f8cf26e49fa6d62162f88e90433e08507482ef96d684372aa79e1888d65b7a0d",
+  "n_unidades": 100,
+  "universo": 4274,
+  "dependencias": {
+    "numpy": "2.4.2",
+    "pandas": "3.0.0",
+    "sklearn": "1.8.0",
+    "scipy": "1.17.0",
+    "openpyxl": "3.1.5",
+    "pptx": "NO_DISPONIBLE",
+    "matplotlib": "3.10.8"
+  },
+  "verificacion": {
+    "firma_oraculo": "PASA",
+    "contrafactual": "PASA",
+    "determinismo_trayectoria": "PASA",
+    "sin_fuga_particiones": true,
+    "separacion_escenarios": "PASA",
+    "permutacion_benchmark": "PASA"
+  },
+  "advertencia": "Manifiesto de reproducibilidad. El escenario A es una simulacion sobre datos institucionales derivados; el escenario B es un benchmark sintetico. Sus metricas NO se agregan."
+}

@@ -1,0 +1,2063 @@
+{
+  "ronda": "R07",
+  "version_nucleo": "R07-CORE-1.0.0",
+  "estado_global": "NO_VALIDADO_REFERENCIA_INDEPENDIENTE_PENDIENTE",
+  "fecha_ejecucion": "2026-12-11T03:59:34.930841+00:00",
+  "semilla": 20260707,
+  "escenario_a": {
+    "escenario": "SIMULACION_SOBRE_DATOS_INSTITUCIONALES_DERIVADOS",
+    "periodo": "2026-1S",
+    "version_nucleo": "R07-CORE-1.0.0",
+    "estado": "NO_VALIDADO_REFERENCIA_INDEPENDIENTE_PENDIENTE",
+    "fecha_ejecucion": "2026-12-11T03:59:33.690946+00:00",
+    "semilla": 20260707,
+    "dataset": {
+      "dataset_id": "R07-DS-2026-1S",
+      "version": "R07-DATASET-1.0.0",
+      "periodo": "2026-1S",
+      "etiqueta_escenario": "SIMULACION_SOBRE_DATOS_INSTITUCIONALES_DERIVADOS",
+      "version_nucleo": "R07-CORE-1.0.0",
+      "n_unidades": 100,
+      "semilla": 20260707,
+      "fecha_generacion": "2026-12-11T03:59:30.984309+00:00",
+      "fuente": {
+        "periodo": "2026-1S",
+        "ruta": "D:\\Proyectos\\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\\10_RefeConten\\data 25-26\\data 26\\Oferta academica por 2026-1S.xlsx",
+        "sha256": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+        "sha256_post": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+        "no_modificada": true,
+        "n_columnas": 28,
+        "universo_unidades": 4274,
+        "unidades_validas": 4274,
+        "n_seleccionadas": 100,
+        "metodo_seleccion": "muestreo estratificado reproducible",
+        "estratos": {
+          "creditos=True|docente=True": 58,
+          "creditos=False|docente=False": 26,
+          "creditos=True|docente=False": 14,
+          "creditos=False|docente=True": 2
+        },
+        "semilla_seleccion": 20260707,
+        "inventario": {
+          "filas_datos": 31944,
+          "unidades": 4274,
+          "inscritos_mayor_capacidad": 5
+        }
+      },
+      "linaje": {
+        "fuente_original": "D:\\Proyectos\\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\\10_RefeConten\\data 25-26\\data 26\\Oferta academica por 2026-1S.xlsx",
+        "hash_fuente": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+        "transformaciones": [
+          "Lectura de la fuente original en modo solo lectura.",
+          "Agrupacion de filas por la unidad analitica (Periodo, Id. Asignatura, Grupo).",
+          "Construccion de la llave contextual enriquecida (plan, programa, codigo, marca de compartida, marca de combinada, periodo) cuando los campos existen.",
+          "Clasificacion temporal de cada evidencia (PREVIA / POSTERIOR / AUSENTE).",
+          "Marcado como AUSENTE de todo campo no informado por la fuente; no se imputa.",
+          "Identificacion de campos constantes para excluirlos del juicio.",
+          "Ninguna imputacion, ningun promedio y ningun reemplazo de valores faltantes."
+        ],
+        "reglas_aplicadas": [
+          "La fuente original no se modifica.",
+          "La ausencia de dato no se convierte en cero ni en evidencia negativa.",
+          "La evidencia POSTERIOR se marca como tal y no se usa como predictor.",
+          "No se infiere el nivel academico por ausencia de campos.",
+          "No se cuenta una fila como una unidad de decision.",
+          "No se cuentan estudiantes como unidades analiticas independientes."
+        ]
+      },
+      "hash_dataset": "3a5a3659649e23c63cb16fb86341fbfbda3794f48d11f37712525131f0c92401",
+      "integridad": {
+        "hash_calculado": "3a5a3659649e23c63cb16fb86341fbfbda3794f48d11f37712525131f0c92401",
+        "hash_coincide": true,
+        "fuente_no_modificada": true
+      },
+      "notas": [
+        "Se detectaron 9 llaves contextuales compartidas por mas de una unidad historica. Se conservan ambas y se declara la ambiguedad; no se fusionan.",
+        "100 unidades declaran ambiguedad de identidad porque la fuente no informa plan, marca de compartida o marca de combinada. No se infiere ninguno de ellos."
+      ],
+      "advertencia": "Dataset DERIVADO construido para simulacion experimental. La fuente original no fue modificada. No constituye validacion institucional ni humana."
+    },
+    "oraculo": {
+      "identificador": "ORACULO_REFERENCIA_R07",
+      "version_rubrica": "RUBRICA_R07_V2.0.0",
+      "hash_rubrica": "509e869ef69f771b01e9ef675b70ba705cc7d6c3e2593ada2990d104da399130",
+      "firma": {
+        "parametros": [
+          "evidencias",
+          "version_rubrica",
+          "unidad_id"
+        ],
+        "parametros_prohibidos_presentes": [],
+        "firma_limpia": true,
+        "veredicto": "PASA"
+      },
+      "entradas_autorizadas": [
+        "evidencias",
+        "version_rubrica",
+        "unidad_id"
+      ],
+      "entradas_prohibidas": [
+        "probabilidades",
+        "predicciones",
+        "probabilidad",
+        "prediccion",
+        "decision_final",
+        "decisiones",
+        "salidas",
+        "p_jueces",
+        "auc",
+        "y_pred",
+        "y_hat"
+      ],
+      "peso_maximo_autoridad": 0.25,
+      "rubrica": {
+        "version": "RUBRICA_R07_V2.0.0",
+        "hash": "509e869ef69f771b01e9ef675b70ba705cc7d6c3e2593ada2990d104da399130",
+        "umbral_referencia": 0.75,
+        "umbral_incertidumbre": 0.75,
+        "dimensiones_esenciales": [
+          "estructura_academica",
+          "actividad_docente"
+        ],
+        "peso_total": 5.0,
+        "pesos_por_constructo": {
+          "C1": 2.5,
+          "C2": 2.5,
+          "C3": 0.0,
+          "META": 0.0
+        },
+        "dimensiones": [
+          {
+            "clave": "estructura_academica",
+            "nombre": "Estructura académica declarada",
+            "constructo": "C1",
+            "peso": 1.0,
+            "evidencias_requeridas": [
+              "creditos"
+            ],
+            "regla_id": "RUB-C1-001",
+            "descripcion": "La unidad declara créditos y estos son mayores que cero. Unidad sin créditos declarados: evidencia ausente, no negativa.",
+            "justificacion_peso": "Dimensión base del cumplimiento normativo: sin estructura académica declarada no hay oferta evaluable."
+          },
+          {
+            "clave": "actividad_docente",
+            "nombre": "Actividad docente asignada",
+            "constructo": "C1",
+            "peso": 1.0,
+            "evidencias_requeridas": [
+              "docentes"
+            ],
+            "regla_id": "RUB-C1-002",
+            "descripcion": "La unidad declara al menos un docente o actividad docente. La ausencia de docente es una condición estructural de la fuente (40,3 % en R05), no un incumplimiento automático.",
+            "justificacion_peso": "Una actividad sin responsable docente declarado no puede ejecutarse; es condición de viabilidad, no de popularidad."
+          },
+          {
+            "clave": "capacidad_declarada",
+            "nombre": "Capacidad declarada",
+            "constructo": "C1",
+            "peso": 0.5,
+            "evidencias_requeridas": [
+              "capacidad"
+            ],
+            "regla_id": "RUB-C1-003",
+            "descripcion": "La unidad declara una capacidad de cupo mayor que cero.",
+            "justificacion_peso": "Peso reducido: la capacidad declarada está presente en casi toda la fuente, por lo que aporta poca separación. Se conserva por completitud normativa, no por poder discriminante."
+          },
+          {
+            "clave": "sin_contradiccion",
+            "nombre": "Ausencia de contradicción de sobrecupo",
+            "constructo": "C2",
+            "peso": 1.0,
+            "evidencias_requeridas": [
+              "sobrecupo"
+            ],
+            "regla_id": "RUB-C2-001",
+            "descripcion": "La unidad no presenta contradicción entre capacidad e inscritos una vez aplicada la corrección documentada.",
+            "justificacion_peso": "Una contradicción abierta impide el discernimiento: la unidad no puede declararse coherente mientras dos hechos se opongan."
+          },
+          {
+            "clave": "coherencia_capacidad_inscritos",
+            "nombre": "Coherencia entre capacidad y hacinamiento declarado",
+            "constructo": "C2",
+            "peso": 0.5,
+            "evidencias_requeridas": [
+              "capacidad",
+              "sobrecupo"
+            ],
+            "regla_id": "RUB-C2-002",
+            "descripcion": "La capacidad declarada es suficiente y no existe contradiccion de hacinamiento. Se evalua con evidencia PREVIA disponible al decidir.",
+            "justificacion_peso": "Dimension de coherencia interna. Peso moderado porque no toda unidad informa ambos campos."
+          },
+          {
+            "clave": "completitud_efectiva",
+            "nombre": "Completitud efectiva",
+            "constructo": "C2",
+            "peso": 0.5,
+            "evidencias_requeridas": [
+              "creditos",
+              "docentes",
+              "capacidad"
+            ],
+            "regla_id": "RUB-C2-003",
+            "descripcion": "Proporción de campos **con varianza real** que la unidad informa. Se excluyen los campos constantes, que no aportan información.",
+            "justificacion_peso": "Coherencia de la información disponible. Se pondera bajo porque mide presencia de dato, no su consistencia."
+          },
+          {
+            "clave": "integridad_referencias",
+            "nombre": "Integridad de referencias",
+            "constructo": "C2",
+            "peso": 0.5,
+            "evidencias_requeridas": [
+              "horario",
+              "aula"
+            ],
+            "regla_id": "RUB-C2-004",
+            "descripcion": "La unidad declara horario y espacio, o declara explícitamente que no aplica. Un campo nunca poblado en la fuente se marca como no disponible, no como incumplimiento.",
+            "justificacion_peso": "Consistencia de las referencias de programación. Peso moderado porque la fuente no puebla el aula en ningún registro."
+          }
+        ],
+        "dimensiones_excluidas_del_juicio": [
+          {
+            "clave": "uso_operativo",
+            "nombre": "Uso operativo posterior",
+            "constructo": "C3",
+            "motivo": "El uso operativo es un resultado posterior a la publicación. No es sinónimo de calidad institucional: una asignatura con alta ocupación no es necesariamente más coherente, y una de baja ocupación no es automáticamente defectuosa. Se analiza como objetivo independiente con su propia etiqueta y temporalidad."
+          }
+        ],
+        "advertencia_constructos": "C1 mide cumplimiento normativo, C2 coherencia del contenido y C3 uso operativo posterior. Solo C1 y C2 forman el juicio de calidad institucional. C3 se analiza por separado: no es sinónimo de calidad y no se usa para forzar coincidencia con la ocupación.",
+        "advertencia_tautologia": "Esta rúbrica se construye sobre las mismas evidencias que el discriminador recibe. Un AUC alto contra ella mide la capacidad de reproducir un criterio determinista, NO de validar calidad institucional independiente."
+      },
+      "contrato": "El oráculo no recibe probabilidades de jueces, predicciones del discriminador, salidas de los flujos evaluados ni decisiones finales. Su independencia es estructural y se verifica por prueba."
+    },
+    "pasos": {
+      "PASO_01_UNIDAD_ANALITICA": {
+        "n_unidades": 100,
+        "auditoria_granularidad": {
+          "n_unidades": 100,
+          "n_unidades_distintas": 100,
+          "unidades_duplicadas": [],
+          "n_unidades_duplicadas": 0,
+          "n_llaves_contextuales": 100,
+          "llaves_contextuales_compartidas": 9,
+          "es_una_fila_por_unidad": true,
+          "ambiguedades_declaradas": 300,
+          "veredicto": "PASA",
+          "nota": "La unidad analitica es (Periodo, Id. Asignatura, Grupo). Una fila de estudiante NO es una unidad independiente y no se cuenta como tal."
+        },
+        "campos": {
+          "n_campos": 29,
+          "n_con_varianza": 22,
+          "n_constantes": 7,
+          "con_varianza": [
+            "capacidad_max",
+            "creditos",
+            "filas",
+            "grupo",
+            "id_asignatura",
+            "inscritos_ausentes",
+            "inscritos_informados",
+            "inscritos_total",
+            "motivo_nivel",
+            "n_dias_distintos",
+            "n_docentes_distintos",
+            "n_filas",
+            "n_filas_sin_docente",
+            "n_horarios_distintos",
+            "nivel",
+            "nivel_por_fila",
+            "nombre_area",
+            "nombre_asignatura",
+            "nombre_departamento",
+            "pct_activo",
+            "token_ausencia_docente",
+            "unidad_id"
+          ],
+          "constantes_excluidos": [
+            {
+              "campo": "creditos_consistentes",
+              "valor_unico": "True"
+            },
+            {
+              "campo": "disponible",
+              "valor_unico": "True"
+            },
+            {
+              "campo": "inscritos_superan_capacidad",
+              "valor_unico": "False"
+            },
+            {
+              "campo": "nivel_derivado",
+              "valor_unico": "True"
+            },
+            {
+              "campo": "nivel_es_mixto",
+              "valor_unico": "False"
+            },
+            {
+              "campo": "periodo",
+              "valor_unico": "'2026-1S'"
+            },
+            {
+              "campo": "tiene_horario",
+              "valor_unico": "True"
+            }
+          ],
+          "nota": "Un campo constante en todas las unidades no aporta informacion discriminativa. Se excluye del juicio y se declara la exclusion."
+        },
+        "periodo": "2026-1S",
+        "semilla": 20260707,
+        "hash_dataset": "3a5a3659649e23c63cb16fb86341fbfbda3794f48d11f37712525131f0c92401"
+      },
+      "PASO_02_EVIDENCIAS": {
+        "n_evidencias": 900,
+        "por_estado": {
+          "AUSENTE": 206,
+          "POSITIVA": 600,
+          "POSTERIOR": 94
+        },
+        "por_tipo": {
+          "POSTERIOR": 100,
+          "PREVIA": 800
+        },
+        "n_unidades_con_posterior": 100,
+        "advertencia": "La ausencia de evidencia no equivale a evidencia negativa. inscritos y ocupacion son POSTERIORES y no se usan como predictores."
+      },
+      "PASO_03_TRAYECTORIAS": {
+        "n_trayectorias": 100,
+        "distribucion_decision_autoridad": {
+          "DEVUELVE_PARA_AJUSTE": 69,
+          "ESCALA_A_REVISION_HUMANA": 31
+        },
+        "n_desacuerdos_totales": 442,
+        "verificacion_determinismo": {
+          "n_repeticiones": 3,
+          "firmas": [
+            [
+              "ESCALA_A_REVISION_HUMANA",
+              "APRUEBA",
+              "INFORMA_SIN_OBJECION",
+              "DEVUELVE_PARA_AJUSTE",
+              "DEVUELVE_PARA_AJUSTE"
+            ],
+            [
+              "ESCALA_A_REVISION_HUMANA",
+              "APRUEBA",
+              "INFORMA_SIN_OBJECION",
+              "DEVUELVE_PARA_AJUSTE",
+              "DEVUELVE_PARA_AJUSTE"
+            ],
+            [
+              "ESCALA_A_REVISION_HUMANA",
+              "APRUEBA",
+              "INFORMA_SIN_OBJECION",
+              "DEVUELVE_PARA_AJUSTE",
+              "DEVUELVE_PARA_AJUSTE"
+            ]
+          ],
+          "determinista": true,
+          "veredicto": "PASA",
+          "explicacion": "La trayectoria es determinista dada la evidencia: no interviene ningun sorteo. Cambiar la semilla no altera el resultado."
+        },
+        "es_supuesto_umbral": true,
+        "advertencia_umbrales": "Los umbrales de apertura del corpus humano son contradictorios (10 / 85 % / 40 % / 16-25) y no estan jerarquizados. El escenario adoptado es un SUPUESTO declarado, no una regla vigente."
+      },
+      "PASO_04_REFERENCIA": {
+        "version_rubrica": "RUBRICA_R07_V2.0.0",
+        "hash_rubrica": "509e869ef69f771b01e9ef675b70ba705cc7d6c3e2593ada2990d104da399130",
+        "n_referencias": 100,
+        "n_positivos": 58,
+        "n_negativos": 42,
+        "n_indeterminados": 0,
+        "distribucion_categorias": {
+          "COHERENTE_CON_LA_RUBRICA": 58,
+          "NO_COHERENTE_POR_DIMENSION_ESENCIAL": 42
+        },
+        "incertidumbre_media": 0.0,
+        "firma_oraculo": {
+          "parametros": [
+            "evidencias",
+            "version_rubrica",
+            "unidad_id"
+          ],
+          "parametros_prohibidos_presentes": [],
+          "firma_limpia": true,
+          "veredicto": "PASA"
+        },
+        "prueba_contrafactual": {
+          "referencia_original": {
+            "unidad_id": "20220018::13",
+            "valor_binario": 1,
+            "categoria": "COHERENTE_CON_LA_RUBRICA",
+            "incertidumbre": 0.0,
+            "puntuacion": 1.0,
+            "reglas_aplicadas": [
+              "RUB-C1-001",
+              "RUB-C1-002",
+              "RUB-C1-003",
+              "RUB-C2-001",
+              "RUB-C2-002",
+              "RUB-C2-003",
+              "RUB-C2-004"
+            ],
+            "evidencias_usadas": [
+              "creditos",
+              "docentes",
+              "capacidad",
+              "sobrecupo",
+              "horario",
+              "aula"
+            ],
+            "version_rubrica": "RUBRICA_R07_V2.0.0",
+            "hash_rubrica": "509e869ef69f771b01e9ef675b70ba705cc7d6c3e2593ada2990d104da399130",
+            "justificacion": "Puntuación 1.0000 sobre 5 de 5 de peso evaluable (umbral 0.75). Incertidumbre 0.0000 por evidencia no evaluable. estructura_academica: creditos=8 | actividad_docente: docentes=2 | capacidad_declarada: capacidad=11 | sin_contradiccion: sobrecupo=0 | coherencia_capacidad_inscritos: capacidad=11 sobrecupo=0 | completitud_efectiva: 3/3 campos informados | integridad_referencias: horario=1.0 aula=None",
+            "componentes": {
+              "actividad_docente": 1.0,
+              "capacidad_declarada": 1.0,
+              "coherencia_capacidad_inscritos": 1.0,
+              "completitud_efectiva": 1.0,
+              "estructura_academica": 1.0,
+              "integridad_referencias": 1.0,
+              "sin_contradiccion": 1.0
+            },
+            "naturaleza_referencia": "Y_REF_RUBRICA_DETERMINISTA_R07",
+            "es_referencia_humana_real": false
+          },
+          "referencia_perturbada": {
+            "unidad_id": "20220018::13",
+            "valor_binario": 1,
+            "categoria": "COHERENTE_CON_LA_RUBRICA",
+            "incertidumbre": 0.0,
+            "puntuacion": 1.0,
+            "reglas_aplicadas": [
+              "RUB-C1-001",
+              "RUB-C1-002",
+              "RUB-C1-003",
+              "RUB-C2-001",
+              "RUB-C2-002",
+              "RUB-C2-003",
+              "RUB-C2-004"
+            ],
+            "evidencias_usadas": [
+              "creditos",
+              "docentes",
+              "capacidad",
+              "sobrecupo",
+              "horario",
+              "aula"
+            ],
+            "version_rubrica": "RUBRICA_R07_V2.0.0",
+            "hash_rubrica": "509e869ef69f771b01e9ef675b70ba705cc7d6c3e2593ada2990d104da399130",
+            "justificacion": "Puntuación 1.0000 sobre 5 de 5 de peso evaluable (umbral 0.75). Incertidumbre 0.0000 por evidencia no evaluable. estructura_academica: creditos=8 | actividad_docente: docentes=2 | capacidad_declarada: capacidad=11 | sin_contradiccion: sobrecupo=0 | coherencia_capacidad_inscritos: capacidad=11 sobrecupo=0 | completitud_efectiva: 3/3 campos informados | integridad_referencias: horario=1.0 aula=None",
+            "componentes": {
+              "actividad_docente": 1.0,
+              "capacidad_declarada": 1.0,
+              "coherencia_capacidad_inscritos": 1.0,
+              "completitud_efectiva": 1.0,
+              "estructura_academica": 1.0,
+              "integridad_referencias": 1.0,
+              "sin_contradiccion": 1.0
+            },
+            "naturaleza_referencia": "Y_REF_RUBRICA_DETERMINISTA_R07",
+            "es_referencia_humana_real": false
+          },
+          "referencia_invariante": true,
+          "veredicto": "PASA",
+          "explicacion": "Añadir información posterior no altera la referencia: la rúbrica solo consulta evidencias disponibles al decidir."
+        },
+        "verificacion_temporalidad": {
+          "n_unidades_verificadas": 100,
+          "n_fallos": 0,
+          "veredicto": "PASA",
+          "detalle_fallos": [],
+          "explicacion": "Ninguna dimension de la rubrica consume evidencia posterior a la publicacion. La referencia no incorpora hechos que no existian al decidir. Corrige el hallazgo A-01."
+        },
+        "coincidencia_con_decision_autoridad": {
+          "n_coincidencias": 42,
+          "n_total": 100,
+          "tasa": 0.42,
+          "advertencia": "La referencia NO es funcion determinista de la decision de autoridad. Se publica la tasa de coincidencia para demostrar que existe discrepancia."
+        },
+        "pesos_por_constructo": {
+          "C1": 2.5,
+          "C2": 2.5,
+          "C3": 0.0,
+          "META": 0.0
+        }
+      },
+      "PASO_05_JUECES": {
+        "analisis": {
+          "por_juez": {
+            "J1_ESTRUCTURA_ACADEMICA": {
+              "dimension": "Estructura académica",
+              "constructo": "C1",
+              "n": 100,
+              "valores_distintos": 6,
+              "minimo": 0.141851,
+              "maximo": 0.95,
+              "media": 0.49124,
+              "desviacion": 0.27216,
+              "correlacion_con_referencia": 0.493407,
+              "aporta_informacion": true
+            },
+            "J2_COBERTURA_DOCENTE": {
+              "dimension": "Cobertura docente",
+              "constructo": "C1",
+              "n": 100,
+              "valores_distintos": 21,
+              "minimo": 0.14679,
+              "maximo": 0.608259,
+              "media": 0.321148,
+              "desviacion": 0.204459,
+              "correlacion_con_referencia": 0.723055,
+              "aporta_informacion": true
+            },
+            "J3_COHERENCIA_INTERNA": {
+              "dimension": "Coherencia interna",
+              "constructo": "C2",
+              "n": 100,
+              "valores_distintos": 33,
+              "minimo": 0.5,
+              "maximo": 0.851953,
+              "media": 0.640348,
+              "desviacion": 0.155001,
+              "correlacion_con_referencia": 0.304978,
+              "aporta_informacion": true
+            },
+            "J4_COMPLETITUD_EFECTIVA": {
+              "dimension": "Completitud efectiva",
+              "constructo": "C2",
+              "n": 100,
+              "valores_distintos": 1,
+              "minimo": 0.817574,
+              "maximo": 0.817574,
+              "media": 0.817574,
+              "desviacion": 0.0,
+              "correlacion_con_referencia": -0.0,
+              "aporta_informacion": false
+            },
+            "J5_INTEGRIDAD_REFERENCIAS": {
+              "dimension": "Integridad de referencias",
+              "constructo": "C2",
+              "n": 100,
+              "valores_distintos": 1,
+              "minimo": 0.817574,
+              "maximo": 0.817574,
+              "media": 0.817574,
+              "desviacion": 0.0,
+              "correlacion_con_referencia": -0.0,
+              "aporta_informacion": false
+            }
+          },
+          "correlaciones_entre_jueces": {
+            "J1_ESTRUCTURA_ACADEMICA|J2_COBERTURA_DOCENTE": 0.177768,
+            "J1_ESTRUCTURA_ACADEMICA|J3_COHERENCIA_INTERNA": 0.060854,
+            "J1_ESTRUCTURA_ACADEMICA|J4_COMPLETITUD_EFECTIVA": 0.0,
+            "J1_ESTRUCTURA_ACADEMICA|J5_INTEGRIDAD_REFERENCIAS": 0.0,
+            "J2_COBERTURA_DOCENTE|J3_COHERENCIA_INTERNA": 0.673988,
+            "J2_COBERTURA_DOCENTE|J4_COMPLETITUD_EFECTIVA": 0.0,
+            "J2_COBERTURA_DOCENTE|J5_INTEGRIDAD_REFERENCIAS": 0.0,
+            "J3_COHERENCIA_INTERNA|J4_COMPLETITUD_EFECTIVA": 0.0,
+            "J3_COHERENCIA_INTERNA|J5_INTEGRIDAD_REFERENCIAS": 0.0,
+            "J4_COMPLETITUD_EFECTIVA|J5_INTEGRIDAD_REFERENCIAS": 1.0
+          },
+          "pares_redundantes": [
+            {
+              "juez_a": "J4_COMPLETITUD_EFECTIVA",
+              "juez_b": "J5_INTEGRIDAD_REFERENCIAS",
+              "correlacion": 1.0
+            }
+          ],
+          "umbral_redundancia": 0.85,
+          "n_pares_redundantes": 1,
+          "veredicto_redundancia": "REDUNDANCIA_DETECTADA",
+          "jueces_sin_informacion": [
+            "J4_COMPLETITUD_EFECTIVA",
+            "J5_INTEGRIDAD_REFERENCIAS"
+          ]
+        },
+        "n_juicios": 500,
+        "nota": "Los jueces no reciben la referencia ni ninguna prediccion. Ningun juez usa evidencia de uso operativo (C3)."
+      },
+      "PASO_06_PARTICIONES": {
+        "viabilidad": {
+          "n": 100,
+          "n_objetivo": null,
+          "n_positivos": 58,
+          "n_negativos": 42,
+          "prevalencia": 0.58,
+          "particion_propuesta": {
+            "TRAIN": 60,
+            "VALIDATION": 20,
+            "TEST": 20,
+            "proporciones": [
+              0.6,
+              0.2,
+              0.2
+            ]
+          },
+          "error_estandar_auc_aprox": 0.05878,
+          "ancho_ic95_auc_aprox": 0.230419,
+          "problemas": [],
+          "advertencias": [],
+          "evaluacion_estimable": true,
+          "recomendacion": "Proceder con validación cruzada y evaluar el ciego una sola vez.",
+          "nota": "Una validación cruzada 5x3 no es estadísticamente útil por el solo hecho de que el código pueda ejecutarla. Si las clases no alcanzan, ninguna partición lo arregla."
+        },
+        "particiones": {
+          "particiones": {
+            "TRAIN": {
+              "unidades": [
+                "19610049::1",
+                "11210056::1",
+                "20221334::4",
+                "11220042::2",
+                "10220001::1",
+                "20221036::6",
+                "11220287::2",
+                "20221935::5",
+                "20225639::3",
+                "20221934::4",
+                "20220100::27",
+                "30710008::2",
+                "19510018::1",
+                "15210050::1",
+                "10110094::8",
+                "11010014::2",
+                "20222335::4",
+                "20220104::55",
+                "20220019::2",
+                "19210031::1",
+                "18610129::2",
+                "20220739::3",
+                "16920005::1",
+                "20220101::23",
+                "17210004::18",
+                "10110111::13",
+                "20220058::6",
+                "20222434::4",
+                "19210020::5",
+                "20222236::10",
+                "20220001::2",
+                "10110109::2",
+                "10110095::2",
+                "18910186::12",
+                "80020098::1",
+                "20220045::15",
+                "20222836::6",
+                "20222636::3",
+                "19210048::2",
+                "11320006::2",
+                "10110101::13",
+                "20224639::3",
+                "19210026::2",
+                "11210150::1",
+                "10110023::2",
+                "19510018::3",
+                "20220105::33",
+                "20222235::2",
+                "11310004::3",
+                "18610608::5",
+                "10110094::4",
+                "19210038::2",
+                "18610482::1",
+                "20220015::11",
+                "20220022::7",
+                "20220019::3",
+                "11210007::16",
+                "20228239::1",
+                "20220635::2",
+                "30610003::2"
+              ],
+              "n": 60,
+              "n_positivos": 34,
+              "n_negativos": 26,
+              "prevalencia": 0.566667
+            },
+            "VALIDATION": {
+              "unidades": [
+                "20220018::13",
+                "19210038::1",
+                "20226737::2",
+                "20221134::2",
+                "20223036::9",
+                "20220021::14",
+                "10110107::1",
+                "11220010::3",
+                "20220100::16",
+                "10110094::1",
+                "19210040::1",
+                "31210031::1",
+                "20220023::3",
+                "20220015::8",
+                "20220008::13",
+                "10810009::3",
+                "20230137::3",
+                "16920060::1",
+                "19610018::1",
+                "19410015::2"
+              ],
+              "n": 20,
+              "n_positivos": 12,
+              "n_negativos": 8,
+              "prevalencia": 0.6
+            },
+            "TEST": {
+              "unidades": [
+                "19210035::4",
+                "20222636::1",
+                "20223236::3",
+                "31110005::1",
+                "65510136::1",
+                "19210027::2",
+                "60110357::1",
+                "20222134::10",
+                "20224039::1",
+                "20220734::1",
+                "10110104::12",
+                "20220016::4",
+                "16920053::3",
+                "20223236::7",
+                "11310041::2",
+                "20222837::1",
+                "20222335::3",
+                "34010004::1",
+                "18710057::1",
+                "20220002::4"
+              ],
+              "n": 20,
+              "n_positivos": 12,
+              "n_negativos": 8,
+              "prevalencia": 0.6
+            }
+          },
+          "semilla": 20260707,
+          "unidad_analitica": "una unidad por identificador; sin duplicación",
+          "solapamientos": {},
+          "sin_fuga_entre_particiones": true,
+          "huella": "ac1100ecf2219f93f3edd312920dfa8efedfcbff591abf4635cc516e7b80ae19",
+          "veredicto": "PASA"
+        },
+        "acta_ciego": {
+          "consumido": false,
+          "n_evaluaciones": 0,
+          "motivo_primera_evaluacion": "",
+          "hash_modelo_evaluado": "",
+          "huella": "",
+          "regla": "El conjunto ciego se evalúa una sola vez, con el modelo congelado, y no participa en ninguna decisión de diseño."
+        },
+        "nota": "La particion se hace por unidad analitica. El conjunto ciego se evaluara UNA sola vez, si el balance lo permite."
+      },
+      "PASO_07_DISCRIMINADOR": {
+        "comparacion_estrategias": {
+          "resultados": {
+            "E1_MEJOR_JUEZ_INDIVIDUAL": {
+              "estrategia": "E1_MEJOR_JUEZ_INDIVIDUAL",
+              "auc_medio": 1.0,
+              "auc_por_pliegue": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "desviacion": 0.0,
+              "complejidad": 1,
+              "n_caracteristicas_usadas": 1,
+              "parametros": {
+                "mejor_juez": "J2_COBERTURA_DOCENTE"
+              },
+              "nota": "Un solo juez, sin combinación."
+            },
+            "E2_LOGISTICA_REGULARIZADA_L2": {
+              "estrategia": "E2_LOGISTICA_REGULARIZADA_L2",
+              "auc_medio": 0.975608,
+              "auc_por_pliegue": [
+                1.0,
+                0.952381,
+                0.904762,
+                1.0,
+                1.0,
+                0.983333,
+                0.984127,
+                0.936508,
+                1.0,
+                1.0,
+                1.0,
+                0.984127,
+                1.0,
+                0.888889,
+                1.0
+              ],
+              "desviacion": 0.03739,
+              "complejidad": 4,
+              "n_caracteristicas_usadas": 5,
+              "parametros": {
+                "C": 1.0,
+                "penalty": "l2",
+                "estandarizado": true
+              },
+              "nota": "Maneja la correlación entre jueces mediante regularización."
+            },
+            "E3_COMBINACION_PONDERADA": {
+              "estrategia": "E3_COMBINACION_PONDERADA",
+              "auc_medio": 0.938148,
+              "auc_por_pliegue": [
+                1.0,
+                0.952381,
+                0.888889,
+                0.904762,
+                0.936508,
+                0.916667,
+                0.952381,
+                0.936508,
+                0.952381,
+                1.0,
+                0.933333,
+                0.936508,
+                0.968254,
+                0.809524,
+                0.984127
+              ],
+              "desviacion": 0.047703,
+              "complejidad": 3,
+              "n_caracteristicas_usadas": 5,
+              "parametros": {
+                "pesos": {
+                  "J1_ESTRUCTURA_ACADEMICA": 0.319898,
+                  "J2_COBERTURA_DOCENTE": 0.541279,
+                  "J3_COHERENCIA_INTERNA": 0.138823,
+                  "J4_COMPLETITUD_EFECTIVA": 0.0,
+                  "J5_INTEGRIDAD_REFERENCIAS": 0.0
+                },
+                "criterio": "aporte individual medido en desarrollo"
+              },
+              "nota": "Pesos ajustados solo con datos de desarrollo."
+            },
+            "E4_MODELO_SIMPLE": {
+              "estrategia": "E4_MODELO_SIMPLE",
+              "auc_medio": 1.0,
+              "auc_por_pliegue": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "desviacion": 0.0,
+              "complejidad": 2,
+              "n_caracteristicas_usadas": 1,
+              "parametros": {
+                "caracteristicas": [
+                  "J2_COBERTURA_DOCENTE"
+                ]
+              },
+              "nota": "Modelo simple con una o dos características."
+            }
+          },
+          "estrategia_seleccionada": "E1_MEJOR_JUEZ_INDIVIDUAL",
+          "auc_desarrollo_seleccionado": 1.0,
+          "empates_detectados": [
+            "E1_MEJOR_JUEZ_INDIVIDUAL",
+            "E4_MODELO_SIMPLE"
+          ],
+          "motivo_seleccion": "Empate en AUC; se elige E1_MEJOR_JUEZ_INDIVIDUAL por menor complejidad (1).",
+          "criterio": "mejor AUC medio en desarrollo; empates por menor complejidad",
+          "datos_usados": "SOLO desarrollo (TRAIN+VALIDATION). El ciego no se consultó."
+        },
+        "validacion_cruzada_anidada": {
+          "auc_medio": 0.971429,
+          "auc_desviacion": 0.042592,
+          "auc_minimo": 0.904762,
+          "auc_maximo": 1.0,
+          "auc_por_pliegue": [
+            1.0,
+            0.952381,
+            0.904762,
+            1.0,
+            1.0
+          ],
+          "n_pliegues_validos": 5,
+          "esquema": "5x3 anidada",
+          "nota": "La estimación externa no está sesgada por la selección de modelo, porque la selección ocurre en el bucle interno."
+        },
+        "n_caracteristicas": 5,
+        "constructos_permitidos": [
+          "C1",
+          "C2"
+        ],
+        "filtro_constructo": {
+          "permitidas": [],
+          "rechazadas": [],
+          "veredicto": "PASA",
+          "condiciones_verificadas": [
+            "constructo != C3",
+            "tipo != POSTERIOR"
+          ],
+          "advertencia": "Las características de uso operativo (C3) y toda evidencia POSTERIOR quedan excluidas como predictores de una decisión previa a la publicación. Su uso introduciría información que no existía al decidir."
+        },
+        "nota": "Seleccion SOLO con datos de desarrollo (TRAIN+VALIDATION). El conjunto ciego no participa en la seleccion."
+      },
+      "PASO_08_EVALUACION": {
+        "evaluacion": {
+          "estrategia_seleccionada": "E1_MEJOR_JUEZ_INDIVIDUAL",
+          "hash_modelo": "f7fe02380e4175f60c8a836992dcb301ca6ad2f5bf8e539bbcfda3c31e2b57a2",
+          "coeficientes": {
+            "intercepto": 1.5201368080574984,
+            "pesos": [
+              3.0529879209713493
+            ]
+          },
+          "tabla_desarrollo": {
+            "escenario": "SIMULACION_SOBRE_DATOS_INSTITUCIONALES_DERIVADOS",
+            "n": 80,
+            "prevalencia": 0.575,
+            "referencias_obligatorias": [
+              "AZAR",
+              "PREDICTOR_CONSTANTE",
+              "PREVALENCIA_MUESTRA",
+              "MEJOR_JUEZ_INDIVIDUAL",
+              "ALGORITMO_COMBINADO",
+              "ALGORITMO_MEJORADO"
+            ],
+            "resultados": {
+              "E1_MEJOR_JUEZ_INDIVIDUAL": {
+                "n": 80,
+                "n_positivos": 46,
+                "n_negativos": 34,
+                "prevalencia": 0.575,
+                "discriminacion": {
+                  "auc_roc": 1.0,
+                  "auc_azar": 0.5,
+                  "auc_sobre_azar": 0.5,
+                  "pr_auc": {
+                    "valor": 1.0,
+                    "tasa_base": 0.575,
+                    "mejora_sobre_tasa_base": 0.425,
+                    "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                  },
+                  "balanced_accuracy": 0.891304,
+                  "precision": 1.0,
+                  "recall": 0.782609,
+                  "f1": 0.878049,
+                  "mcc": 0.777652,
+                  "matriz_confusion": {
+                    "tp": 36,
+                    "tn": 34,
+                    "fp": 0,
+                    "fn": 10
+                  }
+                },
+                "calibracion": {
+                  "brier": 0.089316,
+                  "brier_linea_base_constante": 0.244375,
+                  "mejora_sobre_constante": 0.155059,
+                  "log_loss": 0.29766,
+                  "log_loss_linea_base_constante": 0.681855,
+                  "ece": 0.229662,
+                  "n_bins": 10,
+                  "detalle_ece": [
+                    {
+                      "bloque": 0,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 1,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 2,
+                      "n": 34,
+                      "confianza_media": 0.270209,
+                      "frecuencia_observada": 0.0,
+                      "diferencia_absoluta": 0.270209,
+                      "peso": 0.425,
+                      "contribucion": 0.114839
+                    },
+                    {
+                      "bloque": 3,
+                      "n": 5,
+                      "confianza_media": 0.367237,
+                      "frecuencia_observada": 1.0,
+                      "diferencia_absoluta": 0.632763,
+                      "peso": 0.0625,
+                      "contribucion": 0.039548
+                    },
+                    {
+                      "bloque": 4,
+                      "n": 5,
+                      "confianza_media": 0.439591,
+                      "frecuencia_observada": 1.0,
+                      "diferencia_absoluta": 0.560409,
+                      "peso": 0.0625,
+                      "contribucion": 0.035026
+                    },
+                    {
+                      "bloque": 5,
+                      "n": 3,
+                      "confianza_media": 0.549881,
+                      "frecuencia_observada": 1.0,
+                      "diferencia_absoluta": 0.450119,
+                      "peso": 0.0375,
+                      "contribucion": 0.016879
+                    },
+                    {
+                      "bloque": 6,
+                      "n": 3,
+                      "confianza_media": 0.664464,
+                      "frecuencia_observada": 1.0,
+                      "diferencia_absoluta": 0.335536,
+                      "peso": 0.0375,
+                      "contribucion": 0.012583
+                    },
+                    {
+                      "bloque": 7,
+                      "n": 1,
+                      "confianza_media": 0.768937,
+                      "frecuencia_observada": 1.0,
+                      "diferencia_absoluta": 0.231063,
+                      "peso": 0.0125,
+                      "contribucion": 0.002888
+                    },
+                    {
+                      "bloque": 8,
+                      "n": 4,
+                      "confianza_media": 0.858599,
+                      "frecuencia_observada": 1.0,
+                      "diferencia_absoluta": 0.141401,
+                      "peso": 0.05,
+                      "contribucion": 0.00707
+                    },
+                    {
+                      "bloque": 9,
+                      "n": 25,
+                      "confianza_media": 0.997345,
+                      "frecuencia_observada": 1.0,
+                      "diferencia_absoluta": 0.002655,
+                      "peso": 0.3125,
+                      "contribucion": 0.00083
+                    }
+                  ]
+                },
+                "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+              },
+              "MEJOR_JUEZ_INDIVIDUAL": {
+                "n": 80,
+                "n_positivos": 46,
+                "n_negativos": 34,
+                "prevalencia": 0.575,
+                "discriminacion": {
+                  "auc_roc": 1.0,
+                  "auc_azar": 0.5,
+                  "auc_sobre_azar": 0.5,
+                  "pr_auc": {
+                    "valor": 1.0,
+                    "tasa_base": 0.575,
+                    "mejora_sobre_tasa_base": 0.425,
+                    "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                  },
+                  "balanced_accuracy": 0.771739,
+                  "precision": 1.0,
+                  "recall": 0.543478,
+                  "f1": 0.704225,
+                  "mcc": 0.579628,
+                  "matriz_confusion": {
+                    "tp": 25,
+                    "tn": 34,
+                    "fp": 0,
+                    "fn": 21
+                  }
+                },
+                "calibracion": {
+                  "brier": 0.21129,
+                  "brier_linea_base_constante": 0.244375,
+                  "mejora_sobre_constante": 0.033085,
+                  "log_loss": 0.609494,
+                  "log_loss_linea_base_constante": 0.681855,
+                  "ece": 0.260635,
+                  "n_bins": 10,
+                  "detalle_ece": [
+                    {
+                      "bloque": 0,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 1,
+                      "n": 43,
+                      "confianza_media": 0.154786,
+                      "frecuencia_observada": 0.209302,
+                      "diferencia_absoluta": 0.054516,
+                      "peso": 0.5375,
+                      "contribucion": 0.029302
+                    },
+                    {
+                      "bloque": 2,
+                      "n": 8,
+                      "confianza_media": 0.243858,
+                      "frecuencia_observada": 1.0,
+                      "diferencia_absoluta": 0.756142,
+                      "peso": 0.1,
+                      "contribucion": 0.075614
+                    },
+                    {
+                      "bloque": 3,
+                      "n": 4,
+                      "confianza_media": 0.334015,
+                      "frecuencia_observada": 1.0,
+                      "diferencia_absoluta": 0.665985,
+                      "peso": 0.05,
+                      "contribucion": 0.033299
+                    },
+                    {
+                      "bloque": 4,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 5,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 6,
+                      "n": 25,
+                      "confianza_media": 0.608259,
+                      "frecuencia_observada": 1.0,
+                      "diferencia_absoluta": 0.391741,
+                      "peso": 0.3125,
+                      "contribucion": 0.122419
+                    },
+                    {
+                      "bloque": 7,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 8,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 9,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    }
+                  ]
+                },
+                "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+              },
+              "AZAR": {
+                "n": 80,
+                "n_positivos": 46,
+                "n_negativos": 34,
+                "prevalencia": 0.575,
+                "discriminacion": {
+                  "auc_roc": 0.5,
+                  "auc_azar": 0.5,
+                  "auc_sobre_azar": 0.0,
+                  "pr_auc": {
+                    "valor": 0.549133,
+                    "tasa_base": 0.575,
+                    "mejora_sobre_tasa_base": -0.025867,
+                    "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                  },
+                  "balanced_accuracy": 0.5,
+                  "precision": 0.575,
+                  "recall": 1.0,
+                  "f1": 0.730159,
+                  "mcc": null,
+                  "matriz_confusion": {
+                    "tp": 46,
+                    "tn": 0,
+                    "fp": 34,
+                    "fn": 0
+                  }
+                },
+                "calibracion": {
+                  "brier": 0.25,
+                  "brier_linea_base_constante": 0.244375,
+                  "mejora_sobre_constante": -0.005625,
+                  "log_loss": 0.693147,
+                  "log_loss_linea_base_constante": 0.681855,
+                  "ece": 0.075,
+                  "n_bins": 10,
+                  "detalle_ece": [
+                    {
+                      "bloque": 0,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 1,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 2,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 3,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 4,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 5,
+                      "n": 80,
+                      "confianza_media": 0.5,
+                      "frecuencia_observada": 0.575,
+                      "diferencia_absoluta": 0.075,
+                      "peso": 1.0,
+                      "contribucion": 0.075
+                    },
+                    {
+                      "bloque": 6,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 7,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 8,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 9,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    }
+                  ]
+                },
+                "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+              },
+              "PREDICTOR_CONSTANTE": {
+                "n": 80,
+                "n_positivos": 46,
+                "n_negativos": 34,
+                "prevalencia": 0.575,
+                "discriminacion": {
+                  "auc_roc": 0.5,
+                  "auc_azar": 0.5,
+                  "auc_sobre_azar": 0.0,
+                  "pr_auc": {
+                    "valor": 0.549133,
+                    "tasa_base": 0.575,
+                    "mejora_sobre_tasa_base": -0.025867,
+                    "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                  },
+                  "balanced_accuracy": 0.5,
+                  "precision": 0.575,
+                  "recall": 1.0,
+                  "f1": 0.730159,
+                  "mcc": null,
+                  "matriz_confusion": {
+                    "tp": 46,
+                    "tn": 0,
+                    "fp": 34,
+                    "fn": 0
+                  }
+                },
+                "calibracion": {
+                  "brier": 0.244375,
+                  "brier_linea_base_constante": 0.244375,
+                  "mejora_sobre_constante": 0.0,
+                  "log_loss": 0.681855,
+                  "log_loss_linea_base_constante": 0.681855,
+                  "ece": 0.0,
+                  "n_bins": 10,
+                  "detalle_ece": [
+                    {
+                      "bloque": 0,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 1,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 2,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 3,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 4,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 5,
+                      "n": 80,
+                      "confianza_media": 0.575,
+                      "frecuencia_observada": 0.575,
+                      "diferencia_absoluta": 0.0,
+                      "peso": 1.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 6,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 7,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 8,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 9,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    }
+                  ]
+                },
+                "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+              }
+            },
+            "nota": "Toda fila se compara con el azar (AUC 0,50) y con el predictor constante (prevalencia). Un AUC cercano a 0,50 indica ausencia de capacidad discriminativa, con independencia de la calibración."
+          },
+          "tabla_test": {
+            "escenario": "SIMULACION_SOBRE_DATOS_INSTITUCIONALES_DERIVADOS",
+            "n": 20,
+            "prevalencia": 0.6,
+            "referencias_obligatorias": [
+              "AZAR",
+              "PREDICTOR_CONSTANTE",
+              "PREVALENCIA_MUESTRA",
+              "MEJOR_JUEZ_INDIVIDUAL",
+              "ALGORITMO_COMBINADO",
+              "ALGORITMO_MEJORADO"
+            ],
+            "resultados": {
+              "E1_MEJOR_JUEZ_INDIVIDUAL": {
+                "n": 20,
+                "n_positivos": 12,
+                "n_negativos": 8,
+                "prevalencia": 0.6,
+                "discriminacion": {
+                  "auc_roc": 1.0,
+                  "auc_azar": 0.5,
+                  "auc_sobre_azar": 0.5,
+                  "pr_auc": {
+                    "valor": 1.0,
+                    "tasa_base": 0.6,
+                    "mejora_sobre_tasa_base": 0.4,
+                    "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                  },
+                  "balanced_accuracy": 0.958333,
+                  "precision": 1.0,
+                  "recall": 0.916667,
+                  "f1": 0.956522,
+                  "mcc": 0.902671,
+                  "matriz_confusion": {
+                    "tp": 11,
+                    "tn": 8,
+                    "fp": 0,
+                    "fn": 1
+                  }
+                },
+                "calibracion": {
+                  "brier": 0.059934,
+                  "brier_linea_base_constante": 0.24,
+                  "mejora_sobre_constante": 0.180066,
+                  "log_loss": 0.225148,
+                  "log_loss_linea_base_constante": 0.673012,
+                  "ece": 0.184475,
+                  "n_bins": 10,
+                  "detalle_ece": [
+                    {
+                      "bloque": 0,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 1,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 2,
+                      "n": 6,
+                      "confianza_media": 0.270209,
+                      "frecuencia_observada": 0.0,
+                      "diferencia_absoluta": 0.270209,
+                      "peso": 0.3,
+                      "contribucion": 0.081063
+                    },
+                    {
+                      "bloque": 3,
+                      "n": 2,
+                      "confianza_media": 0.372754,
+                      "frecuencia_observada": 0.0,
+                      "diferencia_absoluta": 0.372754,
+                      "peso": 0.1,
+                      "contribucion": 0.037275
+                    },
+                    {
+                      "bloque": 4,
+                      "n": 1,
+                      "confianza_media": 0.467101,
+                      "frecuencia_observada": 1.0,
+                      "diferencia_absoluta": 0.532899,
+                      "peso": 0.05,
+                      "contribucion": 0.026645
+                    },
+                    {
+                      "bloque": 5,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 6,
+                      "n": 1,
+                      "confianza_media": 0.613747,
+                      "frecuencia_observada": 1.0,
+                      "diferencia_absoluta": 0.386253,
+                      "peso": 0.05,
+                      "contribucion": 0.019313
+                    },
+                    {
+                      "bloque": 7,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 8,
+                      "n": 3,
+                      "confianza_media": 0.871666,
+                      "frecuencia_observada": 1.0,
+                      "diferencia_absoluta": 0.128334,
+                      "peso": 0.15,
+                      "contribucion": 0.01925
+                    },
+                    {
+                      "bloque": 9,
+                      "n": 7,
+                      "confianza_media": 0.997345,
+                      "frecuencia_observada": 1.0,
+                      "diferencia_absoluta": 0.002655,
+                      "peso": 0.35,
+                      "contribucion": 0.000929
+                    }
+                  ]
+                },
+                "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+              },
+              "AZAR": {
+                "n": 20,
+                "n_positivos": 12,
+                "n_negativos": 8,
+                "prevalencia": 0.6,
+                "discriminacion": {
+                  "auc_roc": 0.5,
+                  "auc_azar": 0.5,
+                  "auc_sobre_azar": 0.0,
+                  "pr_auc": {
+                    "valor": 0.605157,
+                    "tasa_base": 0.6,
+                    "mejora_sobre_tasa_base": 0.005157,
+                    "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                  },
+                  "balanced_accuracy": 0.5,
+                  "precision": 0.6,
+                  "recall": 1.0,
+                  "f1": 0.75,
+                  "mcc": null,
+                  "matriz_confusion": {
+                    "tp": 12,
+                    "tn": 0,
+                    "fp": 8,
+                    "fn": 0
+                  }
+                },
+                "calibracion": {
+                  "brier": 0.25,
+                  "brier_linea_base_constante": 0.24,
+                  "mejora_sobre_constante": -0.01,
+                  "log_loss": 0.693147,
+                  "log_loss_linea_base_constante": 0.673012,
+                  "ece": 0.1,
+                  "n_bins": 10,
+                  "detalle_ece": [
+                    {
+                      "bloque": 0,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 1,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 2,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 3,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 4,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 5,
+                      "n": 20,
+                      "confianza_media": 0.5,
+                      "frecuencia_observada": 0.6,
+                      "diferencia_absoluta": 0.1,
+                      "peso": 1.0,
+                      "contribucion": 0.1
+                    },
+                    {
+                      "bloque": 6,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 7,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 8,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 9,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    }
+                  ]
+                },
+                "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+              },
+              "PREDICTOR_CONSTANTE": {
+                "n": 20,
+                "n_positivos": 12,
+                "n_negativos": 8,
+                "prevalencia": 0.6,
+                "discriminacion": {
+                  "auc_roc": 0.5,
+                  "auc_azar": 0.5,
+                  "auc_sobre_azar": 0.0,
+                  "pr_auc": {
+                    "valor": 0.605157,
+                    "tasa_base": 0.6,
+                    "mejora_sobre_tasa_base": 0.005157,
+                    "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                  },
+                  "balanced_accuracy": 0.5,
+                  "precision": 0.6,
+                  "recall": 1.0,
+                  "f1": 0.75,
+                  "mcc": null,
+                  "matriz_confusion": {
+                    "tp": 12,
+                    "tn": 0,
+                    "fp": 8,
+                    "fn": 0
+                  }
+                },
+                "calibracion": {
+                  "brier": 0.24,
+                  "brier_linea_base_constante": 0.24,
+                  "mejora_sobre_constante": 0.0,
+                  "log_loss": 0.673012,
+                  "log_loss_linea_base_constante": 0.673012,
+                  "ece": 0.0,
+                  "n_bins": 10,
+                  "detalle_ece": [
+                    {
+                      "bloque": 0,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 1,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 2,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 3,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 4,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 5,
+                      "n": 20,
+                      "confianza_media": 0.6,
+                      "frecuencia_observada": 0.6,
+                      "diferencia_absoluta": 0.0,
+                      "peso": 1.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 6,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 7,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 8,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    },
+                    {
+                      "bloque": 9,
+                      "n": 0,
+                      "confianza_media": null,
+                      "frecuencia_observada": null,
+                      "diferencia_absoluta": null,
+                      "peso": 0.0,
+                      "contribucion": 0.0
+                    }
+                  ]
+                },
+                "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+              }
+            },
+            "nota": "Toda fila se compara con el azar (AUC 0,50) y con el predictor constante (prevalencia). Un AUC cercano a 0,50 indica ausencia de capacidad discriminativa, con independencia de la calibración."
+          },
+          "recall_at_10_dev": {
+            "k": 0.1,
+            "n_revisadas": 8,
+            "positivos_capturados": 8,
+            "positivos_totales": 46,
+            "recall_at_k": 0.173913,
+            "precision_at_k": 1.0
+          }
+        },
+        "acta_ciego": {
+          "consumido": true,
+          "n_evaluaciones": 1,
+          "motivo_primera_evaluacion": "Evaluacion final reservada, una sola vez, con el modelo congelado.",
+          "hash_modelo_evaluado": "f7fe02380e4175f60c8a836992dcb301ca6ad2f5bf8e539bbcfda3c31e2b57a2",
+          "huella": "daf40298935e2d3a",
+          "regla": "El conjunto ciego se evalúa una sola vez, con el modelo congelado, y no participa en ninguna decisión de diseño."
+        },
+        "calibracion_nota": "La calibracion se separa de la discriminacion. Un modelo puede mejorar Brier, ECE o Log Loss sin mejorar el AUC."
+      },
+      "PASO_09_INCERTIDUMBRE": {
+        "bootstrap_auc_desarrollo": {
+          "metodo_remuestreo": "filas",
+          "metodo_ic": "percentil",
+          "n_replicas_solicitadas": 1000,
+          "n_replicas_validas": 1000,
+          "semilla": 20260707,
+          "confianza": 0.95,
+          "estimacion_puntual": 1.0,
+          "error_estandar": 0.0,
+          "intervalo": [
+            1.0,
+            1.0
+          ],
+          "advertencia_pseudorreplicacion": "Intervalos calculados por bootstrap de filas. Si existen grupos relacionados (asignatura, docente, institución), esta estimación es demasiado optimista y debe recalcularse por grupos."
+        },
+        "n_replicas": 1000,
+        "unidad_remuestreo": "unidad analitica (no fila)",
+        "advertencia": "El bootstrap no constituye validacion externa ni evidencia de generalizacion. Con muestras pequenas los intervalos son inestables."
+      },
+      "PASO_10_ITERACION_Y_GOBERNANZA": {
+        "gobernanza": {
+          "n": 100,
+          "distribucion_estados": {
+            "APOYAR_PUBLICACION": 44,
+            "DEVOLVER_PARA_AJUSTE": 47,
+            "REQUIERE_REVISION_HUMANA": 9
+          },
+          "distribucion_pct": {
+            "APOYAR_PUBLICACION": 44.0,
+            "DEVOLVER_PARA_AJUSTE": 47.0,
+            "REQUIERE_REVISION_HUMANA": 9.0
+          },
+          "n_requieren_humano": 9,
+          "tasa_escalamiento": 0.09,
+          "umbral_escalamiento_incertidumbre": 0.6,
+          "banda_indiferencia": [
+            0.4,
+            0.6
+          ],
+          "umbral_apoyo_probabilidad": 0.7,
+          "nota": "La tasa de escalamiento mide la gobernanza efectiva. Un algoritmo con tasa cero no esta aplicando control de incertidumbre.",
+          "autoridad_institucional_otorgada": false
+        },
+        "verificacion_sin_autoridad": {
+          "n_recomendaciones": 100,
+          "n_con_autoridad_institucional": 0,
+          "unidades_infractoras": [],
+          "veredicto": "PASA",
+          "regla": "El algoritmo no adquiere autoridad institucional por obtener una probabilidad alta. Ninguna recomendacion puede declararse decision institucional."
+        },
+        "iteraciones_ejecutadas": [
+          "ITERACION_0_LINEA_BASE"
+        ],
+        "nota": "La comparacion de flujos H-SIM / A-IA / H+A se RETIRA: en R06 la referencia era funcion determinista de la autoridad, por lo que la comparacion medía una identidad."
+      }
+    },
+    "advertencias": [
+      "SIMULACION SOBRE DATOS INSTITUCIONALES DERIVADOS. No es validacion institucional ni humana real.",
+      "El AUC de este escenario NO se presenta como validacion del algoritmo: la referencia usa las mismas evidencias que el discriminador recibe, por lo que un AUC alto mide reproducir un criterio determinista.",
+      "El uso operativo (ocupacion) NO se usa como predictor ni como componente del juicio de calidad.",
+      "Las entrevistas del perfil humano son reconstruccion cualitativa del proceso, no evaluacion de estas unidades."
+    ]
+  },
+  "escenario_b": {
+    "escenario": "SIMULACION_SINTETICA_CONTROLADA",
+    "version_benchmark": "R07-BENCH-1.0.0",
+    "especificacion": {
+      "version": "R07-BENCH-1.0.0",
+      "n_muestras": 600,
+      "n_caracteristicas": 8,
+      "ruido": 0.05,
+      "prevalencia_objetivo": 0.5,
+      "coeficientes": [
+        1.2,
+        0.95,
+        0.8,
+        0.65,
+        0.5,
+        0.4,
+        0.3,
+        0.25
+      ],
+      "umbral": 0.0,
+      "semilla": 20260707,
+      "regla_publicada": "y = 1[ sum_k w_k * z_k + eps > 0 ], con z_k ~ N(0,1) estandarizadas y eps ~ Logistico(0, ruido). Los pesos w_k estan declarados en 'coeficientes'. La etiqueta NO depende de ninguna prediccion de juez ni de modelo alguno.",
+      "etiqueta_escenario": "SIMULACION_SINTETICA_CONTROLADA"
+    },
+    "resultados_por_ruido": {
+      "ruido_0.05": {
+        "ruido": 0.05,
+        "n_muestras": 600,
+        "prevalencia": 0.501667,
+        "auc_validacion_cruzada": 0.998578,
+        "hash_dataset": "0197236debcf5e137e4f4c356f1802f08f9a21f17b937ef7dc984cae734c897e",
+        "alcanza_objetivo_090": true
+      },
+      "ruido_0.15": {
+        "ruido": 0.15,
+        "n_muestras": 600,
+        "prevalencia": 0.501667,
+        "auc_validacion_cruzada": 0.986011,
+        "hash_dataset": "4ac8a23255a6e6357a35c6325605da54fd5852b26d1c41aa36bd57b5aca908c5",
+        "alcanza_objetivo_090": true
+      },
+      "ruido_0.30": {
+        "ruido": 0.3,
+        "n_muestras": 600,
+        "prevalencia": 0.491667,
+        "auc_validacion_cruzada": 0.965868,
+        "hash_dataset": "907d213954545705df7df2f8966a0225813e99dc6778dbf7415d4290afb3e001",
+        "alcanza_objetivo_090": true
+      }
+    },
+    "prueba_permutacion": {
+      "n_permutaciones": 100,
+      "auc_medio": 0.496857,
+      "auc_desviacion": 0.033007,
+      "auc_minimo": 0.425749,
+      "auc_maximo": 0.562606,
+      "desviacion_de_azar": 0.003143,
+      "tolerancia": 0.05,
+      "veredicto": "PASA",
+      "interpretacion": "El AUC con etiquetas permutadas cae al nivel del azar: no hay fuga de la etiqueta hacia las características."
+    },
+    "objetivo_auc_090_ruido_bajo": true,
+    "veredicto": "PASA",
+    "advertencia": "Benchmark sintético controlado. No es rendimiento sobre la Universidad. No se agrega con el escenario institucional.",
+    "fecha_ejecucion": "2026-12-11T03:59:34.930781+00:00",
+    "version_nucleo": "R07-CORE-1.0.0",
+    "estado": "NO_VALIDADO_REFERENCIA_INDEPENDIENTE_PENDIENTE"
+  },
+  "verificacion_separacion": {
+    "etiqueta_a": "SIMULACION_SOBRE_DATOS_INSTITUCIONALES_DERIVADOS",
+    "etiqueta_b": "SIMULACION_SINTETICA_CONTROLADA",
+    "separados": true,
+    "problemas": [],
+    "veredicto": "PASA",
+    "regla": "Prohibido agregar las métricas de los dos escenarios o presentar el benchmark sintético como rendimiento sobre la institución."
+  },
+  "declaraciones_prohibidas_no_emitidas": [
+    "VALIDACION_HUMANA_REAL",
+    "VALIDACION_INSTITUCIONAL_REAL",
+    "INSTITUCIONALIZADO_VERIFICADO",
+    "GENERALIZACION_EMPIRICA_ENTRE_DOMINIOS",
+    "SUPERIORIDAD_DE_UN_FLUJO",
+    "R07_VALIDADO"
+  ],
+  "seleccion": {
+    "periodo": "2026-1S",
+    "ruta": "D:\\Proyectos\\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\\10_RefeConten\\data 25-26\\data 26\\Oferta academica por 2026-1S.xlsx",
+    "sha256": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+    "sha256_post": "47d76e679735f7e3c2e0b7470a3ea5e1eb4a4b61600ed8490800f6268846e1b0",
+    "no_modificada": true,
+    "n_columnas": 28,
+    "universo_unidades": 4274,
+    "unidades_validas": 4274,
+    "n_seleccionadas": 100,
+    "metodo_seleccion": "muestreo estratificado reproducible",
+    "estratos": {
+      "creditos=True|docente=True": 58,
+      "creditos=False|docente=False": 26,
+      "creditos=True|docente=False": 14,
+      "creditos=False|docente=True": 2
+    },
+    "semilla_seleccion": 20260707,
+    "inventario": {
+      "filas_datos": 31944,
+      "unidades": 4274,
+      "inscritos_mayor_capacidad": 5
+    }
+  }
+}

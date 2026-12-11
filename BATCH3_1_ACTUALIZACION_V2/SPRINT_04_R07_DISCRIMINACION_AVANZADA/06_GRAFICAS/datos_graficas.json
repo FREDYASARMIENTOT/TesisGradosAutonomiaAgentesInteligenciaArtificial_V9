@@ -1,0 +1,2428 @@
+{
+  "ronda": "R07",
+  "politica": "Toda serie proviene del JSON de ejecucion. Si una figura no pudo construirse, se declara el motivo y NO se genera.",
+  "figuras_generadas": [
+    {
+      "archivo": "F01_comparacion_estrategias_2026-1S.png",
+      "periodo": "2026-1S",
+      "titulo": "Comparacion de estrategias de discriminacion",
+      "fuente_json": "escenario_a.pasos.PASO_07_DISCRIMINADOR.comparacion_estrategias.resultados[*].auc_medio"
+    },
+    {
+      "archivo": "F02_calibracion_2026-1S.png",
+      "periodo": "2026-1S",
+      "titulo": "Curva de calibracion por bloques (desarrollo)",
+      "fuente_json": "escenario_a.pasos.PASO_08_EVALUACION.evaluacion.tabla_desarrollo.resultados[*].calibracion.detalle_ece"
+    },
+    {
+      "archivo": "F03_bootstrap_2026-1S.png",
+      "periodo": "2026-1S",
+      "titulo": "Bootstrap del AUC: filas frente a grupos por id_asignatura",
+      "fuente_json": "escenario_a.pasos.PASO_09_INCERTIDUMBRE.bootstrap_auc_desarrollo + recalculo agrupado"
+    },
+    {
+      "archivo": "F04_rendimiento_particiones_2026-1S.png",
+      "periodo": "2026-1S",
+      "titulo": "Rendimiento por particion (AUC y Brier)",
+      "fuente_json": "escenario_a.pasos.PASO_08_EVALUACION.evaluacion.tabla_desarrollo|tabla_test"
+    },
+    {
+      "archivo": "F05_benchmark_2026-1S.png",
+      "periodo": "2026-1S",
+      "titulo": "Escenario B: AUC por ruido y prueba de permutacion",
+      "fuente_json": "escenario_b.resultados_por_ruido + escenario_b.prueba_permutacion"
+    },
+    {
+      "archivo": "F06_gobernanza_2026-1S.png",
+      "periodo": "2026-1S",
+      "titulo": "Gobernanza HITL: distribucion de estados",
+      "fuente_json": "escenario_a.pasos.PASO_10_ITERACION_Y_GOBERNANZA.gobernanza.distribucion_estados"
+    },
+    {
+      "archivo": "F01_comparacion_estrategias_2026-1E.png",
+      "periodo": "2026-1E",
+      "titulo": "Comparacion de estrategias de discriminacion",
+      "fuente_json": "escenario_a.pasos.PASO_07_DISCRIMINADOR.comparacion_estrategias.resultados[*].auc_medio"
+    },
+    {
+      "archivo": "F02_calibracion_2026-1E.png",
+      "periodo": "2026-1E",
+      "titulo": "Curva de calibracion por bloques (desarrollo)",
+      "fuente_json": "escenario_a.pasos.PASO_08_EVALUACION.evaluacion.tabla_desarrollo.resultados[*].calibracion.detalle_ece"
+    },
+    {
+      "archivo": "F03_bootstrap_2026-1E.png",
+      "periodo": "2026-1E",
+      "titulo": "Bootstrap del AUC: filas frente a grupos por id_asignatura",
+      "fuente_json": "escenario_a.pasos.PASO_09_INCERTIDUMBRE.bootstrap_auc_desarrollo + recalculo agrupado"
+    },
+    {
+      "archivo": "F04_rendimiento_particiones_2026-1E.png",
+      "periodo": "2026-1E",
+      "titulo": "Rendimiento por particion (AUC y Brier)",
+      "fuente_json": "escenario_a.pasos.PASO_08_EVALUACION.evaluacion.tabla_desarrollo|tabla_test"
+    },
+    {
+      "archivo": "F05_benchmark_2026-1E.png",
+      "periodo": "2026-1E",
+      "titulo": "Escenario B: AUC por ruido y prueba de permutacion",
+      "fuente_json": "escenario_b.resultados_por_ruido + escenario_b.prueba_permutacion"
+    },
+    {
+      "archivo": "F06_gobernanza_2026-1E.png",
+      "periodo": "2026-1E",
+      "titulo": "Gobernanza HITL: distribucion de estados",
+      "fuente_json": "escenario_a.pasos.PASO_10_ITERACION_Y_GOBERNANZA.gobernanza.distribucion_estados"
+    }
+  ],
+  "figuras_no_generadas": [
+    {
+      "figura": "F07_curva_ROC",
+      "motivo": "El JSON NO publica los puntos de la curva ROC. Publica solo el escalar auc_roc y la matriz de confusion. Con un unico punto (FPR, TPR) por flujo no se puede trazar una curva: generarla exigiria inventar puntos intermedios. NO SE GENERA."
+    },
+    {
+      "figura": "F08_curva_precision_recall",
+      "motivo": "El JSON NO publica los puntos de la curva Precision-Recall. Publica solo pr_auc como escalar y la tasa base. Trazar la curva exigiria inventar la serie. NO SE GENERA."
+    },
+    {
+      "figura": "F09_distribucion_replicas_bootstrap",
+      "motivo": "El JSON publica del bootstrap unicamente el resumen (estimacion_puntual, error_estandar, intervalo). NO publica el vector de replicas, de modo que no existe serie que histogramar. La figura F03 representa el intervalo, que si esta publicado. NO SE GENERA el histograma."
+    }
+  ],
+  "series_por_periodo": {
+    "2026-1S": {
+      "periodo": "2026-1S",
+      "origen": {
+        "json_ejecucion": "D:\\Proyectos\\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\\BATCH3_1_ACTUALIZACION_V2\\SPRINT_04_R07_DISCRIMINACION_AVANZADA\\07_EXPORTACIONES\\_regen\\R07_2026_1S\\RESULTADO_R07_2026_1S.json",
+        "nota": "Todas las series provienen del JSON de ejecucion. No se agrego ninguna serie externa."
+      },
+      "series": {
+        "comparacion_estrategias": {
+          "resultados": {
+            "E1_MEJOR_JUEZ_INDIVIDUAL": {
+              "estrategia": "E1_MEJOR_JUEZ_INDIVIDUAL",
+              "auc_medio": 1.0,
+              "auc_por_pliegue": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "desviacion": 0.0,
+              "complejidad": 1,
+              "n_caracteristicas_usadas": 1,
+              "parametros": {
+                "mejor_juez": "J2_COBERTURA_DOCENTE"
+              },
+              "nota": "Un solo juez, sin combinación."
+            },
+            "E2_LOGISTICA_REGULARIZADA_L2": {
+              "estrategia": "E2_LOGISTICA_REGULARIZADA_L2",
+              "auc_medio": 0.975608,
+              "auc_por_pliegue": [
+                1.0,
+                0.952381,
+                0.904762,
+                1.0,
+                1.0,
+                0.983333,
+                0.984127,
+                0.936508,
+                1.0,
+                1.0,
+                1.0,
+                0.984127,
+                1.0,
+                0.888889,
+                1.0
+              ],
+              "desviacion": 0.03739,
+              "complejidad": 4,
+              "n_caracteristicas_usadas": 5,
+              "parametros": {
+                "C": 1.0,
+                "penalty": "l2",
+                "estandarizado": true
+              },
+              "nota": "Maneja la correlación entre jueces mediante regularización."
+            },
+            "E3_COMBINACION_PONDERADA": {
+              "estrategia": "E3_COMBINACION_PONDERADA",
+              "auc_medio": 0.938148,
+              "auc_por_pliegue": [
+                1.0,
+                0.952381,
+                0.888889,
+                0.904762,
+                0.936508,
+                0.916667,
+                0.952381,
+                0.936508,
+                0.952381,
+                1.0,
+                0.933333,
+                0.936508,
+                0.968254,
+                0.809524,
+                0.984127
+              ],
+              "desviacion": 0.047703,
+              "complejidad": 3,
+              "n_caracteristicas_usadas": 5,
+              "parametros": {
+                "pesos": {
+                  "J1_ESTRUCTURA_ACADEMICA": 0.319898,
+                  "J2_COBERTURA_DOCENTE": 0.541279,
+                  "J3_COHERENCIA_INTERNA": 0.138823,
+                  "J4_COMPLETITUD_EFECTIVA": 0.0,
+                  "J5_INTEGRIDAD_REFERENCIAS": 0.0
+                },
+                "criterio": "aporte individual medido en desarrollo"
+              },
+              "nota": "Pesos ajustados solo con datos de desarrollo."
+            },
+            "E4_MODELO_SIMPLE": {
+              "estrategia": "E4_MODELO_SIMPLE",
+              "auc_medio": 1.0,
+              "auc_por_pliegue": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "desviacion": 0.0,
+              "complejidad": 2,
+              "n_caracteristicas_usadas": 1,
+              "parametros": {
+                "caracteristicas": [
+                  "J2_COBERTURA_DOCENTE"
+                ]
+              },
+              "nota": "Modelo simple con una o dos características."
+            }
+          },
+          "estrategia_seleccionada": "E1_MEJOR_JUEZ_INDIVIDUAL",
+          "auc_desarrollo_seleccionado": 1.0,
+          "empates_detectados": [
+            "E1_MEJOR_JUEZ_INDIVIDUAL",
+            "E4_MODELO_SIMPLE"
+          ],
+          "motivo_seleccion": "Empate en AUC; se elige E1_MEJOR_JUEZ_INDIVIDUAL por menor complejidad (1).",
+          "criterio": "mejor AUC medio en desarrollo; empates por menor complejidad",
+          "datos_usados": "SOLO desarrollo (TRAIN+VALIDATION). El ciego no se consultó."
+        },
+        "tabla_desarrollo": {
+          "escenario": "SIMULACION_SOBRE_DATOS_INSTITUCIONALES_DERIVADOS",
+          "n": 80,
+          "prevalencia": 0.575,
+          "referencias_obligatorias": [
+            "AZAR",
+            "PREDICTOR_CONSTANTE",
+            "PREVALENCIA_MUESTRA",
+            "MEJOR_JUEZ_INDIVIDUAL",
+            "ALGORITMO_COMBINADO",
+            "ALGORITMO_MEJORADO"
+          ],
+          "resultados": {
+            "E1_MEJOR_JUEZ_INDIVIDUAL": {
+              "n": 80,
+              "n_positivos": 46,
+              "n_negativos": 34,
+              "prevalencia": 0.575,
+              "discriminacion": {
+                "auc_roc": 1.0,
+                "auc_azar": 0.5,
+                "auc_sobre_azar": 0.5,
+                "pr_auc": {
+                  "valor": 1.0,
+                  "tasa_base": 0.575,
+                  "mejora_sobre_tasa_base": 0.425,
+                  "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                },
+                "balanced_accuracy": 0.891304,
+                "precision": 1.0,
+                "recall": 0.782609,
+                "f1": 0.878049,
+                "mcc": 0.777652,
+                "matriz_confusion": {
+                  "tp": 36,
+                  "tn": 34,
+                  "fp": 0,
+                  "fn": 10
+                }
+              },
+              "calibracion": {
+                "brier": 0.089316,
+                "brier_linea_base_constante": 0.244375,
+                "mejora_sobre_constante": 0.155059,
+                "log_loss": 0.29766,
+                "log_loss_linea_base_constante": 0.681855,
+                "ece": 0.229662,
+                "n_bins": 10,
+                "detalle_ece": [
+                  {
+                    "bloque": 0,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 1,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 2,
+                    "n": 34,
+                    "confianza_media": 0.270209,
+                    "frecuencia_observada": 0.0,
+                    "diferencia_absoluta": 0.270209,
+                    "peso": 0.425,
+                    "contribucion": 0.114839
+                  },
+                  {
+                    "bloque": 3,
+                    "n": 5,
+                    "confianza_media": 0.367237,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.632763,
+                    "peso": 0.0625,
+                    "contribucion": 0.039548
+                  },
+                  {
+                    "bloque": 4,
+                    "n": 5,
+                    "confianza_media": 0.439591,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.560409,
+                    "peso": 0.0625,
+                    "contribucion": 0.035026
+                  },
+                  {
+                    "bloque": 5,
+                    "n": 3,
+                    "confianza_media": 0.549881,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.450119,
+                    "peso": 0.0375,
+                    "contribucion": 0.016879
+                  },
+                  {
+                    "bloque": 6,
+                    "n": 3,
+                    "confianza_media": 0.664464,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.335536,
+                    "peso": 0.0375,
+                    "contribucion": 0.012583
+                  },
+                  {
+                    "bloque": 7,
+                    "n": 1,
+                    "confianza_media": 0.768937,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.231063,
+                    "peso": 0.0125,
+                    "contribucion": 0.002888
+                  },
+                  {
+                    "bloque": 8,
+                    "n": 4,
+                    "confianza_media": 0.858599,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.141401,
+                    "peso": 0.05,
+                    "contribucion": 0.00707
+                  },
+                  {
+                    "bloque": 9,
+                    "n": 25,
+                    "confianza_media": 0.997345,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.002655,
+                    "peso": 0.3125,
+                    "contribucion": 0.00083
+                  }
+                ]
+              },
+              "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+            },
+            "MEJOR_JUEZ_INDIVIDUAL": {
+              "n": 80,
+              "n_positivos": 46,
+              "n_negativos": 34,
+              "prevalencia": 0.575,
+              "discriminacion": {
+                "auc_roc": 1.0,
+                "auc_azar": 0.5,
+                "auc_sobre_azar": 0.5,
+                "pr_auc": {
+                  "valor": 1.0,
+                  "tasa_base": 0.575,
+                  "mejora_sobre_tasa_base": 0.425,
+                  "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                },
+                "balanced_accuracy": 0.771739,
+                "precision": 1.0,
+                "recall": 0.543478,
+                "f1": 0.704225,
+                "mcc": 0.579628,
+                "matriz_confusion": {
+                  "tp": 25,
+                  "tn": 34,
+                  "fp": 0,
+                  "fn": 21
+                }
+              },
+              "calibracion": {
+                "brier": 0.21129,
+                "brier_linea_base_constante": 0.244375,
+                "mejora_sobre_constante": 0.033085,
+                "log_loss": 0.609494,
+                "log_loss_linea_base_constante": 0.681855,
+                "ece": 0.260635,
+                "n_bins": 10,
+                "detalle_ece": [
+                  {
+                    "bloque": 0,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 1,
+                    "n": 43,
+                    "confianza_media": 0.154786,
+                    "frecuencia_observada": 0.209302,
+                    "diferencia_absoluta": 0.054516,
+                    "peso": 0.5375,
+                    "contribucion": 0.029302
+                  },
+                  {
+                    "bloque": 2,
+                    "n": 8,
+                    "confianza_media": 0.243858,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.756142,
+                    "peso": 0.1,
+                    "contribucion": 0.075614
+                  },
+                  {
+                    "bloque": 3,
+                    "n": 4,
+                    "confianza_media": 0.334015,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.665985,
+                    "peso": 0.05,
+                    "contribucion": 0.033299
+                  },
+                  {
+                    "bloque": 4,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 5,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 6,
+                    "n": 25,
+                    "confianza_media": 0.608259,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.391741,
+                    "peso": 0.3125,
+                    "contribucion": 0.122419
+                  },
+                  {
+                    "bloque": 7,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 8,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 9,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  }
+                ]
+              },
+              "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+            },
+            "AZAR": {
+              "n": 80,
+              "n_positivos": 46,
+              "n_negativos": 34,
+              "prevalencia": 0.575,
+              "discriminacion": {
+                "auc_roc": 0.5,
+                "auc_azar": 0.5,
+                "auc_sobre_azar": 0.0,
+                "pr_auc": {
+                  "valor": 0.549133,
+                  "tasa_base": 0.575,
+                  "mejora_sobre_tasa_base": -0.025867,
+                  "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                },
+                "balanced_accuracy": 0.5,
+                "precision": 0.575,
+                "recall": 1.0,
+                "f1": 0.730159,
+                "mcc": null,
+                "matriz_confusion": {
+                  "tp": 46,
+                  "tn": 0,
+                  "fp": 34,
+                  "fn": 0
+                }
+              },
+              "calibracion": {
+                "brier": 0.25,
+                "brier_linea_base_constante": 0.244375,
+                "mejora_sobre_constante": -0.005625,
+                "log_loss": 0.693147,
+                "log_loss_linea_base_constante": 0.681855,
+                "ece": 0.075,
+                "n_bins": 10,
+                "detalle_ece": [
+                  {
+                    "bloque": 0,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 1,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 2,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 3,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 4,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 5,
+                    "n": 80,
+                    "confianza_media": 0.5,
+                    "frecuencia_observada": 0.575,
+                    "diferencia_absoluta": 0.075,
+                    "peso": 1.0,
+                    "contribucion": 0.075
+                  },
+                  {
+                    "bloque": 6,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 7,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 8,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 9,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  }
+                ]
+              },
+              "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+            },
+            "PREDICTOR_CONSTANTE": {
+              "n": 80,
+              "n_positivos": 46,
+              "n_negativos": 34,
+              "prevalencia": 0.575,
+              "discriminacion": {
+                "auc_roc": 0.5,
+                "auc_azar": 0.5,
+                "auc_sobre_azar": 0.0,
+                "pr_auc": {
+                  "valor": 0.549133,
+                  "tasa_base": 0.575,
+                  "mejora_sobre_tasa_base": -0.025867,
+                  "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                },
+                "balanced_accuracy": 0.5,
+                "precision": 0.575,
+                "recall": 1.0,
+                "f1": 0.730159,
+                "mcc": null,
+                "matriz_confusion": {
+                  "tp": 46,
+                  "tn": 0,
+                  "fp": 34,
+                  "fn": 0
+                }
+              },
+              "calibracion": {
+                "brier": 0.244375,
+                "brier_linea_base_constante": 0.244375,
+                "mejora_sobre_constante": 0.0,
+                "log_loss": 0.681855,
+                "log_loss_linea_base_constante": 0.681855,
+                "ece": 0.0,
+                "n_bins": 10,
+                "detalle_ece": [
+                  {
+                    "bloque": 0,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 1,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 2,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 3,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 4,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 5,
+                    "n": 80,
+                    "confianza_media": 0.575,
+                    "frecuencia_observada": 0.575,
+                    "diferencia_absoluta": 0.0,
+                    "peso": 1.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 6,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 7,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 8,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 9,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  }
+                ]
+              },
+              "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+            }
+          },
+          "nota": "Toda fila se compara con el azar (AUC 0,50) y con el predictor constante (prevalencia). Un AUC cercano a 0,50 indica ausencia de capacidad discriminativa, con independencia de la calibración."
+        },
+        "tabla_test": {
+          "escenario": "SIMULACION_SOBRE_DATOS_INSTITUCIONALES_DERIVADOS",
+          "n": 20,
+          "prevalencia": 0.6,
+          "referencias_obligatorias": [
+            "AZAR",
+            "PREDICTOR_CONSTANTE",
+            "PREVALENCIA_MUESTRA",
+            "MEJOR_JUEZ_INDIVIDUAL",
+            "ALGORITMO_COMBINADO",
+            "ALGORITMO_MEJORADO"
+          ],
+          "resultados": {
+            "E1_MEJOR_JUEZ_INDIVIDUAL": {
+              "n": 20,
+              "n_positivos": 12,
+              "n_negativos": 8,
+              "prevalencia": 0.6,
+              "discriminacion": {
+                "auc_roc": 1.0,
+                "auc_azar": 0.5,
+                "auc_sobre_azar": 0.5,
+                "pr_auc": {
+                  "valor": 1.0,
+                  "tasa_base": 0.6,
+                  "mejora_sobre_tasa_base": 0.4,
+                  "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                },
+                "balanced_accuracy": 0.958333,
+                "precision": 1.0,
+                "recall": 0.916667,
+                "f1": 0.956522,
+                "mcc": 0.902671,
+                "matriz_confusion": {
+                  "tp": 11,
+                  "tn": 8,
+                  "fp": 0,
+                  "fn": 1
+                }
+              },
+              "calibracion": {
+                "brier": 0.059934,
+                "brier_linea_base_constante": 0.24,
+                "mejora_sobre_constante": 0.180066,
+                "log_loss": 0.225148,
+                "log_loss_linea_base_constante": 0.673012,
+                "ece": 0.184475,
+                "n_bins": 10,
+                "detalle_ece": [
+                  {
+                    "bloque": 0,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 1,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 2,
+                    "n": 6,
+                    "confianza_media": 0.270209,
+                    "frecuencia_observada": 0.0,
+                    "diferencia_absoluta": 0.270209,
+                    "peso": 0.3,
+                    "contribucion": 0.081063
+                  },
+                  {
+                    "bloque": 3,
+                    "n": 2,
+                    "confianza_media": 0.372754,
+                    "frecuencia_observada": 0.0,
+                    "diferencia_absoluta": 0.372754,
+                    "peso": 0.1,
+                    "contribucion": 0.037275
+                  },
+                  {
+                    "bloque": 4,
+                    "n": 1,
+                    "confianza_media": 0.467101,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.532899,
+                    "peso": 0.05,
+                    "contribucion": 0.026645
+                  },
+                  {
+                    "bloque": 5,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 6,
+                    "n": 1,
+                    "confianza_media": 0.613747,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.386253,
+                    "peso": 0.05,
+                    "contribucion": 0.019313
+                  },
+                  {
+                    "bloque": 7,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 8,
+                    "n": 3,
+                    "confianza_media": 0.871666,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.128334,
+                    "peso": 0.15,
+                    "contribucion": 0.01925
+                  },
+                  {
+                    "bloque": 9,
+                    "n": 7,
+                    "confianza_media": 0.997345,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.002655,
+                    "peso": 0.35,
+                    "contribucion": 0.000929
+                  }
+                ]
+              },
+              "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+            },
+            "AZAR": {
+              "n": 20,
+              "n_positivos": 12,
+              "n_negativos": 8,
+              "prevalencia": 0.6,
+              "discriminacion": {
+                "auc_roc": 0.5,
+                "auc_azar": 0.5,
+                "auc_sobre_azar": 0.0,
+                "pr_auc": {
+                  "valor": 0.605157,
+                  "tasa_base": 0.6,
+                  "mejora_sobre_tasa_base": 0.005157,
+                  "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                },
+                "balanced_accuracy": 0.5,
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1": 0.75,
+                "mcc": null,
+                "matriz_confusion": {
+                  "tp": 12,
+                  "tn": 0,
+                  "fp": 8,
+                  "fn": 0
+                }
+              },
+              "calibracion": {
+                "brier": 0.25,
+                "brier_linea_base_constante": 0.24,
+                "mejora_sobre_constante": -0.01,
+                "log_loss": 0.693147,
+                "log_loss_linea_base_constante": 0.673012,
+                "ece": 0.1,
+                "n_bins": 10,
+                "detalle_ece": [
+                  {
+                    "bloque": 0,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 1,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 2,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 3,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 4,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 5,
+                    "n": 20,
+                    "confianza_media": 0.5,
+                    "frecuencia_observada": 0.6,
+                    "diferencia_absoluta": 0.1,
+                    "peso": 1.0,
+                    "contribucion": 0.1
+                  },
+                  {
+                    "bloque": 6,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 7,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 8,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 9,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  }
+                ]
+              },
+              "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+            },
+            "PREDICTOR_CONSTANTE": {
+              "n": 20,
+              "n_positivos": 12,
+              "n_negativos": 8,
+              "prevalencia": 0.6,
+              "discriminacion": {
+                "auc_roc": 0.5,
+                "auc_azar": 0.5,
+                "auc_sobre_azar": 0.0,
+                "pr_auc": {
+                  "valor": 0.605157,
+                  "tasa_base": 0.6,
+                  "mejora_sobre_tasa_base": 0.005157,
+                  "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                },
+                "balanced_accuracy": 0.5,
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1": 0.75,
+                "mcc": null,
+                "matriz_confusion": {
+                  "tp": 12,
+                  "tn": 0,
+                  "fp": 8,
+                  "fn": 0
+                }
+              },
+              "calibracion": {
+                "brier": 0.24,
+                "brier_linea_base_constante": 0.24,
+                "mejora_sobre_constante": 0.0,
+                "log_loss": 0.673012,
+                "log_loss_linea_base_constante": 0.673012,
+                "ece": 0.0,
+                "n_bins": 10,
+                "detalle_ece": [
+                  {
+                    "bloque": 0,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 1,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 2,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 3,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 4,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 5,
+                    "n": 20,
+                    "confianza_media": 0.6,
+                    "frecuencia_observada": 0.6,
+                    "diferencia_absoluta": 0.0,
+                    "peso": 1.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 6,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 7,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 8,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 9,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  }
+                ]
+              },
+              "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+            }
+          },
+          "nota": "Toda fila se compara con el azar (AUC 0,50) y con el predictor constante (prevalencia). Un AUC cercano a 0,50 indica ausencia de capacidad discriminativa, con independencia de la calibración."
+        },
+        "bootstrap": {
+          "bootstrap_auc_desarrollo": {
+            "metodo_remuestreo": "filas",
+            "metodo_ic": "percentil",
+            "n_replicas_solicitadas": 1000,
+            "n_replicas_validas": 1000,
+            "semilla": 20260707,
+            "confianza": 0.95,
+            "estimacion_puntual": 1.0,
+            "error_estandar": 0.0,
+            "intervalo": [
+              1.0,
+              1.0
+            ],
+            "advertencia_pseudorreplicacion": "Intervalos calculados por bootstrap de filas. Si existen grupos relacionados (asignatura, docente, institución), esta estimación es demasiado optimista y debe recalcularse por grupos."
+          },
+          "n_replicas": 1000,
+          "unidad_remuestreo": "unidad analitica (no fila)",
+          "advertencia": "El bootstrap no constituye validacion externa ni evidencia de generalizacion. Con muestras pequenas los intervalos son inestables."
+        },
+        "gobernanza": {
+          "n": 100,
+          "distribucion_estados": {
+            "APOYAR_PUBLICACION": 44,
+            "DEVOLVER_PARA_AJUSTE": 47,
+            "REQUIERE_REVISION_HUMANA": 9
+          },
+          "distribucion_pct": {
+            "APOYAR_PUBLICACION": 44.0,
+            "DEVOLVER_PARA_AJUSTE": 47.0,
+            "REQUIERE_REVISION_HUMANA": 9.0
+          },
+          "n_requieren_humano": 9,
+          "tasa_escalamiento": 0.09,
+          "umbral_escalamiento_incertidumbre": 0.6,
+          "banda_indiferencia": [
+            0.4,
+            0.6
+          ],
+          "umbral_apoyo_probabilidad": 0.7,
+          "nota": "La tasa de escalamiento mide la gobernanza efectiva. Un algoritmo con tasa cero no esta aplicando control de incertidumbre.",
+          "autoridad_institucional_otorgada": false
+        },
+        "benchmark_por_ruido": {
+          "ruido_0.05": {
+            "ruido": 0.05,
+            "n_muestras": 600,
+            "prevalencia": 0.501667,
+            "auc_validacion_cruzada": 0.998578,
+            "hash_dataset": "0197236debcf5e137e4f4c356f1802f08f9a21f17b937ef7dc984cae734c897e",
+            "alcanza_objetivo_090": true
+          },
+          "ruido_0.15": {
+            "ruido": 0.15,
+            "n_muestras": 600,
+            "prevalencia": 0.501667,
+            "auc_validacion_cruzada": 0.986011,
+            "hash_dataset": "4ac8a23255a6e6357a35c6325605da54fd5852b26d1c41aa36bd57b5aca908c5",
+            "alcanza_objetivo_090": true
+          },
+          "ruido_0.30": {
+            "ruido": 0.3,
+            "n_muestras": 600,
+            "prevalencia": 0.491667,
+            "auc_validacion_cruzada": 0.965868,
+            "hash_dataset": "907d213954545705df7df2f8966a0225813e99dc6778dbf7415d4290afb3e001",
+            "alcanza_objetivo_090": true
+          }
+        },
+        "benchmark_permutacion": {
+          "n_permutaciones": 100,
+          "auc_medio": 0.496857,
+          "auc_desviacion": 0.033007,
+          "auc_minimo": 0.425749,
+          "auc_maximo": 0.562606,
+          "desviacion_de_azar": 0.003143,
+          "tolerancia": 0.05,
+          "veredicto": "PASA",
+          "interpretacion": "El AUC con etiquetas permutadas cae al nivel del azar: no hay fuga de la etiqueta hacia las características."
+        }
+      }
+    },
+    "2026-1E": {
+      "periodo": "2026-1E",
+      "origen": {
+        "json_ejecucion": "D:\\Proyectos\\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\\BATCH3_1_ACTUALIZACION_V2\\SPRINT_04_R07_DISCRIMINACION_AVANZADA\\07_EXPORTACIONES\\_regen\\R07_2026_1E\\RESULTADO_R07_2026_1E.json",
+        "nota": "Todas las series provienen del JSON de ejecucion. No se agrego ninguna serie externa."
+      },
+      "series": {
+        "comparacion_estrategias": {
+          "resultados": {
+            "E1_MEJOR_JUEZ_INDIVIDUAL": {
+              "estrategia": "E1_MEJOR_JUEZ_INDIVIDUAL",
+              "auc_medio": 0.980556,
+              "auc_por_pliegue": [
+                1.0,
+                1.0,
+                1.0,
+                0.9,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                0.908333,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                0.9
+              ],
+              "desviacion": 0.040295,
+              "complejidad": 1,
+              "n_caracteristicas_usadas": 1,
+              "parametros": {
+                "mejor_juez": "J2_COBERTURA_DOCENTE"
+              },
+              "nota": "Un solo juez, sin combinación."
+            },
+            "E2_LOGISTICA_REGULARIZADA_L2": {
+              "estrategia": "E2_LOGISTICA_REGULARIZADA_L2",
+              "auc_medio": 0.963333,
+              "auc_por_pliegue": [
+                1.0,
+                0.983333,
+                0.983333,
+                0.9,
+                0.933333,
+                1.0,
+                0.983333,
+                0.983333,
+                0.916667,
+                0.916667,
+                1.0,
+                0.966667,
+                1.0,
+                1.0,
+                0.883333
+              ],
+              "desviacion": 0.041404,
+              "complejidad": 4,
+              "n_caracteristicas_usadas": 5,
+              "parametros": {
+                "C": 1.0,
+                "penalty": "l2",
+                "estandarizado": true
+              },
+              "nota": "Maneja la correlación entre jueces mediante regularización."
+            },
+            "E3_COMBINACION_PONDERADA": {
+              "estrategia": "E3_COMBINACION_PONDERADA",
+              "auc_medio": 0.816667,
+              "auc_por_pliegue": [
+                0.933333,
+                0.783333,
+                0.6,
+                0.966667,
+                0.8,
+                0.816667,
+                0.9,
+                0.75,
+                0.65,
+                0.933333,
+                0.933333,
+                0.683333,
+                0.966667,
+                0.666667,
+                0.866667
+              ],
+              "desviacion": 0.124244,
+              "complejidad": 3,
+              "n_caracteristicas_usadas": 5,
+              "parametros": {
+                "pesos": {
+                  "J1_ESTRUCTURA_ACADEMICA": 0.289882,
+                  "J2_COBERTURA_DOCENTE": 0.305633,
+                  "J3_COHERENCIA_INTERNA": 0.404485,
+                  "J4_COMPLETITUD_EFECTIVA": 0.0,
+                  "J5_INTEGRIDAD_REFERENCIAS": 0.0
+                },
+                "criterio": "aporte individual medido en desarrollo"
+              },
+              "nota": "Pesos ajustados solo con datos de desarrollo."
+            },
+            "E4_MODELO_SIMPLE": {
+              "estrategia": "E4_MODELO_SIMPLE",
+              "auc_medio": 0.980556,
+              "auc_por_pliegue": [
+                1.0,
+                1.0,
+                1.0,
+                0.9,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                0.908333,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                0.9
+              ],
+              "desviacion": 0.040295,
+              "complejidad": 2,
+              "n_caracteristicas_usadas": 1,
+              "parametros": {
+                "caracteristicas": [
+                  "J2_COBERTURA_DOCENTE"
+                ]
+              },
+              "nota": "Modelo simple con una o dos características."
+            }
+          },
+          "estrategia_seleccionada": "E1_MEJOR_JUEZ_INDIVIDUAL",
+          "auc_desarrollo_seleccionado": 0.980556,
+          "empates_detectados": [
+            "E1_MEJOR_JUEZ_INDIVIDUAL",
+            "E4_MODELO_SIMPLE"
+          ],
+          "motivo_seleccion": "Empate en AUC; se elige E1_MEJOR_JUEZ_INDIVIDUAL por menor complejidad (1).",
+          "criterio": "mejor AUC medio en desarrollo; empates por menor complejidad",
+          "datos_usados": "SOLO desarrollo (TRAIN+VALIDATION). El ciego no se consultó."
+        },
+        "tabla_desarrollo": {
+          "escenario": "SIMULACION_SOBRE_DATOS_INSTITUCIONALES_DERIVADOS",
+          "n": 80,
+          "prevalencia": 0.375,
+          "referencias_obligatorias": [
+            "AZAR",
+            "PREDICTOR_CONSTANTE",
+            "PREVALENCIA_MUESTRA",
+            "MEJOR_JUEZ_INDIVIDUAL",
+            "ALGORITMO_COMBINADO",
+            "ALGORITMO_MEJORADO"
+          ],
+          "resultados": {
+            "E1_MEJOR_JUEZ_INDIVIDUAL": {
+              "n": 80,
+              "n_positivos": 30,
+              "n_negativos": 50,
+              "prevalencia": 0.375,
+              "discriminacion": {
+                "auc_roc": 0.981333,
+                "auc_azar": 0.5,
+                "auc_sobre_azar": 0.481333,
+                "pr_auc": {
+                  "valor": 0.939074,
+                  "tasa_base": 0.375,
+                  "mejora_sobre_tasa_base": 0.564074,
+                  "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                },
+                "balanced_accuracy": 0.756667,
+                "precision": 0.941176,
+                "recall": 0.533333,
+                "f1": 0.680851,
+                "mcc": 0.607506,
+                "matriz_confusion": {
+                  "tp": 16,
+                  "tn": 49,
+                  "fp": 1,
+                  "fn": 14
+                }
+              },
+              "calibracion": {
+                "brier": 0.11961,
+                "brier_linea_base_constante": 0.234375,
+                "mejora_sobre_constante": 0.114765,
+                "log_loss": 0.45597,
+                "log_loss_linea_base_constante": 0.661563,
+                "ece": 0.266864,
+                "n_bins": 10,
+                "detalle_ece": [
+                  {
+                    "bloque": 0,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 1,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 2,
+                    "n": 50,
+                    "confianza_media": 0.217802,
+                    "frecuencia_observada": 0.02,
+                    "diferencia_absoluta": 0.197802,
+                    "peso": 0.625,
+                    "contribucion": 0.123626
+                  },
+                  {
+                    "bloque": 3,
+                    "n": 5,
+                    "confianza_media": 0.345174,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.654826,
+                    "peso": 0.0625,
+                    "contribucion": 0.040927
+                  },
+                  {
+                    "bloque": 4,
+                    "n": 8,
+                    "confianza_media": 0.436965,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.563035,
+                    "peso": 0.1,
+                    "contribucion": 0.056304
+                  },
+                  {
+                    "bloque": 5,
+                    "n": 2,
+                    "confianza_media": 0.566013,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.433987,
+                    "peso": 0.025,
+                    "contribucion": 0.01085
+                  },
+                  {
+                    "bloque": 6,
+                    "n": 1,
+                    "confianza_media": 0.606577,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.393423,
+                    "peso": 0.0125,
+                    "contribucion": 0.004918
+                  },
+                  {
+                    "bloque": 7,
+                    "n": 5,
+                    "confianza_media": 0.711101,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.288899,
+                    "peso": 0.0625,
+                    "contribucion": 0.018056
+                  },
+                  {
+                    "bloque": 8,
+                    "n": 1,
+                    "confianza_media": 0.81005,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.18995,
+                    "peso": 0.0125,
+                    "contribucion": 0.002374
+                  },
+                  {
+                    "bloque": 9,
+                    "n": 8,
+                    "confianza_media": 0.973096,
+                    "frecuencia_observada": 0.875,
+                    "diferencia_absoluta": 0.098096,
+                    "peso": 0.1,
+                    "contribucion": 0.00981
+                  }
+                ]
+              },
+              "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+            },
+            "MEJOR_JUEZ_INDIVIDUAL": {
+              "n": 80,
+              "n_positivos": 30,
+              "n_negativos": 50,
+              "prevalencia": 0.375,
+              "discriminacion": {
+                "auc_roc": 0.110667,
+                "auc_azar": 0.5,
+                "auc_sobre_azar": -0.389333,
+                "pr_auc": {
+                  "valor": 0.2359,
+                  "tasa_base": 0.375,
+                  "mejora_sobre_tasa_base": -0.1391,
+                  "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                },
+                "balanced_accuracy": 0.5,
+                "precision": 0.375,
+                "recall": 1.0,
+                "f1": 0.545455,
+                "mcc": null,
+                "matriz_confusion": {
+                  "tp": 30,
+                  "tn": 0,
+                  "fp": 50,
+                  "fn": 0
+                }
+              },
+              "calibracion": {
+                "brier": 0.476603,
+                "brier_linea_base_constante": 0.234375,
+                "mejora_sobre_constante": -0.242228,
+                "log_loss": 1.255091,
+                "log_loss_linea_base_constante": 0.661563,
+                "ece": 0.577906,
+                "n_bins": 10,
+                "detalle_ece": [
+                  {
+                    "bloque": 0,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 1,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 2,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 3,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 4,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 5,
+                    "n": 25,
+                    "confianza_media": 0.507513,
+                    "frecuencia_observada": 0.84,
+                    "diferencia_absoluta": 0.332487,
+                    "peso": 0.3125,
+                    "contribucion": 0.103902
+                  },
+                  {
+                    "bloque": 6,
+                    "n": 2,
+                    "confianza_media": 0.638414,
+                    "frecuencia_observada": 0.5,
+                    "diferencia_absoluta": 0.138414,
+                    "peso": 0.025,
+                    "contribucion": 0.00346
+                  },
+                  {
+                    "bloque": 7,
+                    "n": 4,
+                    "confianza_media": 0.758722,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.241278,
+                    "peso": 0.05,
+                    "contribucion": 0.012064
+                  },
+                  {
+                    "bloque": 8,
+                    "n": 49,
+                    "confianza_media": 0.830171,
+                    "frecuencia_observada": 0.081633,
+                    "diferencia_absoluta": 0.748539,
+                    "peso": 0.6125,
+                    "contribucion": 0.45848
+                  },
+                  {
+                    "bloque": 9,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  }
+                ]
+              },
+              "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+            },
+            "AZAR": {
+              "n": 80,
+              "n_positivos": 30,
+              "n_negativos": 50,
+              "prevalencia": 0.375,
+              "discriminacion": {
+                "auc_roc": 0.5,
+                "auc_azar": 0.5,
+                "auc_sobre_azar": 0.0,
+                "pr_auc": {
+                  "valor": 0.394874,
+                  "tasa_base": 0.375,
+                  "mejora_sobre_tasa_base": 0.019874,
+                  "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                },
+                "balanced_accuracy": 0.5,
+                "precision": 0.375,
+                "recall": 1.0,
+                "f1": 0.545455,
+                "mcc": null,
+                "matriz_confusion": {
+                  "tp": 30,
+                  "tn": 0,
+                  "fp": 50,
+                  "fn": 0
+                }
+              },
+              "calibracion": {
+                "brier": 0.25,
+                "brier_linea_base_constante": 0.234375,
+                "mejora_sobre_constante": -0.015625,
+                "log_loss": 0.693147,
+                "log_loss_linea_base_constante": 0.661563,
+                "ece": 0.125,
+                "n_bins": 10,
+                "detalle_ece": [
+                  {
+                    "bloque": 0,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 1,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 2,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 3,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 4,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 5,
+                    "n": 80,
+                    "confianza_media": 0.5,
+                    "frecuencia_observada": 0.375,
+                    "diferencia_absoluta": 0.125,
+                    "peso": 1.0,
+                    "contribucion": 0.125
+                  },
+                  {
+                    "bloque": 6,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 7,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 8,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 9,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  }
+                ]
+              },
+              "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+            },
+            "PREDICTOR_CONSTANTE": {
+              "n": 80,
+              "n_positivos": 30,
+              "n_negativos": 50,
+              "prevalencia": 0.375,
+              "discriminacion": {
+                "auc_roc": 0.5,
+                "auc_azar": 0.5,
+                "auc_sobre_azar": 0.0,
+                "pr_auc": {
+                  "valor": 0.394874,
+                  "tasa_base": 0.375,
+                  "mejora_sobre_tasa_base": 0.019874,
+                  "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                },
+                "balanced_accuracy": 0.5,
+                "precision": null,
+                "recall": 0.0,
+                "f1": null,
+                "mcc": null,
+                "matriz_confusion": {
+                  "tp": 0,
+                  "tn": 50,
+                  "fp": 0,
+                  "fn": 30
+                }
+              },
+              "calibracion": {
+                "brier": 0.234375,
+                "brier_linea_base_constante": 0.234375,
+                "mejora_sobre_constante": 0.0,
+                "log_loss": 0.661563,
+                "log_loss_linea_base_constante": 0.661563,
+                "ece": 0.0,
+                "n_bins": 10,
+                "detalle_ece": [
+                  {
+                    "bloque": 0,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 1,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 2,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 3,
+                    "n": 80,
+                    "confianza_media": 0.375,
+                    "frecuencia_observada": 0.375,
+                    "diferencia_absoluta": 0.0,
+                    "peso": 1.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 4,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 5,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 6,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 7,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 8,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 9,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  }
+                ]
+              },
+              "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+            }
+          },
+          "nota": "Toda fila se compara con el azar (AUC 0,50) y con el predictor constante (prevalencia). Un AUC cercano a 0,50 indica ausencia de capacidad discriminativa, con independencia de la calibración."
+        },
+        "tabla_test": {
+          "escenario": "SIMULACION_SOBRE_DATOS_INSTITUCIONALES_DERIVADOS",
+          "n": 20,
+          "prevalencia": 0.4,
+          "referencias_obligatorias": [
+            "AZAR",
+            "PREDICTOR_CONSTANTE",
+            "PREVALENCIA_MUESTRA",
+            "MEJOR_JUEZ_INDIVIDUAL",
+            "ALGORITMO_COMBINADO",
+            "ALGORITMO_MEJORADO"
+          ],
+          "resultados": {
+            "E1_MEJOR_JUEZ_INDIVIDUAL": {
+              "n": 20,
+              "n_positivos": 8,
+              "n_negativos": 12,
+              "prevalencia": 0.4,
+              "discriminacion": {
+                "auc_roc": 1.0,
+                "auc_azar": 0.5,
+                "auc_sobre_azar": 0.5,
+                "pr_auc": {
+                  "valor": 1.0,
+                  "tasa_base": 0.4,
+                  "mejora_sobre_tasa_base": 0.6,
+                  "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                },
+                "balanced_accuracy": 0.625,
+                "precision": 1.0,
+                "recall": 0.25,
+                "f1": 0.4,
+                "mcc": 0.408248,
+                "matriz_confusion": {
+                  "tp": 2,
+                  "tn": 12,
+                  "fp": 0,
+                  "fn": 6
+                }
+              },
+              "calibracion": {
+                "brier": 0.145646,
+                "brier_linea_base_constante": 0.24,
+                "mejora_sobre_constante": 0.094354,
+                "log_loss": 0.450766,
+                "log_loss_linea_base_constante": 0.673012,
+                "ece": 0.331481,
+                "n_bins": 10,
+                "detalle_ece": [
+                  {
+                    "bloque": 0,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 1,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 2,
+                    "n": 12,
+                    "confianza_media": 0.217235,
+                    "frecuencia_observada": 0.0,
+                    "diferencia_absoluta": 0.217235,
+                    "peso": 0.6,
+                    "contribucion": 0.130341
+                  },
+                  {
+                    "bloque": 3,
+                    "n": 3,
+                    "confianza_media": 0.362391,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.637609,
+                    "peso": 0.15,
+                    "contribucion": 0.095641
+                  },
+                  {
+                    "bloque": 4,
+                    "n": 3,
+                    "confianza_media": 0.441558,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.558442,
+                    "peso": 0.15,
+                    "contribucion": 0.083766
+                  },
+                  {
+                    "bloque": 5,
+                    "n": 1,
+                    "confianza_media": 0.566013,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.433987,
+                    "peso": 0.05,
+                    "contribucion": 0.021699
+                  },
+                  {
+                    "bloque": 6,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 7,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 8,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 9,
+                    "n": 1,
+                    "confianza_media": 0.999346,
+                    "frecuencia_observada": 1.0,
+                    "diferencia_absoluta": 0.000654,
+                    "peso": 0.05,
+                    "contribucion": 3.3e-05
+                  }
+                ]
+              },
+              "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+            },
+            "AZAR": {
+              "n": 20,
+              "n_positivos": 8,
+              "n_negativos": 12,
+              "prevalencia": 0.4,
+              "discriminacion": {
+                "auc_roc": 0.5,
+                "auc_azar": 0.5,
+                "auc_sobre_azar": 0.0,
+                "pr_auc": {
+                  "valor": 0.629001,
+                  "tasa_base": 0.4,
+                  "mejora_sobre_tasa_base": 0.229001,
+                  "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                },
+                "balanced_accuracy": 0.5,
+                "precision": 0.4,
+                "recall": 1.0,
+                "f1": 0.571429,
+                "mcc": null,
+                "matriz_confusion": {
+                  "tp": 8,
+                  "tn": 0,
+                  "fp": 12,
+                  "fn": 0
+                }
+              },
+              "calibracion": {
+                "brier": 0.25,
+                "brier_linea_base_constante": 0.24,
+                "mejora_sobre_constante": -0.01,
+                "log_loss": 0.693147,
+                "log_loss_linea_base_constante": 0.673012,
+                "ece": 0.1,
+                "n_bins": 10,
+                "detalle_ece": [
+                  {
+                    "bloque": 0,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 1,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 2,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 3,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 4,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 5,
+                    "n": 20,
+                    "confianza_media": 0.5,
+                    "frecuencia_observada": 0.4,
+                    "diferencia_absoluta": 0.1,
+                    "peso": 1.0,
+                    "contribucion": 0.1
+                  },
+                  {
+                    "bloque": 6,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 7,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 8,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 9,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  }
+                ]
+              },
+              "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+            },
+            "PREDICTOR_CONSTANTE": {
+              "n": 20,
+              "n_positivos": 8,
+              "n_negativos": 12,
+              "prevalencia": 0.4,
+              "discriminacion": {
+                "auc_roc": 0.5,
+                "auc_azar": 0.5,
+                "auc_sobre_azar": 0.0,
+                "pr_auc": {
+                  "valor": 0.629001,
+                  "tasa_base": 0.4,
+                  "mejora_sobre_tasa_base": 0.229001,
+                  "interpretacion": "El PR-AUC debe leerse contra la tasa base. Una diferencia pequeña indica que el modelo no aporta separación sobre la prevalencia."
+                },
+                "balanced_accuracy": 0.5,
+                "precision": null,
+                "recall": 0.0,
+                "f1": null,
+                "mcc": null,
+                "matriz_confusion": {
+                  "tp": 0,
+                  "tn": 12,
+                  "fp": 0,
+                  "fn": 8
+                }
+              },
+              "calibracion": {
+                "brier": 0.24,
+                "brier_linea_base_constante": 0.24,
+                "mejora_sobre_constante": 0.0,
+                "log_loss": 0.673012,
+                "log_loss_linea_base_constante": 0.673012,
+                "ece": 0.0,
+                "n_bins": 10,
+                "detalle_ece": [
+                  {
+                    "bloque": 0,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 1,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 2,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 3,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 4,
+                    "n": 20,
+                    "confianza_media": 0.4,
+                    "frecuencia_observada": 0.4,
+                    "diferencia_absoluta": 0.0,
+                    "peso": 1.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 5,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 6,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 7,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 8,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  },
+                  {
+                    "bloque": 9,
+                    "n": 0,
+                    "confianza_media": null,
+                    "frecuencia_observada": null,
+                    "diferencia_absoluta": null,
+                    "peso": 0.0,
+                    "contribucion": 0.0
+                  }
+                ]
+              },
+              "advertencia": "Discriminación y calibración son propiedades distintas. Un AUC alto no implica buena calibración, ni un ECE bajo implica capacidad discriminativa."
+            }
+          },
+          "nota": "Toda fila se compara con el azar (AUC 0,50) y con el predictor constante (prevalencia). Un AUC cercano a 0,50 indica ausencia de capacidad discriminativa, con independencia de la calibración."
+        },
+        "bootstrap": {
+          "bootstrap_auc_desarrollo": {
+            "metodo_remuestreo": "filas",
+            "metodo_ic": "percentil",
+            "n_replicas_solicitadas": 1000,
+            "n_replicas_validas": 1000,
+            "semilla": 20260707,
+            "confianza": 0.95,
+            "estimacion_puntual": 0.981735480181161,
+            "error_estandar": 0.018535609918798972,
+            "intervalo": [
+              0.9384765625,
+              1.0
+            ],
+            "advertencia_pseudorreplicacion": "Intervalos calculados por bootstrap de filas. Si existen grupos relacionados (asignatura, docente, institución), esta estimación es demasiado optimista y debe recalcularse por grupos."
+          },
+          "n_replicas": 1000,
+          "unidad_remuestreo": "unidad analitica (no fila)",
+          "advertencia": "El bootstrap no constituye validacion externa ni evidencia de generalizacion. Con muestras pequenas los intervalos son inestables."
+        },
+        "gobernanza": {
+          "n": 100,
+          "distribucion_estados": {
+            "APOYAR_PUBLICACION": 16,
+            "DEVOLVER_PARA_AJUSTE": 70,
+            "REQUIERE_REVISION_HUMANA": 14
+          },
+          "distribucion_pct": {
+            "APOYAR_PUBLICACION": 16.0,
+            "DEVOLVER_PARA_AJUSTE": 70.0,
+            "REQUIERE_REVISION_HUMANA": 14.0
+          },
+          "n_requieren_humano": 14,
+          "tasa_escalamiento": 0.14,
+          "umbral_escalamiento_incertidumbre": 0.6,
+          "banda_indiferencia": [
+            0.4,
+            0.6
+          ],
+          "umbral_apoyo_probabilidad": 0.7,
+          "nota": "La tasa de escalamiento mide la gobernanza efectiva. Un algoritmo con tasa cero no esta aplicando control de incertidumbre.",
+          "autoridad_institucional_otorgada": false
+        },
+        "benchmark_por_ruido": {
+          "ruido_0.05": {
+            "ruido": 0.05,
+            "n_muestras": 600,
+            "prevalencia": 0.501667,
+            "auc_validacion_cruzada": 0.998578,
+            "hash_dataset": "0197236debcf5e137e4f4c356f1802f08f9a21f17b937ef7dc984cae734c897e",
+            "alcanza_objetivo_090": true
+          },
+          "ruido_0.15": {
+            "ruido": 0.15,
+            "n_muestras": 600,
+            "prevalencia": 0.501667,
+            "auc_validacion_cruzada": 0.986011,
+            "hash_dataset": "4ac8a23255a6e6357a35c6325605da54fd5852b26d1c41aa36bd57b5aca908c5",
+            "alcanza_objetivo_090": true
+          },
+          "ruido_0.30": {
+            "ruido": 0.3,
+            "n_muestras": 600,
+            "prevalencia": 0.491667,
+            "auc_validacion_cruzada": 0.965868,
+            "hash_dataset": "907d213954545705df7df2f8966a0225813e99dc6778dbf7415d4290afb3e001",
+            "alcanza_objetivo_090": true
+          }
+        },
+        "benchmark_permutacion": {
+          "n_permutaciones": 100,
+          "auc_medio": 0.496857,
+          "auc_desviacion": 0.033007,
+          "auc_minimo": 0.425749,
+          "auc_maximo": 0.562606,
+          "desviacion_de_azar": 0.003143,
+          "tolerancia": 0.05,
+          "veredicto": "PASA",
+          "interpretacion": "El AUC con etiquetas permutadas cae al nivel del azar: no hay fuga de la etiqueta hacia las características."
+        }
+      }
+    }
+  }
+}

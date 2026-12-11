@@ -1,0 +1,2059 @@
+{
+  "version_banco": "R07-HV1-BANCO-1.0.0",
+  "protocolo": "R07-HV1",
+  "nombre": "Banco de casos para la validacion humana prospectiva R07-HV1",
+  "marca_global": "CASO_SINTETICO_DE_CAPACITACION_NO_EVALUABLE",
+  "periodo_sintetico": "2026-1S",
+  "idioma": "es-CO",
+  "naturaleza": "Casos SINTETICOS de capacitacion. No son observaciones experimentales y no contienen identificadores reales de asignaturas, docentes, grupos, programas ni espacios.",
+  "advertencia_al_lector": "Ninguna respuesta registrada sobre estos casos puede reportarse como validacion humana de R07 ni como evidencia institucional. Sirven unicamente para que las coordinadoras aprendan a usar el instrumento antes de aplicarlo a casos reales.",
+  "uso_previsto": [
+    "Sesion de capacitacion previa a la validacion humana prospectiva R07-HV1.",
+    "Calibracion del instrumento entre las coordinadoras del proceso.",
+    "Verificacion de que el instrumento se entiende igual por distintos evaluadores."
+  ],
+  "contrato_evidencias": {
+    "claves_validas": [
+      "creditos",
+      "docentes",
+      "capacidad",
+      "sobrecupo",
+      "inscritos",
+      "horario",
+      "aula",
+      "tipo_actividad",
+      "actividades"
+    ],
+    "temporalidades_validas": [
+      "PREVIA",
+      "POSTERIOR"
+    ],
+    "estados_validos": [
+      "POSITIVA",
+      "NEGATIVA",
+      "AUSENTE",
+      "CONTRADICTORIA",
+      "INSUFICIENTE",
+      "POSTERIOR"
+    ],
+    "restriccion_temporal": "Una evidencia con temporalidad POSTERIOR solo admite estado POSTERIOR, AUSENTE o INSUFICIENTE. No puede declararse POSITIVA ni NEGATIVA: no estaba disponible al decidir.",
+    "principio_epistemico": "La ausencia de evidencia NO equivale a evidencia negativa. Un dato ausente se declara AUSENTE, nunca con un valor cero inferido.",
+    "origen_claves": "engines/r07/contratos.py :: EvidenciaR07",
+    "origen_derivacion": "app/services/r07_adaptador.py :: adaptar_unidad"
+  },
+  "reglas_de_gestion_organizacional": [
+    {
+      "codigo": "R-01",
+      "enunciado": "periodo/programa/plan/asignatura/grupo/actividad"
+    },
+    {
+      "codigo": "R-02",
+      "enunciado": "plan vigente"
+    },
+    {
+      "codigo": "R-03",
+      "enunciado": "espacio corresponde a actividad"
+    },
+    {
+      "codigo": "R-04",
+      "enunciado": "capacidad >= cupo"
+    },
+    {
+      "codigo": "R-05",
+      "enunciado": "docente sin doble franja"
+    },
+    {
+      "codigo": "R-06",
+      "enunciado": "espacio sin doble grupo"
+    },
+    {
+      "codigo": "R-07",
+      "enunciado": "carga <= tope de categoria"
+    },
+    {
+      "codigo": "R-08",
+      "enunciado": "creditos coinciden con plan"
+    },
+    {
+      "codigo": "R-09",
+      "enunciado": "autorizada por instancia competente"
+    },
+    {
+      "codigo": "R-10",
+      "enunciado": "institucionalizacion exige >=1 nota"
+    },
+    {
+      "codigo": "R-11",
+      "enunciado": "sin nota = institucionalizable"
+    },
+    {
+      "codigo": "R-12",
+      "enunciado": "RAG solo tras autorizacion"
+    }
+  ],
+  "umbrales_en_conflicto": {
+    "relato_quinta_de_mutis_R19": ">10 estudiantes",
+    "relato_ECI_R15": "85 % del cupo historico",
+    "relato_ECI_R16": "40 % para cancelacion",
+    "observados_consolidado_2025_2": [
+      16,
+      20,
+      24,
+      25
+    ],
+    "nota": "Los umbrales no son jerarquizables con la evidencia disponible. El banco NO promedia, NO elige uno como vigente y NO los extrapola a otros periodos."
+  },
+  "cifras_documentadas_del_consolidado_2025_2": {
+    "filas_con_codigo": 351,
+    "combinaciones_codigo_grupo_actividad": 216,
+    "grupos_repetidos_2_a_10_bloques": 38,
+    "maximo_bloques": 10,
+    "suma_ingenua_total_horas": 888,
+    "suma_deduplicada_franja_horas": 573,
+    "sobrecuente": 1.55,
+    "cupos_suma_por_fila": 6266,
+    "cupos_por_grupo_actividad": 3871,
+    "cruces_docente_ingenuos": 154,
+    "cruces_docente_deduplicados": 5,
+    "cruces_con_grupo_apagado_o_limitar": 2,
+    "columnas_totales": 118,
+    "columnas_vacias": 87,
+    "tipo_docente_HC": 205,
+    "tipo_docente_PL": 102,
+    "tipo_docente_AG": 13,
+    "tipo_docente_POSDOC": 1,
+    "profesores_planta_distintos": 32,
+    "profesores_hora_catedra_con_asignacion": 37,
+    "filas_ofertadas_por_facultad_ciencias_naturales": 326,
+    "filas_unidad_SERVICIOS_en_SOLICITADO": 22
+  },
+  "nota_sobre_cifras": "Las cifras son evidencia DESCRIPTIVA del consolidado 2025-2 v5 (30-may-2025). No se extrapolan a la Universidad ni a otros periodos.",
+  "resumen_cobertura": {
+    "n_casos": 12,
+    "n_escenarios_exigidos": 12,
+    "cobertura_completa": true,
+    "indice": [
+      {
+        "n": 1,
+        "id_caso": "HV1-C01-REGISTRO-SUFICIENTE",
+        "escenario": "REGISTRO_CON_INFORMACION_SUFICIENTE",
+        "titulo": "Registro completo: todos los campos previos estan poblados",
+        "decision_esperada_del_instrumento": "HABILITADO_PARA_VALORACION_PREVIA",
+        "escalamiento": null
+      },
+      {
+        "n": 2,
+        "id_caso": "HV1-C02-DATOS-FALTANTES",
+        "escenario": "DATOS_FALTANTES",
+        "titulo": "Grupo declarado con campos estructuralmente ausentes en la fuente",
+        "decision_esperada_del_instrumento": "INSUFICIENTE_PARA_DECIDIR",
+        "escalamiento": null
+      },
+      {
+        "n": 3,
+        "id_caso": "HV1-C03-GRUPO-REPETIDO-BLOQUES",
+        "escenario": "GRUPO_REPETIDO_EN_VARIOS_BLOQUES",
+        "titulo": "El mismo grupo aparece en seis bloques de fechas y se cuenta seis veces",
+        "decision_esperada_del_instrumento": "HABILITADO_CON_DECLARACION_DE_GRANO",
+        "escalamiento": null
+      },
+      {
+        "n": 4,
+        "id_caso": "HV1-C04-CRUCE-DOCENTE-APARENTE",
+        "escenario": "CRUCE_DOCENTE_APARENTE_POR_DUPLICACION",
+        "titulo": "154 cruces ingenuos que se reducen a 5 reales al deduplicar",
+        "decision_esperada_del_instrumento": "REQUIERE_DEDUPLICACION_ANTES_DE_JUZGAR",
+        "escalamiento": null
+      },
+      {
+        "n": 5,
+        "id_caso": "HV1-C05-ASIGNATURA-COMPARTIDA",
+        "escenario": "ASIGNATURA_COMPARTIDA",
+        "titulo": "Asignatura compartida con codigo distinto por plan y programa principal",
+        "decision_esperada_del_instrumento": "REQUIERE_MARCA_DE_COMPARTIDA",
+        "escalamiento": "DECANATURA"
+      },
+      {
+        "n": 6,
+        "id_caso": "HV1-C06-ASIGNATURA-COMBINADA",
+        "escenario": "ASIGNATURA_COMBINADA",
+        "titulo": "Una fila agrupa tres asignaturas; el codigo principal se define por horas",
+        "decision_esperada_del_instrumento": "REQUIERE_MARCA_DE_COMBINADA_Y_CODIGO_PRINCIPAL",
+        "escalamiento": null
+      },
+      {
+        "n": 7,
+        "id_caso": "HV1-C07-DEPENDENCIA-TEORIA-PRACTICA",
+        "escenario": "DEPENDENCIA_TEORIA_PRACTICA",
+        "titulo": "Cada teorico despliega dos practicos y el par arrastra el cupo",
+        "decision_esperada_del_instrumento": "REQUIERE_DESPLEGUE_TEORIA_PRACTICA",
+        "escalamiento": null
+      },
+      {
+        "n": 8,
+        "id_caso": "HV1-C08-INCOMPATIBILIDAD-ACTIVIDAD-ESPACIO",
+        "escenario": "INCOMPATIBILIDAD_ACTIVIDAD_ESPACIO",
+        "titulo": "Practica de laboratorio programada en salon teorico",
+        "decision_esperada_del_instrumento": "NEGATIVO_POR_INCOMPATIBILIDAD_R03",
+        "escalamiento": "HABITAT"
+      },
+      {
+        "n": 9,
+        "id_caso": "HV1-C09-REGLA-APERTURA-EN-CONFLICTO",
+        "escenario": "REGLA_DE_APERTURA_EN_CONFLICTO",
+        "titulo": "Cuatro umbrales en conflicto y ninguno jerarquizado",
+        "decision_esperada_del_instrumento": "NO_CONCLUYENTE_REQUIERE_JERARQUIZACION",
+        "escalamiento": "DECANATURA"
+      },
+      {
+        "n": 10,
+        "id_caso": "HV1-C10-EVIDENCIA-POSTERIOR",
+        "escenario": "EVIDENCIA_POSTERIOR_NO_UTILIZABLE_PARA_DECISION_PREVIA",
+        "titulo": "La nota y los inscritos llegan despues: no predicen la decision previa",
+        "decision_esperada_del_instrumento": "EVIDENCIA_POSTERIOR_EXCLUIDA_DEL_JUICIO_PREVIO",
+        "escalamiento": null
+      },
+      {
+        "n": 11,
+        "id_caso": "HV1-C11-ESTADO-CONTRADICTORIO",
+        "escenario": "ESTADO_DE_GRUPO_CONTRADICTORIO_ENTRE_CAMPOS",
+        "titulo": "El estado del grupo vive en tres lugares con tres semantica distintas",
+        "decision_esperada_del_instrumento": "CONTRADICTORIO_REQUIERE_ESTADO_UNIFICADO",
+        "escalamiento": "REGISTRO_Y_CONTROL"
+      },
+      {
+        "n": 12,
+        "id_caso": "HV1-C12-ESCALAMIENTO-DECANATURA-HABITAT",
+        "escenario": "CASO_QUE_DEBE_ESCALARSE_A_DECANATURA_O_HABITAT",
+        "titulo": "Cupo que excede la capacidad instalada con dos cadenas sin llave comun",
+        "decision_esperada_del_instrumento": "ESCALAR_NO_DECIDIR",
+        "escalamiento": "DECANATURA_Y_HABITAT"
+      }
+    ]
+  },
+  "casos": [
+    {
+      "id_caso": "HV1-C01-REGISTRO-SUFICIENTE",
+      "escenario": "REGISTRO_CON_INFORMACION_SUFICIENTE",
+      "titulo": "Registro completo: todos los campos previos estan poblados",
+      "periodo": "2026-1S",
+      "unidad_analitica": {
+        "periodo": "2026-1S",
+        "id_asignatura": "SYN-101",
+        "grupo": "SYN-101-G01",
+        "actividad": "TEORICA",
+        "bloque": "B1",
+        "sesion": "S1",
+        "unidad_historica": "(2026-1S, SYN-101, SYN-101-G01)",
+        "llave_contextual": "SYN-PLAN-01|PROGRAMA_SINTETICO_ALFA|SYN-101|NO_COMPARTIDA|NO_COMBINADA|2026-1S"
+      },
+      "campos_fuente": {
+        "periodo": "2026-1S",
+        "codigo": "SYN-101",
+        "grupo": "SYN-101-G01",
+        "actividad": "TEORICA",
+        "creditos": 3,
+        "cupo": 30,
+        "capacidad_espacio": 35,
+        "n_docentes": 1,
+        "tipo_docente": "PL",
+        "n_filas_del_grupo": 1,
+        "inicio": "2026-08-03",
+        "fin": "2026-11-21",
+        "estado_columna": "OFERTADO",
+        "estado_etiqueta_grupo": null,
+        "estado_observaciones": null
+      },
+      "evidencias": [
+        {
+          "tipo": "creditos",
+          "estado": "POSITIVA",
+          "valor": 3,
+          "procedencia": "PLAN_SINTETICO_CAPACITACION_HV1::creditos_y_vigencia",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-08",
+          "descripcion": "El plan sintetico declara 3 creditos; el registro declara 3."
+        },
+        {
+          "tipo": "docentes",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Un unico docente asignado, tipo de vinculacion declarado."
+        },
+        {
+          "tipo": "capacidad",
+          "estado": "POSITIVA",
+          "valor": 35,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "Capacidad declarada del espacio sintetico asignado."
+        },
+        {
+          "tipo": "sobrecupo",
+          "estado": "POSITIVA",
+          "valor": 0,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "El cupo declarado (30) no excede la capacidad (35)."
+        },
+        {
+          "tipo": "inscritos",
+          "estado": "AUSENTE",
+          "valor": null,
+          "procedencia": "REGISTRO_SINTETICO_CAPACITACION_HV1::notas_del_periodo",
+          "temporalidad": "POSTERIOR",
+          "regla_relacionada": "R-10",
+          "descripcion": "Los inscritos del periodo no existen al momento de construir la oferta."
+        },
+        {
+          "tipo": "horario",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "MALLA_SINTETICA_CAPACITACION_HV1::cuadricula_semestre",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-05",
+          "descripcion": "Una sola franja semanal declarada; no hay simultaneidad."
+        },
+        {
+          "tipo": "aula",
+          "estado": "POSITIVA",
+          "valor": "AULA_SINTETICA-T01",
+          "procedencia": "EXCEL_HABITAT_SINTETICO_CAPACITACION_HV1::asignacion_espacios",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-03",
+          "descripcion": "Salon teorico asignado por el circuito de espacios, coherente con TEORICA."
+        },
+        {
+          "tipo": "tipo_actividad",
+          "estado": "POSITIVA",
+          "valor": "TEORICA",
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Tipo de actividad declarado y no ambiguo."
+        },
+        {
+          "tipo": "actividades",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Una fila para el grupo: no hay repeticion por bloques."
+        }
+      ],
+      "regla_relacionada": [
+        "R-01",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-08"
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [],
+      "justificacion_inclusion": "Caso de control positivo. La coordinadora debe reconocer el estado esperado del instrumento cuando la evidencia previa alcanza: sin contradicciones y sin ausencias que obliguen a abstenerse.",
+      "decision_esperada_del_instrumento": "HABILITADO_PARA_VALORACION_PREVIA",
+      "escalamiento": null,
+      "reutiliza_patron_de": null,
+      "marca": "CASO_SINTETICO_DE_CAPACITACION_NO_EVALUABLE",
+      "naturaleza": "SINTETICO_DE_CAPACITACION",
+      "evaluable_cientificamente": false,
+      "advertencia": "Caso sintetico de capacitacion. Las respuestas de las coordinadoras sobre este caso NO son observaciones experimentales y no pueden reportarse como validacion humana de R07."
+    },
+    {
+      "id_caso": "HV1-C02-DATOS-FALTANTES",
+      "escenario": "DATOS_FALTANTES",
+      "titulo": "Grupo declarado con campos estructuralmente ausentes en la fuente",
+      "periodo": "2026-1S",
+      "unidad_analitica": {
+        "periodo": "2026-1S",
+        "id_asignatura": "SYN-102",
+        "grupo": "SYN-102-G02",
+        "actividad": "PRACTICA",
+        "bloque": "B1",
+        "sesion": "S1",
+        "unidad_historica": "(2026-1S, SYN-102, SYN-102-G02)",
+        "llave_contextual": "PLAN_INDETERMINADO|PROGRAMA_INDETERMINADO|SYN-102|NO_COMPARTIDA|NO_COMBINADA|2026-1S"
+      },
+      "campos_fuente": {
+        "periodo": "2026-1S",
+        "codigo": "SYN-102",
+        "grupo": "SYN-102-G02",
+        "actividad": "PRACTICA",
+        "creditos": null,
+        "cupo": 20,
+        "capacidad_espacio": null,
+        "n_docentes": 0,
+        "tipo_docente": null,
+        "n_filas_del_grupo": 1,
+        "inicio": "2026-08-03",
+        "fin": "2026-11-21",
+        "estado_columna": "SOLICITADO",
+        "estado_etiqueta_grupo": null,
+        "estado_observaciones": null,
+        "columnas_declaradas_vacias": [
+          "SALON",
+          "CAPACIDAD"
+        ]
+      },
+      "evidencias": [
+        {
+          "tipo": "creditos",
+          "estado": "AUSENTE",
+          "valor": null,
+          "procedencia": "PLAN_SINTETICO_CAPACITACION_HV1::creditos_y_vigencia",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-08",
+          "descripcion": "El plan no esta disponible para esta unidad: sin plan no hay contraste de creditos."
+        },
+        {
+          "tipo": "docentes",
+          "estado": "AUSENTE",
+          "valor": 0,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "No hay docente asignado. La ausencia es una condicion de la fuente, no un incumplimiento probado."
+        },
+        {
+          "tipo": "capacidad",
+          "estado": "AUSENTE",
+          "valor": null,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "La columna de capacidad esta declarada en el encabezado y vacia en todos los registros."
+        },
+        {
+          "tipo": "sobrecupo",
+          "estado": "INSUFICIENTE",
+          "valor": null,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "Sin capacidad no puede emitirse juicio de sobrecupo: el dato no alcanza, no es que no haya sobrecupo."
+        },
+        {
+          "tipo": "inscritos",
+          "estado": "AUSENTE",
+          "valor": null,
+          "procedencia": "REGISTRO_SINTETICO_CAPACITACION_HV1::notas_del_periodo",
+          "temporalidad": "POSTERIOR",
+          "regla_relacionada": "R-10",
+          "descripcion": "No hay fuente de inscritos para el periodo sintetico."
+        },
+        {
+          "tipo": "horario",
+          "estado": "AUSENTE",
+          "valor": 0,
+          "procedencia": "MALLA_SINTETICA_CAPACITACION_HV1::cuadricula_semestre",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-05",
+          "descripcion": "La malla no registra franja para este grupo."
+        },
+        {
+          "tipo": "aula",
+          "estado": "AUSENTE",
+          "valor": null,
+          "procedencia": "EXCEL_HABITAT_SINTETICO_CAPACITACION_HV1::asignacion_espacios",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-03",
+          "descripcion": "El aula convencional se asigna fuera del archivo de oferta (R-25)."
+        },
+        {
+          "tipo": "tipo_actividad",
+          "estado": "POSITIVA",
+          "valor": "PRACTICA",
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-03",
+          "descripcion": "El unico campo de contexto que si esta declarado."
+        },
+        {
+          "tipo": "actividades",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Una fila para el grupo."
+        }
+      ],
+      "regla_relacionada": [
+        "R-01",
+        "R-03",
+        "R-04",
+        "R-08"
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [
+        "creditos",
+        "docentes",
+        "capacidad",
+        "horario",
+        "aula",
+        "inscritos",
+        "plan"
+      ],
+      "justificacion_inclusion": "Ensena la regla epistémica central del nucleo: la ausencia de evidencia NO es evidencia negativa. La respuesta correcta es INSUFICIENTE y no una marca de incumplimiento.",
+      "decision_esperada_del_instrumento": "INSUFICIENTE_PARA_DECIDIR",
+      "escalamiento": null,
+      "reutiliza_patron_de": null,
+      "marca": "CASO_SINTETICO_DE_CAPACITACION_NO_EVALUABLE",
+      "naturaleza": "SINTETICO_DE_CAPACITACION",
+      "evaluable_cientificamente": false,
+      "advertencia": "Caso sintetico de capacitacion. Las respuestas de las coordinadoras sobre este caso NO son observaciones experimentales y no pueden reportarse como validacion humana de R07."
+    },
+    {
+      "id_caso": "HV1-C03-GRUPO-REPETIDO-BLOQUES",
+      "escenario": "GRUPO_REPETIDO_EN_VARIOS_BLOQUES",
+      "titulo": "El mismo grupo aparece en seis bloques de fechas y se cuenta seis veces",
+      "periodo": "2026-1S",
+      "unidad_analitica": {
+        "periodo": "2026-1S",
+        "id_asignatura": "SYN-103",
+        "grupo": "SYN-103-G01",
+        "actividad": "TEORICA",
+        "bloque": "B1..B6",
+        "sesion": "S1",
+        "unidad_historica": "(2026-1S, SYN-103, SYN-103-G01)",
+        "llave_contextual": "SYN-PLAN-03|PROGRAMA_SINTETICO_BETA|SYN-103|NO_COMPARTIDA|NO_COMBINADA|2026-1S"
+      },
+      "campos_fuente": {
+        "periodo": "2026-1S",
+        "codigo": "SYN-103",
+        "grupo": "SYN-103-G01",
+        "actividad": "TEORICA",
+        "creditos": 4,
+        "cupo_por_fila": 25,
+        "capacidad_espacio": 30,
+        "n_docentes": 1,
+        "tipo_docente": "PL",
+        "n_filas_del_grupo": 6,
+        "inicio": "2026-08-03",
+        "fin": "2026-11-21",
+        "estado_columna": "OFERTADO",
+        "estado_etiqueta_grupo": null,
+        "estado_observaciones": null,
+        "suma_ingenua_cupos": 150,
+        "suma_ingenua_horas": 24,
+        "horas_deduplicadas_por_franja": 4
+      },
+      "evidencias": [
+        {
+          "tipo": "creditos",
+          "estado": "POSITIVA",
+          "valor": 4,
+          "procedencia": "PLAN_SINTETICO_CAPACITACION_HV1::creditos_y_vigencia",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-08",
+          "descripcion": "El plan sintetico declara 4 creditos; el registro declara 4."
+        },
+        {
+          "tipo": "docentes",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Un docente para las seis filas: no hay seis asignaciones."
+        },
+        {
+          "tipo": "capacidad",
+          "estado": "POSITIVA",
+          "valor": 30,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "Capacidad declarada del espacio sintetico."
+        },
+        {
+          "tipo": "sobrecupo",
+          "estado": "POSITIVA",
+          "valor": 0,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "El cupo por grupo-actividad (25) no excede la capacidad (30). La suma por fila (150) si la excederia: es un artefacto de granularidad."
+        },
+        {
+          "tipo": "inscritos",
+          "estado": "AUSENTE",
+          "valor": null,
+          "procedencia": "REGISTRO_SINTETICO_CAPACITACION_HV1::notas_del_periodo",
+          "temporalidad": "POSTERIOR",
+          "regla_relacionada": "R-10",
+          "descripcion": "Sin inscritos: el periodo no ha comenzado al construir la oferta."
+        },
+        {
+          "tipo": "horario",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "MALLA_SINTETICA_CAPACITACION_HV1::cuadricula_semestre",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-05",
+          "descripcion": "Una sola franja semanal: los seis bloques comparten la franja."
+        },
+        {
+          "tipo": "aula",
+          "estado": "POSITIVA",
+          "valor": "AULA_SINTETICA-T03",
+          "procedencia": "EXCEL_HABITAT_SINTETICO_CAPACITACION_HV1::asignacion_espacios",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-06",
+          "descripcion": "Un solo espacio para el grupo: no hay dos grupos en la misma franja."
+        },
+        {
+          "tipo": "tipo_actividad",
+          "estado": "POSITIVA",
+          "valor": "TEORICA",
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Tipo de actividad declarado."
+        },
+        {
+          "tipo": "actividades",
+          "estado": "CONTRADICTORIA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "La unidad declara 6 filas y 1 sola combinacion (codigo, grupo, actividad). La cifra depende de si se cuenta fila o grupo-actividad."
+        }
+      ],
+      "regla_relacionada": [
+        "R-01",
+        "R-04"
+      ],
+      "contradicciones": [
+        {
+          "id": "CT-C03-01",
+          "descripcion": "La unidad tiene 6 filas y 1 sola combinacion (codigo, grupo, actividad). Contar filas da 6 grupos y 150 cupos; contar grupo-actividad da 1 grupo y 25 cupos.",
+          "evidencias_implicadas": [
+            "actividades",
+            "sobrecupo"
+          ],
+          "regla_en_disputa": "R-01",
+          "unidad_que_la_resuelve": "OPERATIVA_2025_2 (Periodo, Codigo, Grupo, Actividad, Bloque, Sesion)",
+          "requiere_jerarquizacion_humana": true
+        }
+      ],
+      "datos_ausentes": [
+        "inscritos"
+      ],
+      "justificacion_inclusion": "Reproduce el patron dominante del consolidado: 351 filas frente a 216 combinaciones y 38 grupos repetidos en 2 a 10 bloques. Entrena la distincion fila / grupo-actividad / bloque, que es el mayor productor de cifras infladas (888 h frente a 573 h; 6.266 cupos frente a 3.871).",
+      "decision_esperada_del_instrumento": "HABILITADO_CON_DECLARACION_DE_GRANO",
+      "escalamiento": null,
+      "reutiliza_patron_de": "CIFRAS_CONSOLIDADO_2025_2",
+      "marca": "CASO_SINTETICO_DE_CAPACITACION_NO_EVALUABLE",
+      "naturaleza": "SINTETICO_DE_CAPACITACION",
+      "evaluable_cientificamente": false,
+      "advertencia": "Caso sintetico de capacitacion. Las respuestas de las coordinadoras sobre este caso NO son observaciones experimentales y no pueden reportarse como validacion humana de R07."
+    },
+    {
+      "id_caso": "HV1-C04-CRUCE-DOCENTE-APARENTE",
+      "escenario": "CRUCE_DOCENTE_APARENTE_POR_DUPLICACION",
+      "titulo": "154 cruces ingenuos que se reducen a 5 reales al deduplicar",
+      "periodo": "2026-1S",
+      "unidad_analitica": {
+        "periodo": "2026-1S",
+        "id_asignatura": "SYN-104",
+        "grupo": "SYN-104-G01",
+        "actividad": "TEORICA",
+        "bloque": "B1..B4",
+        "sesion": "S1",
+        "unidad_historica": "(2026-1S, SYN-104, SYN-104-G01)",
+        "llave_contextual": "SYN-PLAN-04|PROGRAMA_SINTETICO_GAMMA|SYN-104|NO_COMPARTIDA|NO_COMBINADA|2026-1S"
+      },
+      "campos_fuente": {
+        "periodo": "2026-1S",
+        "codigo": "SYN-104",
+        "grupo": "SYN-104-G01",
+        "actividad": "TEORICA",
+        "creditos": 3,
+        "cupo_por_fila": 28,
+        "capacidad_espacio": 30,
+        "n_docentes": 1,
+        "tipo_docente": "HC",
+        "n_filas_del_grupo": 4,
+        "dias_declarados": [
+          "LUNES",
+          "MIERCOLES",
+          "VIERNES"
+        ],
+        "franja": "07:00-09:00",
+        "cruces_ingenuos_por_fila": 154,
+        "cruces_deduplicados_por_docente_dia_franja": 5,
+        "cruces_con_grupo_APAGADO_o_LIMITAR": 2,
+        "estado_columna": "OFERTADO",
+        "estado_etiqueta_grupo": "LIMITAR",
+        "estado_observaciones": "NO CERRADO"
+      },
+      "evidencias": [
+        {
+          "tipo": "creditos",
+          "estado": "POSITIVA",
+          "valor": 3,
+          "procedencia": "PLAN_SINTETICO_CAPACITACION_HV1::creditos_y_vigencia",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-08",
+          "descripcion": "El plan declara 3 creditos; el registro declara 3."
+        },
+        {
+          "tipo": "docentes",
+          "estado": "CONTRADICTORIA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-05",
+          "descripcion": "El conteo ingenuo sobre las filas reporta 154 cruces; al deduplicar por docente, dia y franja quedan 5 pares, y solo 2 involucran grupos APAGADO o LIMITAR. La mayoria de los 'cruces' son artefactos de granularidad."
+        },
+        {
+          "tipo": "capacidad",
+          "estado": "POSITIVA",
+          "valor": 30,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "Capacidad declarada del espacio sintetico."
+        },
+        {
+          "tipo": "sobrecupo",
+          "estado": "POSITIVA",
+          "valor": 0,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "El cupo por grupo-actividad (28) no excede la capacidad (30)."
+        },
+        {
+          "tipo": "inscritos",
+          "estado": "AUSENTE",
+          "valor": null,
+          "procedencia": "REGISTRO_SINTETICO_CAPACITACION_HV1::notas_del_periodo",
+          "temporalidad": "POSTERIOR",
+          "regla_relacionada": "R-10",
+          "descripcion": "Sin inscritos disponibles al construir la oferta."
+        },
+        {
+          "tipo": "horario",
+          "estado": "CONTRADICTORIA",
+          "valor": 3,
+          "procedencia": "MALLA_SINTETICA_CAPACITACION_HV1::cuadricula_semestre",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-05",
+          "descripcion": "Tres dias declarados en la misma franja para el mismo grupo. No hay solapamiento real dentro del grupo, pero si un conteo repetido si se lee por fila."
+        },
+        {
+          "tipo": "aula",
+          "estado": "POSITIVA",
+          "valor": "AULA_SINTETICA-T04",
+          "procedencia": "EXCEL_HABITAT_SINTETICO_CAPACITACION_HV1::asignacion_espacios",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-06",
+          "descripcion": "Un espacio para el grupo; sin doble grupo en la franja."
+        },
+        {
+          "tipo": "tipo_actividad",
+          "estado": "POSITIVA",
+          "valor": "TEORICA",
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Tipo de actividad declarado."
+        },
+        {
+          "tipo": "actividades",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Una sola combinacion (codigo, grupo, actividad) para las cuatro filas."
+        }
+      ],
+      "regla_relacionada": [
+        "R-05",
+        "R-06"
+      ],
+      "contradicciones": [
+        {
+          "id": "CT-C04-01",
+          "descripcion": "El chequeo por fila detecta 154 cruces de docente; el chequeo deduplicado por (docente, dia, franja) detecta 5, de los cuales 2 involucran grupos APAGADO o LIMITAR. El 97 % de los conflictos son artefactos de la granularidad de la fila.",
+          "evidencias_implicadas": [
+            "docentes",
+            "horario"
+          ],
+          "regla_en_disputa": "R-05",
+          "unidad_que_la_resuelve": "OPERATIVA_2025_2 (Periodo, Codigo, Grupo, Actividad, Bloque, Sesion)",
+          "requiere_jerarquizacion_humana": true
+        }
+      ],
+      "datos_ausentes": [
+        "inscritos"
+      ],
+      "justificacion_inclusion": "Ensena que un cruce detectado sobre filas no es un cruce real. Es el patron documentado 154 -> 5 y su consecuencia operativa: mover una franja por un conflicto inexistente tiene costo real.",
+      "decision_esperada_del_instrumento": "REQUIERE_DEDUPLICACION_ANTES_DE_JUZGAR",
+      "escalamiento": null,
+      "reutiliza_patron_de": "CIFRAS_CONSOLIDADO_2025_2",
+      "marca": "CASO_SINTETICO_DE_CAPACITACION_NO_EVALUABLE",
+      "naturaleza": "SINTETICO_DE_CAPACITACION",
+      "evaluable_cientificamente": false,
+      "advertencia": "Caso sintetico de capacitacion. Las respuestas de las coordinadoras sobre este caso NO son observaciones experimentales y no pueden reportarse como validacion humana de R07."
+    },
+    {
+      "id_caso": "HV1-C05-ASIGNATURA-COMPARTIDA",
+      "escenario": "ASIGNATURA_COMPARTIDA",
+      "titulo": "Asignatura compartida con codigo distinto por plan y programa principal",
+      "periodo": "2026-1S",
+      "unidad_analitica": {
+        "periodo": "2026-1S",
+        "id_asignatura": "SYN-105_ALFA",
+        "grupo": "SYN-105-G01",
+        "actividad": "TEORICA",
+        "bloque": "B1",
+        "sesion": "S1",
+        "unidad_historica": "(2026-1S, SYN-105_ALFA, SYN-105-G01)",
+        "llave_contextual": "SYN-PLAN-05|PROGRAMA_SINTETICO_ALFA|SYN-105_ALFA|COMPARTIDA|NO_COMBINADA|2026-1S"
+      },
+      "campos_fuente": {
+        "periodo": "2026-1S",
+        "codigo": "SYN-105_ALFA",
+        "codigo_equivalente_en_otro_plan": "SYN-105_BETA",
+        "grupo": "SYN-105-G01",
+        "actividad": "TEORICA",
+        "creditos": 3,
+        "cupo": 40,
+        "capacidad_espacio": 40,
+        "n_docentes": 1,
+        "tipo_docente": "PL",
+        "n_filas_del_grupo": 1,
+        "programa_principal": "PROGRAMA_SINTETICO_ALFA",
+        "programas_que_la_reciben": [
+          "PROGRAMA_SINTETICO_ALFA",
+          "PROGRAMA_SINTETICO_BETA",
+          "PROGRAMA_SINTETICO_GAMMA"
+        ],
+        "estado_columna": "OFERTADO",
+        "estado_etiqueta_grupo": null,
+        "estado_observaciones": null
+      },
+      "evidencias": [
+        {
+          "tipo": "creditos",
+          "estado": "CONTRADICTORIA",
+          "valor": 3,
+          "procedencia": "PLAN_SINTETICO_CAPACITACION_HV1::creditos_y_vigencia",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-08",
+          "descripcion": "El plan del programa principal declara 3 creditos; el plan del segundo programa declara 4 para la asignatura equivalente. La discrepancia es de plan, no del registro."
+        },
+        {
+          "tipo": "docentes",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Un docente asignado para el grupo compartido."
+        },
+        {
+          "tipo": "capacidad",
+          "estado": "POSITIVA",
+          "valor": 40,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "Capacidad declarada del espacio sintetico."
+        },
+        {
+          "tipo": "sobrecupo",
+          "estado": "POSITIVA",
+          "valor": 0,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "El cupo (40) iguala la capacidad (40): cumple R-04 como igualdad, no como holgura."
+        },
+        {
+          "tipo": "inscritos",
+          "estado": "AUSENTE",
+          "valor": null,
+          "procedencia": "REGISTRO_SINTETICO_CAPACITACION_HV1::notas_del_periodo",
+          "temporalidad": "POSTERIOR",
+          "regla_relacionada": "R-10",
+          "descripcion": "Sin inscritos: no puede saberse cuantos de cada programa cursaran el grupo."
+        },
+        {
+          "tipo": "horario",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "MALLA_SINTETICA_CAPACITACION_HV1::cuadricula_semestre",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-05",
+          "descripcion": "Una franja comun que sirve a los tres programas."
+        },
+        {
+          "tipo": "aula",
+          "estado": "POSITIVA",
+          "valor": "AULA_SINTETICA-T05",
+          "procedencia": "EXCEL_HABITAT_SINTETICO_CAPACITACION_HV1::asignacion_espacios",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-03",
+          "descripcion": "Salon teorico coherente con la actividad."
+        },
+        {
+          "tipo": "tipo_actividad",
+          "estado": "POSITIVA",
+          "valor": "TEORICA",
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Tipo de actividad declarado."
+        },
+        {
+          "tipo": "actividades",
+          "estado": "CONTRADICTORIA",
+          "valor": 3,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Un solo grupo que sirve a tres programas. Contarlo por programa da 3 asignaturas; la asignatura compartida es una sola con programa principal declarado."
+        }
+      ],
+      "regla_relacionada": [
+        "R-01",
+        "R-04",
+        "R-08"
+      ],
+      "contradicciones": [
+        {
+          "id": "CT-C05-01",
+          "descripcion": "Un mismo grupo sirve a tres programas y tiene dos codigos distintos segun el plan. Sin la marca de compartida, la asignatura se cuenta tres veces y el cupo se proyecta tres veces.",
+          "evidencias_implicadas": [
+            "actividades",
+            "creditos"
+          ],
+          "regla_en_disputa": "R-01",
+          "unidad_que_la_resuelve": "CONTEXTUAL (Plan, Programa, Codigo, Marca compartida, Marca combinada, Periodo)",
+          "requiere_jerarquizacion_humana": true
+        },
+        {
+          "id": "CT-C05-02",
+          "descripcion": "Los creditos difieren entre planes (3 y 4) para la misma asignatura equivalentes. R-08 se evalua contra el plan del programa principal; no existe regla que resuelva el desacuerdo entre planes.",
+          "evidencias_implicadas": [
+            "creditos"
+          ],
+          "regla_en_disputa": "R-08",
+          "unidad_que_la_resuelve": "CONTEXTUAL (Plan) + Decanatura",
+          "requiere_jerarquizacion_humana": true
+        }
+      ],
+      "datos_ausentes": [
+        "inscritos"
+      ],
+      "justificacion_inclusion": "Reproduce la precision del relato: 'compartida' no es 'combinada'. Confundirlas altera el conteo de asignaturas y de grupos. El caso documentado tiene 54 codigos en mas de un programa y codigos distintos para la misma asignatura.",
+      "decision_esperada_del_instrumento": "REQUIERE_MARCA_DE_COMPARTIDA",
+      "escalamiento": "DECANATURA",
+      "reutiliza_patron_de": null,
+      "marca": "CASO_SINTETICO_DE_CAPACITACION_NO_EVALUABLE",
+      "naturaleza": "SINTETICO_DE_CAPACITACION",
+      "evaluable_cientificamente": false,
+      "advertencia": "Caso sintetico de capacitacion. Las respuestas de las coordinadoras sobre este caso NO son observaciones experimentales y no pueden reportarse como validacion humana de R07."
+    },
+    {
+      "id_caso": "HV1-C06-ASIGNATURA-COMBINADA",
+      "escenario": "ASIGNATURA_COMBINADA",
+      "titulo": "Una fila agrupa tres asignaturas; el codigo principal se define por horas",
+      "periodo": "2026-1S",
+      "unidad_analitica": {
+        "periodo": "2026-1S",
+        "id_asignatura": "SYN-106_COMBINADA",
+        "grupo": "SYN-106-G01",
+        "actividad": "TEORICA",
+        "bloque": "B1",
+        "sesion": "S1",
+        "unidad_historica": "(2026-1S, SYN-106_COMBINADA, SYN-106-G01)",
+        "llave_contextual": "SYN-PLAN-06|PROGRAMA_SINTETICO_DELTA|SYN-106_COMBINADA|NO_COMPARTIDA|COMBINADA|2026-1S"
+      },
+      "campos_fuente": {
+        "periodo": "2026-1S",
+        "codigo": "SYN-106_COMBINADA",
+        "grupo": "SYN-106-G01",
+        "actividad": "TEORICA",
+        "creditos": null,
+        "cupo": 25,
+        "capacidad_espacio": 30,
+        "n_docentes": 1,
+        "tipo_docente": "HC",
+        "n_filas_del_grupo": 1,
+        "asignaturas_agrupadas": [
+          {
+            "codigo": "SYN-106-A",
+            "horas": 4
+          },
+          {
+            "codigo": "SYN-106-B",
+            "horas": 2
+          },
+          {
+            "codigo": "SYN-106-C",
+            "horas": 2
+          }
+        ],
+        "codigo_principal_por_horas": "SYN-106-A",
+        "estado_columna": "OFERTADO",
+        "estado_etiqueta_grupo": null,
+        "estado_observaciones": null
+      },
+      "evidencias": [
+        {
+          "tipo": "creditos",
+          "estado": "AUSENTE",
+          "valor": null,
+          "procedencia": "PLAN_SINTETICO_CAPACITACION_HV1::creditos_y_vigencia",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-08",
+          "descripcion": "Una oferta combinada no declara creditos propios: agrupa asignaturas con creditos distintos."
+        },
+        {
+          "tipo": "docentes",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Un docente dicta el bloque combinado."
+        },
+        {
+          "tipo": "capacidad",
+          "estado": "POSITIVA",
+          "valor": 30,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "Capacidad declarada del espacio sintetico."
+        },
+        {
+          "tipo": "sobrecupo",
+          "estado": "POSITIVA",
+          "valor": 0,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "El cupo unico (25) no excede la capacidad (30)."
+        },
+        {
+          "tipo": "inscritos",
+          "estado": "AUSENTE",
+          "valor": null,
+          "procedencia": "REGISTRO_SINTETICO_CAPACITACION_HV1::notas_del_periodo",
+          "temporalidad": "POSTERIOR",
+          "regla_relacionada": "R-10",
+          "descripcion": "Sin inscritos: no puede desagregarse la demanda por asignatura agrupada."
+        },
+        {
+          "tipo": "horario",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "MALLA_SINTETICA_CAPACITACION_HV1::cuadricula_semestre",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-05",
+          "descripcion": "Una franja para el bloque completo."
+        },
+        {
+          "tipo": "aula",
+          "estado": "POSITIVA",
+          "valor": "AULA_SINTETICA-T06",
+          "procedencia": "EXCEL_HABITAT_SINTETICO_CAPACITACION_HV1::asignacion_espacios",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-03",
+          "descripcion": "Salon teorico para la actividad combinada."
+        },
+        {
+          "tipo": "tipo_actividad",
+          "estado": "POSITIVA",
+          "valor": "TEORICA",
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Tipo de actividad declarado para el bloque."
+        },
+        {
+          "tipo": "actividades",
+          "estado": "CONTRADICTORIA",
+          "valor": 3,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Tres asignaturas en una sola fila. Contar filas da 1 asignatura; contar asignaturas agrupadas da 3. El codigo principal se define por horas (SYN-106-A, 4 h), regla que no esta en el consolidado."
+        }
+      ],
+      "regla_relacionada": [
+        "R-01",
+        "R-04",
+        "R-08"
+      ],
+      "contradicciones": [
+        {
+          "id": "CT-C06-01",
+          "descripcion": "Una fila contiene tres asignaturas. El conteo de asignaturas y de creditos depende de si se cuenta la fila o el contenido. La regla 'el codigo principal es el de mayor numero de horas' no aparece en el consolidado y debe declararse.",
+          "evidencias_implicadas": [
+            "actividades",
+            "creditos"
+          ],
+          "regla_en_disputa": "R-01",
+          "unidad_que_la_resuelve": "CONTEXTUAL (Marca combinada) + definicion de codigo principal",
+          "requiere_jerarquizacion_humana": true
+        }
+      ],
+      "datos_ausentes": [
+        "creditos",
+        "inscritos"
+      ],
+      "justificacion_inclusion": "Separa la oferta combinada de la compartida. Sin la marca de combinada, una fila se cuenta como asignatura y el cupo se dimensiona sobre una poblacion equivocada.",
+      "decision_esperada_del_instrumento": "REQUIERE_MARCA_DE_COMBINADA_Y_CODIGO_PRINCIPAL",
+      "escalamiento": null,
+      "reutiliza_patron_de": null,
+      "marca": "CASO_SINTETICO_DE_CAPACITACION_NO_EVALUABLE",
+      "naturaleza": "SINTETICO_DE_CAPACITACION",
+      "evaluable_cientificamente": false,
+      "advertencia": "Caso sintetico de capacitacion. Las respuestas de las coordinadoras sobre este caso NO son observaciones experimentales y no pueden reportarse como validacion humana de R07."
+    },
+    {
+      "id_caso": "HV1-C07-DEPENDENCIA-TEORIA-PRACTICA",
+      "escenario": "DEPENDENCIA_TEORIA_PRACTICA",
+      "titulo": "Cada teorico despliega dos practicos y el par arrastra el cupo",
+      "periodo": "2026-1S",
+      "unidad_analitica": {
+        "periodo": "2026-1S",
+        "id_asignatura": "SYN-107",
+        "grupo": "SYN-107-G01",
+        "actividad": "TEORICA",
+        "bloque": "B1",
+        "sesion": "S1",
+        "unidad_historica": "(2026-1S, SYN-107, SYN-107-G01)",
+        "llave_contextual": "SYN-PLAN-07|PROGRAMA_SINTETICO_ALFA|SYN-107|NO_COMPARTIDA|NO_COMBINADA|2026-1S"
+      },
+      "campos_fuente": {
+        "periodo": "2026-1S",
+        "codigo": "SYN-107",
+        "grupo": "SYN-107-G01",
+        "actividad": "TEORICA",
+        "creditos": 4,
+        "cupo_teorico": 30,
+        "cupo_practico": 15,
+        "capacidad_espacio": 32,
+        "capacidad_laboratorio": 16,
+        "n_docentes": 1,
+        "tipo_docente": "PL",
+        "n_filas_del_grupo": 1,
+        "practicos_dependientes": [
+          "SYN-107-P01",
+          "SYN-107-P02"
+        ],
+        "pares_apagados": [],
+        "estado_columna": "OFERTADO",
+        "estado_etiqueta_grupo": null,
+        "estado_observaciones": null
+      },
+      "evidencias": [
+        {
+          "tipo": "creditos",
+          "estado": "POSITIVA",
+          "valor": 4,
+          "procedencia": "PLAN_SINTETICO_CAPACITACION_HV1::creditos_y_vigencia",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-08",
+          "descripcion": "El plan declara 4 creditos para el componente con practica."
+        },
+        {
+          "tipo": "docentes",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Un docente titular del teorico; los practicos dependen de el."
+        },
+        {
+          "tipo": "capacidad",
+          "estado": "NEGATIVA",
+          "valor": 16,
+          "procedencia": "EXCEL_HABITAT_SINTETICO_CAPACITACION_HV1::asignacion_espacios",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "La capacidad del laboratorio sintetico (16) es inferior al cupo del teorico (30). El practico no puede recibir el grupo completo en una sola sesion."
+        },
+        {
+          "tipo": "sobrecupo",
+          "estado": "NEGATIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "El cupo del teorico (30) excede la capacidad del espacio de practica (16). El cupo del teorico no se dimensiona sin sus dos practicos."
+        },
+        {
+          "tipo": "inscritos",
+          "estado": "AUSENTE",
+          "valor": null,
+          "procedencia": "REGISTRO_SINTETICO_CAPACITACION_HV1::notas_del_periodo",
+          "temporalidad": "POSTERIOR",
+          "regla_relacionada": "R-10",
+          "descripcion": "Sin inscritos: no puede verificarse el reparto teorico/practico."
+        },
+        {
+          "tipo": "horario",
+          "estado": "POSITIVA",
+          "valor": 3,
+          "procedencia": "HOJA_DEPENDENCIAS_SINTETICA_HV1::par_teoria_practica",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-05",
+          "descripcion": "Una franja teorica mas dos franjas practicas, sin solapamiento entre ellas."
+        },
+        {
+          "tipo": "aula",
+          "estado": "CONTRADICTORIA",
+          "valor": "LAB_SINTETICO-L07",
+          "procedencia": "EXCEL_HABITAT_SINTETICO_CAPACITACION_HV1::asignacion_espacios",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-03",
+          "descripcion": "El teorico tiene salon y los dos practicos requieren laboratorio. Si el laboratorio no alcanza, el despliegue obliga a abrir una tercera sesion de practica o a mover la franja."
+        },
+        {
+          "tipo": "tipo_actividad",
+          "estado": "CONTRADICTORIA",
+          "valor": "MIXTA_TEORICA_PRACTICA",
+          "procedencia": "HOJA_DEPENDENCIAS_SINTETICA_HV1::par_teoria_practica",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-03",
+          "descripcion": "La unidad se registra como TEORICA pero arrastra dos grupos PRACTICOS: el tipo de actividad del registro no describe la unidad completa."
+        },
+        {
+          "tipo": "actividades",
+          "estado": "POSITIVA",
+          "valor": 3,
+          "procedencia": "HOJA_DEPENDENCIAS_SINTETICA_HV1::par_teoria_practica",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Tres actividades dependientes: 1 teorica y 2 practicas. La hoja de dependencias es un artefacto manual que no tiene contraparte en el consolidado."
+        }
+      ],
+      "regla_relacionada": [
+        "R-03",
+        "R-04"
+      ],
+      "contradicciones": [
+        {
+          "id": "CT-C07-01",
+          "descripcion": "El registro se declara TEORICA, pero el despliegue del par exige laboratorio con capacidad 16 para un cupo teorico de 30. El tipo de actividad del registro no representa la unidad real.",
+          "evidencias_implicadas": [
+            "tipo_actividad",
+            "aula",
+            "capacidad"
+          ],
+          "regla_en_disputa": "R-03",
+          "unidad_que_la_resuelve": "OPERATIVA_2025_2 + hoja de dependencias teoria-practica",
+          "requiere_jerarquizacion_humana": true
+        }
+      ],
+      "datos_ausentes": [
+        "inscritos"
+      ],
+      "justificacion_inclusion": "Reproduce la regla estructural del anexo: cada teorico despliega dos practicos (1->1 y 2; 2->3 y 4...) y el par puede estar apagado. Es la regla de dimensionamiento de cupo que no estaba en el relato.",
+      "decision_esperada_del_instrumento": "REQUIERE_DESPLEGUE_TEORIA_PRACTICA",
+      "escalamiento": null,
+      "reutiliza_patron_de": "REGLA_R-29_HOJA_DEPENDENCIAS",
+      "marca": "CASO_SINTETICO_DE_CAPACITACION_NO_EVALUABLE",
+      "naturaleza": "SINTETICO_DE_CAPACITACION",
+      "evaluable_cientificamente": false,
+      "advertencia": "Caso sintetico de capacitacion. Las respuestas de las coordinadoras sobre este caso NO son observaciones experimentales y no pueden reportarse como validacion humana de R07."
+    },
+    {
+      "id_caso": "HV1-C08-INCOMPATIBILIDAD-ACTIVIDAD-ESPACIO",
+      "escenario": "INCOMPATIBILIDAD_ACTIVIDAD_ESPACIO",
+      "titulo": "Practica de laboratorio programada en salon teorico",
+      "periodo": "2026-1S",
+      "unidad_analitica": {
+        "periodo": "2026-1S",
+        "id_asignatura": "SYN-108",
+        "grupo": "SYN-108-G03",
+        "actividad": "PRACTICA",
+        "bloque": "B1",
+        "sesion": "S2",
+        "unidad_historica": "(2026-1S, SYN-108, SYN-108-G03)",
+        "llave_contextual": "SYN-PLAN-08|PROGRAMA_SINTETICO_BETA|SYN-108|NO_COMPARTIDA|NO_COMBINADA|2026-1S"
+      },
+      "campos_fuente": {
+        "periodo": "2026-1S",
+        "codigo": "SYN-108",
+        "grupo": "SYN-108-G03",
+        "actividad": "PRACTICA",
+        "creditos": 2,
+        "cupo": 18,
+        "capacidad_espacio_asignado": 40,
+        "tipo_espacio_asignado": "SALON_TEORICO",
+        "tipo_espacio_requerido": "LABORATORIO",
+        "n_docentes": 1,
+        "tipo_docente": "HC",
+        "n_filas_del_grupo": 1,
+        "origen_del_dato_de_espacio": "EXCEL_HABITAT",
+        "estado_columna": "OFERTADO",
+        "estado_etiqueta_grupo": "LIMITAR",
+        "estado_observaciones": "REVISAR EN CADA SESION EL SALON QUE LE CORRESPONDE"
+      },
+      "evidencias": [
+        {
+          "tipo": "creditos",
+          "estado": "POSITIVA",
+          "valor": 2,
+          "procedencia": "PLAN_SINTETICO_CAPACITACION_HV1::creditos_y_vigencia",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-08",
+          "descripcion": "El plan declara 2 creditos para la practica."
+        },
+        {
+          "tipo": "docentes",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Un docente asignado a la practica."
+        },
+        {
+          "tipo": "capacidad",
+          "estado": "POSITIVA",
+          "valor": 40,
+          "procedencia": "EXCEL_HABITAT_SINTETICO_CAPACITACION_HV1::asignacion_espacios",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "La capacidad (40) no es el problema: supera el cupo (18). El problema es el tipo de espacio, no el aforo."
+        },
+        {
+          "tipo": "sobrecupo",
+          "estado": "POSITIVA",
+          "valor": 0,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "El cupo (18) no excede la capacidad (40). R-04 se cumple."
+        },
+        {
+          "tipo": "inscritos",
+          "estado": "AUSENTE",
+          "valor": null,
+          "procedencia": "REGISTRO_SINTETICO_CAPACITACION_HV1::notas_del_periodo",
+          "temporalidad": "POSTERIOR",
+          "regla_relacionada": "R-10",
+          "descripcion": "Sin inscritos disponibles al construir la oferta."
+        },
+        {
+          "tipo": "horario",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "MALLA_SINTETICA_CAPACITACION_HV1::cuadricula_semestre",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-05",
+          "descripcion": "Una sola franja declarada; sin simultaneidad."
+        },
+        {
+          "tipo": "aula",
+          "estado": "NEGATIVA",
+          "valor": "AULA_SINTETICA-T08",
+          "procedencia": "EXCEL_HABITAT_SINTETICO_CAPACITACION_HV1::asignacion_espacios",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-03",
+          "descripcion": "El espacio asignado es SALON_TEORICO y la actividad es PRACTICA. El espacio no corresponde a la actividad."
+        },
+        {
+          "tipo": "tipo_actividad",
+          "estado": "POSITIVA",
+          "valor": "PRACTICA",
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-03",
+          "descripcion": "El tipo de actividad si esta declarado y es inequivoco: PRACTICA."
+        },
+        {
+          "tipo": "actividades",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Una fila para el grupo."
+        }
+      ],
+      "regla_relacionada": [
+        "R-03",
+        "R-04"
+      ],
+      "contradicciones": [
+        {
+          "id": "CT-C08-01",
+          "descripcion": "El espacio asignado proviene del Excel de espacios y el tipo de actividad del Excel de oferta. Son dos archivos, dos duenos y ninguna llave comun declarada: nada en el proceso obliga a reconciliarlos.",
+          "evidencias_implicadas": [
+            "aula",
+            "tipo_actividad"
+          ],
+          "regla_en_disputa": "R-03",
+          "unidad_que_la_resuelve": "CIRCUITO_DE_ESPACIOS (coordinacion solicita, Habitat asigna y carga)",
+          "requiere_jerarquizacion_humana": false
+        }
+      ],
+      "datos_ausentes": [
+        "inscritos"
+      ],
+      "justificacion_inclusion": "Es el modo de falla declarado del circuito de espacios: el salon cargado por Habitat puede no corresponder a la actividad registrada por la coordinacion (R-25). El caso aisla R-03 de R-04: el aforo alcanza y aun asi el registro es incompatible.",
+      "decision_esperada_del_instrumento": "NEGATIVO_POR_INCOMPATIBILIDAD_R03",
+      "escalamiento": "HABITAT",
+      "reutiliza_patron_de": null,
+      "marca": "CASO_SINTETICO_DE_CAPACITACION_NO_EVALUABLE",
+      "naturaleza": "SINTETICO_DE_CAPACITACION",
+      "evaluable_cientificamente": false,
+      "advertencia": "Caso sintetico de capacitacion. Las respuestas de las coordinadoras sobre este caso NO son observaciones experimentales y no pueden reportarse como validacion humana de R07."
+    },
+    {
+      "id_caso": "HV1-C09-REGLA-APERTURA-EN-CONFLICTO",
+      "escenario": "REGLA_DE_APERTURA_EN_CONFLICTO",
+      "titulo": "Cuatro umbrales en conflicto y ninguno jerarquizado",
+      "periodo": "2026-1S",
+      "unidad_analitica": {
+        "periodo": "2026-1S",
+        "id_asignatura": "SYN-109",
+        "grupo": "SYN-109-G01",
+        "actividad": "TEORICA",
+        "bloque": "B1",
+        "sesion": "S1",
+        "unidad_historica": "(2026-1S, SYN-109, SYN-109-G01)",
+        "llave_contextual": "SYN-PLAN-09|PROGRAMA_SINTETICO_GAMMA|SYN-109|NO_COMPARTIDA|NO_COMBINADA|2026-1S"
+      },
+      "campos_fuente": {
+        "periodo": "2026-1S",
+        "codigo": "SYN-109",
+        "grupo": "SYN-109-G01",
+        "actividad": "TEORICA",
+        "creditos": 3,
+        "cupo_propuesto": 24,
+        "capacidad_espacio": 30,
+        "demanda_proyectada": 22,
+        "cupo_historico": 24,
+        "n_docentes": 1,
+        "tipo_docente": "PL",
+        "n_filas_del_grupo": 1,
+        "umbrales_aplicables": [
+          {
+            "origen": "relato Quinta de Mutis (R-19)",
+            "valor": ">10 estudiantes"
+          },
+          {
+            "origen": "relato ECI (R-15)",
+            "valor": "85 % del cupo historico"
+          },
+          {
+            "origen": "relato ECI (R-16)",
+            "valor": "40 % para cancelacion"
+          },
+          {
+            "origen": "consolidado 2025-2",
+            "valor": "16, 20, 24, 25 observados"
+          }
+        ],
+        "estado_columna": "OFERTADO",
+        "estado_etiqueta_grupo": null,
+        "estado_observaciones": "DEJARLO APAGADO, SI HAY MAS DE 24 ESTUDIANTES NUEVOS, MIGRAMOS LA MITAD"
+      },
+      "evidencias": [
+        {
+          "tipo": "creditos",
+          "estado": "POSITIVA",
+          "valor": 3,
+          "procedencia": "PLAN_SINTETICO_CAPACITACION_HV1::creditos_y_vigencia",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-08",
+          "descripcion": "El plan declara 3 creditos; el registro declara 3."
+        },
+        {
+          "tipo": "docentes",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Un docente disponible para el grupo."
+        },
+        {
+          "tipo": "capacidad",
+          "estado": "POSITIVA",
+          "valor": 30,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "La capacidad (30) admite el cupo propuesto (24)."
+        },
+        {
+          "tipo": "sobrecupo",
+          "estado": "POSITIVA",
+          "valor": 0,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "El cupo (24) no excede la capacidad (30)."
+        },
+        {
+          "tipo": "inscritos",
+          "estado": "INSUFICIENTE",
+          "valor": null,
+          "procedencia": "REGISTRO_SINTETICO_CAPACITACION_HV1::notas_del_periodo",
+          "temporalidad": "POSTERIOR",
+          "regla_relacionada": "R-19",
+          "descripcion": "Los inscritos reales son posteriores a la decision de apertura. La demanda que gobierna R-19 es PROYECTADA, no observada; su serie y su ventana no fueron declaradas."
+        },
+        {
+          "tipo": "horario",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "MALLA_SINTETICA_CAPACITACION_HV1::cuadricula_semestre",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-05",
+          "descripcion": "Una franja disponible."
+        },
+        {
+          "tipo": "aula",
+          "estado": "POSITIVA",
+          "valor": "AULA_SINTETICA-T09",
+          "procedencia": "EXCEL_HABITAT_SINTETICO_CAPACITACION_HV1::asignacion_espacios",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-03",
+          "descripcion": "Salon teorico coherente con la actividad."
+        },
+        {
+          "tipo": "tipo_actividad",
+          "estado": "POSITIVA",
+          "valor": "TEORICA",
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Tipo de actividad declarado."
+        },
+        {
+          "tipo": "actividades",
+          "estado": "CONTRADICTORIA",
+          "valor": 1,
+          "procedencia": "PROYECCION_DEMANDA_SINTETICA_CAPACITACION_HV1::por_grupo",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-19",
+          "descripcion": "Con la demanda proyectada (22): >10 abre; 85 % del cupo historico (20,4) abre; 40 % (9,6) no cancela; los umbrales observados (16, 20, 24, 25) dan respuestas distintas segun cual se aplique. La regla de apertura no es unica."
+        }
+      ],
+      "regla_relacionada": [
+        "R-19",
+        "R-15",
+        "R-16"
+      ],
+      "contradicciones": [
+        {
+          "id": "CT-C09-01",
+          "descripcion": "Cuatro umbrales declarados (>10; 85 % del cupo historico; 40 % para cancelacion; 16, 20, 24 y 25 observados) producen decisiones distintas sobre el mismo grupo. No hay jerarquia declarada ni regla de desempate.",
+          "evidencias_implicadas": [
+            "actividades",
+            "inscritos"
+          ],
+          "regla_en_disputa": "R-19",
+          "unidad_que_la_resuelve": "DECANATURA + coordinacion de programa (decision institucional)",
+          "requiere_jerarquizacion_humana": true
+        }
+      ],
+      "datos_ausentes": [
+        "serie_y_ventana_de_la_demanda_proyectada",
+        "inscritos"
+      ],
+      "justificacion_inclusion": "Pone a prueba la tentacion de resolver el conflicto eligiendo un umbral. El banco NO promedia, NO elige uno como vigente y NO los extrapola: el caso entrena la abstencion y el escalamiento.",
+      "decision_esperada_del_instrumento": "NO_CONCLUYENTE_REQUIERE_JERARQUIZACION",
+      "escalamiento": "DECANATURA",
+      "reutiliza_patron_de": "UMBRALES_EN_CONFLICTO",
+      "marca": "CASO_SINTETICO_DE_CAPACITACION_NO_EVALUABLE",
+      "naturaleza": "SINTETICO_DE_CAPACITACION",
+      "evaluable_cientificamente": false,
+      "advertencia": "Caso sintetico de capacitacion. Las respuestas de las coordinadoras sobre este caso NO son observaciones experimentales y no pueden reportarse como validacion humana de R07."
+    },
+    {
+      "id_caso": "HV1-C10-EVIDENCIA-POSTERIOR",
+      "escenario": "EVIDENCIA_POSTERIOR_NO_UTILIZABLE_PARA_DECISION_PREVIA",
+      "titulo": "La nota y los inscritos llegan despues: no predicen la decision previa",
+      "periodo": "2026-1S",
+      "unidad_analitica": {
+        "periodo": "2026-1S",
+        "id_asignatura": "SYN-110",
+        "grupo": "SYN-110-G01",
+        "actividad": "TEORICA",
+        "bloque": "B1",
+        "sesion": "S1",
+        "unidad_historica": "(2026-1S, SYN-110, SYN-110-G01)",
+        "llave_contextual": "SYN-PLAN-10|PROGRAMA_SINTETICO_DELTA|SYN-110|NO_COMPARTIDA|NO_COMBINADA|2026-1S"
+      },
+      "campos_fuente": {
+        "periodo": "2026-1S",
+        "codigo": "SYN-110",
+        "grupo": "SYN-110-G01",
+        "actividad": "TEORICA",
+        "creditos": 3,
+        "cupo": 28,
+        "capacidad_espacio": 30,
+        "n_docentes": 1,
+        "tipo_docente": "PL",
+        "n_filas_del_grupo": 1,
+        "inscritos_observados_al_cierre": 26,
+        "notas_registradas": 24,
+        "fecha_de_observacion": "2026-12-15",
+        "fecha_de_la_decision_previa": "2026-05-30",
+        "estado_columna": "OFERTADO",
+        "estado_etiqueta_grupo": null,
+        "estado_observaciones": null
+      },
+      "evidencias": [
+        {
+          "tipo": "creditos",
+          "estado": "POSITIVA",
+          "valor": 3,
+          "procedencia": "PLAN_SINTETICO_CAPACITACION_HV1::creditos_y_vigencia",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-08",
+          "descripcion": "El plan declara 3 creditos; el registro declara 3."
+        },
+        {
+          "tipo": "docentes",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Un docente asignado."
+        },
+        {
+          "tipo": "capacidad",
+          "estado": "POSITIVA",
+          "valor": 30,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "Capacidad declarada del espacio sintetico."
+        },
+        {
+          "tipo": "sobrecupo",
+          "estado": "POSITIVA",
+          "valor": 0,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "El cupo (28) no excede la capacidad (30)."
+        },
+        {
+          "tipo": "inscritos",
+          "estado": "POSTERIOR",
+          "valor": 26,
+          "procedencia": "REGISTRO_SINTETICO_CAPACITACION_HV1::notas_del_periodo",
+          "temporalidad": "POSTERIOR",
+          "regla_relacionada": "R-19",
+          "descripcion": "Inscritos observados al cierre del periodo. NO estaban disponibles el 30-may-2026, cuando se decidio la apertura. No pueden usarse como predictor de esa decision."
+        },
+        {
+          "tipo": "horario",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "MALLA_SINTETICA_CAPACITACION_HV1::cuadricula_semestre",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-05",
+          "descripcion": "Una franja declarada antes de publicar."
+        },
+        {
+          "tipo": "aula",
+          "estado": "POSITIVA",
+          "valor": "AULA_SINTETICA-T10",
+          "procedencia": "EXCEL_HABITAT_SINTETICO_CAPACITACION_HV1::asignacion_espacios",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-03",
+          "descripcion": "Salon teorico coherente con la actividad."
+        },
+        {
+          "tipo": "tipo_actividad",
+          "estado": "POSITIVA",
+          "valor": "TEORICA",
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Tipo de actividad declarado."
+        },
+        {
+          "tipo": "actividades",
+          "estado": "POSTERIOR",
+          "valor": 1,
+          "procedencia": "REGISTRO_SINTETICO_CAPACITACION_HV1::notas_del_periodo",
+          "temporalidad": "POSTERIOR",
+          "regla_relacionada": "R-10",
+          "descripcion": "24 notas registradas: hay al menos una, luego el registro quedo institucionalizado. Es un hecho de uso POSTERIOR, no un atributo de calidad que pudiera haberse conocido al ofertar."
+        }
+      ],
+      "regla_relacionada": [
+        "R-10",
+        "R-11"
+      ],
+      "contradicciones": [
+        {
+          "id": "CT-C10-01",
+          "descripcion": "La evidencia de uso (26 inscritos, 24 notas) es posterior a la decision. Usarla para juzgar la calidad de la oferta previa introduce fuga temporal: el decisor no pudo conocerla.",
+          "evidencias_implicadas": [
+            "inscritos",
+            "actividades"
+          ],
+          "regla_en_disputa": "R-11",
+          "unidad_que_la_resuelve": "FILTRO_DE_TEMPORALIDAD_DEL_NUCLEO (disponible_al_decidir)",
+          "requiere_jerarquizacion_humana": false
+        }
+      ],
+      "datos_ausentes": [
+        "inscritos_al_momento_de_decidir"
+      ],
+      "justificacion_inclusion": "Es la garantia temporal del nucleo. El adaptador marca 'inscritos' como POSTERIOR y el discriminador lo rechaza por filtro de constructo y de tipo. El caso entrena a distinguir 'institucionalizado' de 'bien ofertado': un registro con notas prueba que hubo encuentro, no que la decision previa fuera acertada.",
+      "decision_esperada_del_instrumento": "EVIDENCIA_POSTERIOR_EXCLUIDA_DEL_JUICIO_PREVIO",
+      "escalamiento": null,
+      "reutiliza_patron_de": null,
+      "marca": "CASO_SINTETICO_DE_CAPACITACION_NO_EVALUABLE",
+      "naturaleza": "SINTETICO_DE_CAPACITACION",
+      "evaluable_cientificamente": false,
+      "advertencia": "Caso sintetico de capacitacion. Las respuestas de las coordinadoras sobre este caso NO son observaciones experimentales y no pueden reportarse como validacion humana de R07."
+    },
+    {
+      "id_caso": "HV1-C11-ESTADO-CONTRADICTORIO",
+      "escenario": "ESTADO_DE_GRUPO_CONTRADICTORIO_ENTRE_CAMPOS",
+      "titulo": "El estado del grupo vive en tres lugares con tres semantica distintas",
+      "periodo": "2026-1S",
+      "unidad_analitica": {
+        "periodo": "2026-1S",
+        "id_asignatura": "SYN-111",
+        "grupo": "SYN-111-G02",
+        "actividad": "TEORICA",
+        "bloque": "B1",
+        "sesion": "S1",
+        "unidad_historica": "(2026-1S, SYN-111, SYN-111-G02)",
+        "llave_contextual": "SYN-PLAN-11|PROGRAMA_SINTETICO_ALFA|SYN-111|NO_COMPARTIDA|NO_COMBINADA|2026-1S"
+      },
+      "campos_fuente": {
+        "periodo": "2026-1S",
+        "codigo": "SYN-111",
+        "grupo": "SYN-111-G02 - APAGADO",
+        "grupo_etiqueta_operativa": "APAGADO",
+        "actividad": "TEORICA",
+        "creditos": 3,
+        "cupo": 22,
+        "capacidad_espacio": 25,
+        "n_docentes": 1,
+        "tipo_docente": "HC",
+        "n_filas_del_grupo": 2,
+        "estado_columna": "OFERTADO",
+        "estado_etiqueta_grupo": "APAGADO",
+        "estado_observaciones": "APAGADO // 26,05 SE PRENDE EL GRUPO",
+        "columnas_declaradas_vacias": [
+          "ESTADO_UNIFICADO"
+        ],
+        "transiciones_registradas": [
+          {
+            "fecha": "26,05",
+            "cambio": "SE PRENDE EL GRUPO"
+          },
+          {
+            "fecha": "30,05",
+            "cambio": "APAGADO"
+          }
+        ]
+      },
+      "evidencias": [
+        {
+          "tipo": "creditos",
+          "estado": "POSITIVA",
+          "valor": 3,
+          "procedencia": "PLAN_SINTETICO_CAPACITACION_HV1::creditos_y_vigencia",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-08",
+          "descripcion": "El plan declara 3 creditos; el registro declara 3."
+        },
+        {
+          "tipo": "docentes",
+          "estado": "POSITIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Un docente asignado al grupo, con independencia del estado."
+        },
+        {
+          "tipo": "capacidad",
+          "estado": "POSITIVA",
+          "valor": 25,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "Capacidad declarada del espacio sintetico."
+        },
+        {
+          "tipo": "sobrecupo",
+          "estado": "POSITIVA",
+          "valor": 0,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "El cupo (22) no excede la capacidad (25)."
+        },
+        {
+          "tipo": "inscritos",
+          "estado": "AUSENTE",
+          "valor": null,
+          "procedencia": "REGISTRO_SINTETICO_CAPACITACION_HV1::notas_del_periodo",
+          "temporalidad": "POSTERIOR",
+          "regla_relacionada": "R-10",
+          "descripcion": "Sin inscritos: no hay forma de saber si el grupo apagado recibio matricula."
+        },
+        {
+          "tipo": "horario",
+          "estado": "INSUFICIENTE",
+          "valor": 1,
+          "procedencia": "MALLA_SINTETICA_CAPACITACION_HV1::cuadricula_semestre",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-05",
+          "descripcion": "Hay franja declarada, pero un grupo APAGADO no deberia consumir franja. El dato no permite decidir si la franja esta reservada o liberada."
+        },
+        {
+          "tipo": "aula",
+          "estado": "INSUFICIENTE",
+          "valor": "AULA_SINTETICA-T11",
+          "procedencia": "EXCEL_HABITAT_SINTETICO_CAPACITACION_HV1::asignacion_espacios",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-06",
+          "descripcion": "El espacio figura asignado a un grupo apagado: no se sabe si la asignacion se libero."
+        },
+        {
+          "tipo": "tipo_actividad",
+          "estado": "POSITIVA",
+          "valor": "TEORICA",
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Tipo de actividad declarado."
+        },
+        {
+          "tipo": "actividades",
+          "estado": "CONTRADICTORIA",
+          "valor": 2,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::bitacora_versionado",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-01",
+          "descripcion": "Dos filas con el mismo grupo y dos transiciones de estado registradas como comentario fechado: se prende el 26,05 y se apaga el 30,05. No hay estado unificado ni version anterior conservada."
+        }
+      ],
+      "regla_relacionada": [
+        "R-01",
+        "R-09"
+      ],
+      "contradicciones": [
+        {
+          "id": "CT-C11-01",
+          "descripcion": "La columna ESTADO dice OFERTADO, la etiqueta del GRUPO dice APAGADO y OBSERVACIONES registra apagado seguido de 'SE PRENDE EL GRUPO'. Tres semanticas superpuestas para un solo hecho, sin campo unico ni transicion estructurada (R-30).",
+          "evidencias_implicadas": [
+            "actividades",
+            "horario",
+            "aula"
+          ],
+          "regla_en_disputa": "R-01",
+          "unidad_que_la_resuelve": "PROCESO (un solo campo de estado con transicion registrada)",
+          "requiere_jerarquizacion_humana": true
+        }
+      ],
+      "datos_ausentes": [
+        "estado_unificado",
+        "inscritos"
+      ],
+      "justificacion_inclusion": "El anexo documenta el estado en tres lugares (ESTADO, etiqueta de GRUPO y OBSERVACIONES) sin campo unico ni transicion. El caso obliga a decidir que se hace cuando el mismo hecho tiene tres respuestas.",
+      "decision_esperada_del_instrumento": "CONTRADICTORIO_REQUIERE_ESTADO_UNIFICADO",
+      "escalamiento": "REGISTRO_Y_CONTROL",
+      "reutiliza_patron_de": "REGLA_R-30_ESTADO_DISPERSO",
+      "marca": "CASO_SINTETICO_DE_CAPACITACION_NO_EVALUABLE",
+      "naturaleza": "SINTETICO_DE_CAPACITACION",
+      "evaluable_cientificamente": false,
+      "advertencia": "Caso sintetico de capacitacion. Las respuestas de las coordinadoras sobre este caso NO son observaciones experimentales y no pueden reportarse como validacion humana de R07."
+    },
+    {
+      "id_caso": "HV1-C12-ESCALAMIENTO-DECANATURA-HABITAT",
+      "escenario": "CASO_QUE_DEBE_ESCALARSE_A_DECANATURA_O_HABITAT",
+      "titulo": "Cupo que excede la capacidad instalada con dos cadenas sin llave comun",
+      "periodo": "2026-1S",
+      "unidad_analitica": {
+        "periodo": "2026-1S",
+        "id_asignatura": "SYN-112",
+        "grupo": "SYN-112-G01",
+        "actividad": "TEORICA",
+        "bloque": "B1",
+        "sesion": "S1",
+        "unidad_historica": "(2026-1S, SYN-112, SYN-112-G01)",
+        "llave_contextual": "SYN-PLAN-12|PROGRAMA_SINTETICO_BETA|SYN-112|COMPARTIDA|NO_COMBINADA|2026-1S"
+      },
+      "campos_fuente": {
+        "periodo": "2026-1S",
+        "codigo": "SYN-112",
+        "grupo": "SYN-112-G01",
+        "actividad": "TEORICA",
+        "creditos": 4,
+        "cupo": 55,
+        "capacidad_espacio": 30,
+        "n_docentes": 1,
+        "tipo_docente": "HC",
+        "n_filas_del_grupo": 1,
+        "docentes_de_planta_disponibles": 32,
+        "docentes_hora_catedra_con_asignacion": 37,
+        "horas_semanales_asignadas_al_docente": 22,
+        "tope_semanal_de_la_categoria": 12,
+        "es_asignatura_de_servicio": true,
+        "unidad_prestadora": "UNIDAD_SINTETICA_PRESTADORA",
+        "llave_comun_oferta_espacios": null,
+        "estado_columna": "OFERTADO",
+        "estado_etiqueta_grupo": "LIMITAR",
+        "estado_observaciones": "REVISAR EN CADA SESION EL SALON QUE LE CORRESPONDE"
+      },
+      "evidencias": [
+        {
+          "tipo": "creditos",
+          "estado": "POSITIVA",
+          "valor": 4,
+          "procedencia": "PLAN_SINTETICO_CAPACITACION_HV1::creditos_y_vigencia",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-08",
+          "descripcion": "El plan declara 4 creditos; el registro declara 4. El unico campo sin problema del caso."
+        },
+        {
+          "tipo": "docentes",
+          "estado": "NEGATIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-07",
+          "descripcion": "El docente acumula 22 horas semanales asignadas contra un tope declarado de 12 para su categoria. El caso NO concluye incumplimiento: el tope por categoria no esta citado en su texto normativo y la distribucion (HC 205, PL 102, AG 13, POSDOC 1) no permite inferir la categoria."
+        },
+        {
+          "tipo": "capacidad",
+          "estado": "NEGATIVA",
+          "valor": 30,
+          "procedencia": "EXCEL_HABITAT_SINTETICO_CAPACITACION_HV1::asignacion_espacios",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "La capacidad instalada (30) es inferior al cupo propuesto (55). La oferta no se puede dictar como esta."
+        },
+        {
+          "tipo": "sobrecupo",
+          "estado": "NEGATIVA",
+          "valor": 1,
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-04",
+          "descripcion": "El cupo declarado excede la capacidad del espacio asignado."
+        },
+        {
+          "tipo": "inscritos",
+          "estado": "AUSENTE",
+          "valor": null,
+          "procedencia": "REGISTRO_SINTETICO_CAPACITACION_HV1::notas_del_periodo",
+          "temporalidad": "POSTERIOR",
+          "regla_relacionada": "R-10",
+          "descripcion": "Sin inscritos disponibles al construir la oferta."
+        },
+        {
+          "tipo": "horario",
+          "estado": "INSUFICIENTE",
+          "valor": 1,
+          "procedencia": "MALLA_SINTETICA_CAPACITACION_HV1::cuadricula_semestre",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-05",
+          "descripcion": "Hay una franja declarada, pero no hay espacio compatible con el cupo: la franja tendria que reabrirse si se asigna otro salon (R-27)."
+        },
+        {
+          "tipo": "aula",
+          "estado": "AUSENTE",
+          "valor": null,
+          "procedencia": "EXCEL_HABITAT_SINTETICO_CAPACITACION_HV1::asignacion_espacios",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-03",
+          "descripcion": "No hay salon compatible con un cupo de 55. La columna SALON esta declarada y vacia; el aula convencional la asigna Habitat en su propio archivo."
+        },
+        {
+          "tipo": "tipo_actividad",
+          "estado": "POSITIVA",
+          "valor": "TEORICA",
+          "procedencia": "CONSOLIDADO_SINTETICO_CAPACITACION_HV1::hoja=oferta",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-03",
+          "descripcion": "Tipo de actividad declarado."
+        },
+        {
+          "tipo": "actividades",
+          "estado": "INSUFICIENTE",
+          "valor": 1,
+          "procedencia": "FORMATO_SERVICIOS_SINTETICO_CAPACITACION_HV1::unidad_prestadora",
+          "temporalidad": "PREVIA",
+          "regla_relacionada": "R-09",
+          "descripcion": "La asignatura es de servicio y la solicitud viaja en el formato propio de la unidad prestadora. La equivalencia con el plan no esta verificada y el estado del grupo aparece como SOLICITADO en el circuito de servicios: falta la autorizacion de la instancia competente."
+        }
+      ],
+      "regla_relacionada": [
+        "R-03",
+        "R-04",
+        "R-07",
+        "R-09"
+      ],
+      "contradicciones": [
+        {
+          "id": "CT-C12-01",
+          "descripcion": "El cupo (55) excede la capacidad del espacio (30) y la carga asignada al docente (22 h) excede el tope declarado (12 h). Resolver el espacio sin resolver la carga —o al reves— produce una oferta que no se puede dictar.",
+          "evidencias_implicadas": [
+            "capacidad",
+            "sobrecupo",
+            "docentes"
+          ],
+          "regla_en_disputa": "R-04",
+          "unidad_que_la_resuelve": "HABITAT (espacio) + DECANATURA (cupo y carga)",
+          "requiere_jerarquizacion_humana": true
+        },
+        {
+          "id": "CT-C12-02",
+          "descripcion": "El espacio vive en el Excel de Habitat y el cupo en el Excel de oferta. No hay llave comun declarada: la reconciliacion entre ambos archivos no esta definida.",
+          "evidencias_implicadas": [
+            "aula",
+            "capacidad"
+          ],
+          "regla_en_disputa": "R-03",
+          "unidad_que_la_resuelve": "HABITAT + coordinacion de programa",
+          "requiere_jerarquizacion_humana": true
+        }
+      ],
+      "datos_ausentes": [
+        "aula",
+        "llave_comun_entre_excel_de_oferta_y_excel_de_espacios",
+        "texto_normativo_del_tope_por_categoria",
+        "inscritos"
+      ],
+      "justificacion_inclusion": "El instrumento debe saber cuando NO le corresponde decidir. Aqui concurren las dos cadenas sin llave comun, el techo de capacidad instalada y una asignatura de servicio pendiente de equivalencia: el caso se escala a Decanatura y a Habitat.",
+      "decision_esperada_del_instrumento": "ESCALAR_NO_DECIDIR",
+      "escalamiento": "DECANATURA_Y_HABITAT",
+      "reutiliza_patron_de": "CIRCUITO_DE_ESPACIOS_R-25",
+      "marca": "CASO_SINTETICO_DE_CAPACITACION_NO_EVALUABLE",
+      "naturaleza": "SINTETICO_DE_CAPACITACION",
+      "evaluable_cientificamente": false,
+      "advertencia": "Caso sintetico de capacitacion. Las respuestas de las coordinadoras sobre este caso NO son observaciones experimentales y no pueden reportarse como validacion humana de R07."
+    }
+  ]
+}

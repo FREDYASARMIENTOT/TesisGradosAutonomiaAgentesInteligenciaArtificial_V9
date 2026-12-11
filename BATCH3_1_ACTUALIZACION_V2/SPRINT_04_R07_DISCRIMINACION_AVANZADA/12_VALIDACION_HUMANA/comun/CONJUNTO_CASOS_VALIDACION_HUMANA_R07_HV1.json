@@ -1,0 +1,2317 @@
+{
+  "manifiesto": {
+    "actividad": "R07-HV1",
+    "version_instrumento": "R07-HV1-INSTR-1.0.0",
+    "version_rubrica_congelada": "RUBRICA_R07_V2.0.0",
+    "hash_rubrica_congelada": "509e869ef69f771b01e9ef675b70ba705cc7d6c3e2593ada2990d104da399130",
+    "fecha_construccion": "2026-12-11T04:03:09.835078+00:00",
+    "semilla": 20260707,
+    "sal_seudonimizacion": "326f7a42dbc2",
+    "metodo_seleccion": "Cobertura garantizada por estratos: un caso por cada estrato existente (prefiriendo el que aporta mas rasgos nuevos), completado hasta n_casos maximizando diversidad de rasgos. La clasificacion es ACUMULATIVA: un caso puede cubrir varios estratos.",
+    "periodos": [
+      "2026-1S",
+      "2026-1E"
+    ],
+    "universo_total": 6397,
+    "universo_por_estrato": {
+      "E1_EVIDENCIA_SUFICIENTE": 3291,
+      "E2_EVIDENCIA_AUSENTE": 3103,
+      "E3_CONTRADICCION": 3,
+      "E4_EVIDENCIA_POSTERIOR": 5885,
+      "E5_NECESITA_REVISION": 3106,
+      "E6_BLOQUE_ACTIVIDAD": 3599,
+      "E7_AMBIGUEDAD_IDENTIDAD": 6397
+    },
+    "n_casos_seleccionados": 15,
+    "composicion_seleccion": {
+      "E1_EVIDENCIA_SUFICIENTE": 4,
+      "E4_EVIDENCIA_POSTERIOR": 15,
+      "E6_BLOQUE_ACTIVIDAD": 6,
+      "E7_AMBIGUEDAD_IDENTIDAD": 15,
+      "E2_EVIDENCIA_AUSENTE": 10,
+      "E5_NECESITA_REVISION": 11,
+      "E3_CONTRADICCION": 1
+    },
+    "estratos_cubiertos": [
+      "E1_EVIDENCIA_SUFICIENTE",
+      "E2_EVIDENCIA_AUSENTE",
+      "E3_CONTRADICCION",
+      "E4_EVIDENCIA_POSTERIOR",
+      "E5_NECESITA_REVISION",
+      "E6_BLOQUE_ACTIVIDAD",
+      "E7_AMBIGUEDAD_IDENTIDAD"
+    ],
+    "estratos_sin_cubrir": [],
+    "cobertura_de_estratos": "7/7",
+    "estratos_definidos": {
+      "E1_EVIDENCIA_SUFICIENTE": "Evidencia previa suficiente, sin contradicción",
+      "E2_EVIDENCIA_AUSENTE": "Faltan campos clave; la ausencia no es incumplimiento",
+      "E3_CONTRADICCION": "Presenta contradicción de sobrecupo",
+      "E4_EVIDENCIA_POSTERIOR": "Solo se puede juzgar con evidencia posterior",
+      "E5_NECESITA_REVISION": "La referencia lo declara no coherente por dimensión esencial",
+      "E6_BLOQUE_ACTIVIDAD": "Particularidad de grupo o actividad (varias filas)",
+      "E7_AMBIGUEDAD_IDENTIDAD": "La fuente no informa plan ni marcas de compartida/combinada"
+    },
+    "exclusiones": "No se excluyo ningun caso por conveniencia. La seleccion busca cubrir los siete estratos, no favorecer al algoritmo.",
+    "cobertura": 0.002345,
+    "no_reutiliza_ciego_r07": true,
+    "justificacion_conjunto_nuevo": "El acta del conjunto ciego de R07 ya fue consumida una sola vez. El protocolo prohibe reutilizarla. Este conjunto es nuevo.",
+    "advertencia": "Conjunto de casos PREPARADO para validacion humana. No existen respuestas. Los validadores no han sido contactados ni han dado consentimiento."
+  },
+  "expedientes": [
+    {
+      "id_caso": "CASO_HV-001",
+      "marca": "CASO_PARA_VALIDACION_HUMANA",
+      "estrato": "E1_EVIDENCIA_SUFICIENTE",
+      "estrato_descripcion": "Evidencia previa suficiente, sin contradicción",
+      "periodo": "2026-1E",
+      "ambito_funcional": "COORDINACION_DE_PROGRAMA",
+      "programa_seudonimo": "PROG-B9A1BC8B",
+      "asignatura_seudonima": "ASIG-AE774754",
+      "grupo_seudonimo": "GR-60D31289",
+      "actividad_seudonima": "ACT-FB90A9D4",
+      "n_filas_de_la_unidad": 8,
+      "evidencias": [
+        {
+          "nombre": "creditos",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 2.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "docentes",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "capacidad",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 5.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-003",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "sobrecupo",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "inscritos",
+          "tipo": "POSTERIOR",
+          "estado": "POSTERIOR",
+          "valor": 16.0,
+          "constructo": "C3",
+          "regla_relacionada": "RUB-C2-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": false
+        },
+        {
+          "nombre": "horario",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "aula",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "tipo_actividad",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "actividades",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 8.0,
+          "constructo": "C1",
+          "regla_relacionada": null,
+          "estatus_regla": "[?] Por confirmar",
+          "disponible_al_decidir": true
+        }
+      ],
+      "reglas_aplicables": [
+        "RUB-C1-001",
+        "RUB-C1-002",
+        "RUB-C1-003",
+        "RUB-C2-001",
+        "RUB-C2-002",
+        "RUB-C2-004"
+      ],
+      "umbrales_en_conflicto": [
+        {
+          "valor": "mas de 10 estudiantes",
+          "fuente": "Sesion Quinta de Mutis, R-19",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "85 % del cupo historico",
+          "fuente": "Sesion ECI, R-15",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "40 % para cancelacion",
+          "fuente": "Sesion ECI, R-16",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "16, 20, 24, 25 segun el caso",
+          "fuente": "Consolidado 2025-2",
+          "estatus": "[D] documentado"
+        }
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [
+        "aula",
+        "tipo_actividad"
+      ],
+      "ambiguedad_identidad": "La fuente no informa plan, marca de compartida ni marca de combinada.",
+      "justificacion_inclusion": "Seleccionado por representar el estrato E1_EVIDENCIA_SUFICIENTE: Evidencia previa suficiente, sin contradicción.",
+      "advertencia": "Expediente anonimizado para validacion humana experta. NO contiene predicciones del sistema, probabilidades ni metricas. La respuesta del validador es Y_HUMAN_EXPERT, no Y_REAL.",
+      "hash_expediente": "f43533ea616f5799f601aa6977d12a03727fd9ffab0ad1596d13ed35cbfcfdd9",
+      "estratos_cubiertos": [
+        "E1_EVIDENCIA_SUFICIENTE",
+        "E4_EVIDENCIA_POSTERIOR",
+        "E6_BLOQUE_ACTIVIDAD",
+        "E7_AMBIGUEDAD_IDENTIDAD"
+      ]
+    },
+    {
+      "id_caso": "CASO_HV-002",
+      "marca": "CASO_PARA_VALIDACION_HUMANA",
+      "estrato": "E1_EVIDENCIA_SUFICIENTE",
+      "estrato_descripcion": "Evidencia previa suficiente, sin contradicción",
+      "periodo": "2026-1S",
+      "ambito_funcional": "COORDINACION_DE_PROGRAMA",
+      "programa_seudonimo": "PROG-8C5FBF50",
+      "asignatura_seudonima": "ASIG-10B4BC58",
+      "grupo_seudonimo": "GR-60D31289",
+      "actividad_seudonima": "ACT-FB90A9D4",
+      "n_filas_de_la_unidad": 1,
+      "evidencias": [
+        {
+          "nombre": "creditos",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 3.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "docentes",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "capacidad",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 22.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-003",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "sobrecupo",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "inscritos",
+          "tipo": "POSTERIOR",
+          "estado": "POSTERIOR",
+          "valor": 17.0,
+          "constructo": "C3",
+          "regla_relacionada": "RUB-C2-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": false
+        },
+        {
+          "nombre": "horario",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "aula",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "tipo_actividad",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "actividades",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": null,
+          "estatus_regla": "[?] Por confirmar",
+          "disponible_al_decidir": true
+        }
+      ],
+      "reglas_aplicables": [
+        "RUB-C1-001",
+        "RUB-C1-002",
+        "RUB-C1-003",
+        "RUB-C2-001",
+        "RUB-C2-002",
+        "RUB-C2-004"
+      ],
+      "umbrales_en_conflicto": [
+        {
+          "valor": "mas de 10 estudiantes",
+          "fuente": "Sesion Quinta de Mutis, R-19",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "85 % del cupo historico",
+          "fuente": "Sesion ECI, R-15",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "40 % para cancelacion",
+          "fuente": "Sesion ECI, R-16",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "16, 20, 24, 25 segun el caso",
+          "fuente": "Consolidado 2025-2",
+          "estatus": "[D] documentado"
+        }
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [
+        "aula",
+        "tipo_actividad"
+      ],
+      "ambiguedad_identidad": "La fuente no informa plan, marca de compartida ni marca de combinada.",
+      "justificacion_inclusion": "Seleccionado por representar el estrato E1_EVIDENCIA_SUFICIENTE: Evidencia previa suficiente, sin contradicción.",
+      "advertencia": "Expediente anonimizado para validacion humana experta. NO contiene predicciones del sistema, probabilidades ni metricas. La respuesta del validador es Y_HUMAN_EXPERT, no Y_REAL.",
+      "hash_expediente": "4299ab96887111997364330497f2d818859429add21e019b4d5cae30e87d8174",
+      "estratos_cubiertos": [
+        "E1_EVIDENCIA_SUFICIENTE",
+        "E4_EVIDENCIA_POSTERIOR",
+        "E7_AMBIGUEDAD_IDENTIDAD"
+      ]
+    },
+    {
+      "id_caso": "CASO_HV-003",
+      "marca": "CASO_PARA_VALIDACION_HUMANA",
+      "estrato": "E2_EVIDENCIA_AUSENTE",
+      "estrato_descripcion": "Faltan campos clave; la ausencia no es incumplimiento",
+      "periodo": "2026-1E",
+      "ambito_funcional": "COORDINACION_DE_PROGRAMA",
+      "programa_seudonimo": "PROG-0C3C76EF",
+      "asignatura_seudonima": "ASIG-8D0A9D55",
+      "grupo_seudonimo": "GR-98E40F6E",
+      "actividad_seudonima": "ACT-FB90A9D4",
+      "n_filas_de_la_unidad": 1,
+      "evidencias": [
+        {
+          "nombre": "creditos",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 8.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "docentes",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "capacidad",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-003",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "sobrecupo",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "inscritos",
+          "tipo": "POSTERIOR",
+          "estado": "POSTERIOR",
+          "valor": 1.0,
+          "constructo": "C3",
+          "regla_relacionada": "RUB-C2-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": false
+        },
+        {
+          "nombre": "horario",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "aula",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "tipo_actividad",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "actividades",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": null,
+          "estatus_regla": "[?] Por confirmar",
+          "disponible_al_decidir": true
+        }
+      ],
+      "reglas_aplicables": [
+        "RUB-C1-001",
+        "RUB-C1-002",
+        "RUB-C1-003",
+        "RUB-C2-001",
+        "RUB-C2-002",
+        "RUB-C2-004"
+      ],
+      "umbrales_en_conflicto": [
+        {
+          "valor": "mas de 10 estudiantes",
+          "fuente": "Sesion Quinta de Mutis, R-19",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "85 % del cupo historico",
+          "fuente": "Sesion ECI, R-15",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "40 % para cancelacion",
+          "fuente": "Sesion ECI, R-16",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "16, 20, 24, 25 segun el caso",
+          "fuente": "Consolidado 2025-2",
+          "estatus": "[D] documentado"
+        }
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [
+        "aula",
+        "tipo_actividad"
+      ],
+      "ambiguedad_identidad": "La fuente no informa plan, marca de compartida ni marca de combinada.",
+      "justificacion_inclusion": "Seleccionado por representar el estrato E2_EVIDENCIA_AUSENTE: Faltan campos clave; la ausencia no es incumplimiento.",
+      "advertencia": "Expediente anonimizado para validacion humana experta. NO contiene predicciones del sistema, probabilidades ni metricas. La respuesta del validador es Y_HUMAN_EXPERT, no Y_REAL.",
+      "hash_expediente": "03229bad22f52547806afcae35c2c0bc780c54f189b145f8e933d98db8ee411e",
+      "estratos_cubiertos": [
+        "E2_EVIDENCIA_AUSENTE",
+        "E4_EVIDENCIA_POSTERIOR",
+        "E5_NECESITA_REVISION",
+        "E7_AMBIGUEDAD_IDENTIDAD"
+      ]
+    },
+    {
+      "id_caso": "CASO_HV-004",
+      "marca": "CASO_PARA_VALIDACION_HUMANA",
+      "estrato": "E2_EVIDENCIA_AUSENTE",
+      "estrato_descripcion": "Faltan campos clave; la ausencia no es incumplimiento",
+      "periodo": "2026-1S",
+      "ambito_funcional": "COORDINACION_DE_PROGRAMA",
+      "programa_seudonimo": "PROG-0C3C76EF",
+      "asignatura_seudonima": "ASIG-6E9B292C",
+      "grupo_seudonimo": "GR-EC34AEC5",
+      "actividad_seudonima": "ACT-FB90A9D4",
+      "n_filas_de_la_unidad": 6,
+      "evidencias": [
+        {
+          "nombre": "creditos",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 3.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "docentes",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "capacidad",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-003",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "sobrecupo",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "inscritos",
+          "tipo": "POSTERIOR",
+          "estado": "POSTERIOR",
+          "valor": 6.0,
+          "constructo": "C3",
+          "regla_relacionada": "RUB-C2-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": false
+        },
+        {
+          "nombre": "horario",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "aula",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "tipo_actividad",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "actividades",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 6.0,
+          "constructo": "C1",
+          "regla_relacionada": null,
+          "estatus_regla": "[?] Por confirmar",
+          "disponible_al_decidir": true
+        }
+      ],
+      "reglas_aplicables": [
+        "RUB-C1-001",
+        "RUB-C1-002",
+        "RUB-C1-003",
+        "RUB-C2-001",
+        "RUB-C2-002",
+        "RUB-C2-004"
+      ],
+      "umbrales_en_conflicto": [
+        {
+          "valor": "mas de 10 estudiantes",
+          "fuente": "Sesion Quinta de Mutis, R-19",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "85 % del cupo historico",
+          "fuente": "Sesion ECI, R-15",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "40 % para cancelacion",
+          "fuente": "Sesion ECI, R-16",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "16, 20, 24, 25 segun el caso",
+          "fuente": "Consolidado 2025-2",
+          "estatus": "[D] documentado"
+        }
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [
+        "aula",
+        "tipo_actividad"
+      ],
+      "ambiguedad_identidad": "La fuente no informa plan, marca de compartida ni marca de combinada.",
+      "justificacion_inclusion": "Seleccionado por representar el estrato E2_EVIDENCIA_AUSENTE: Faltan campos clave; la ausencia no es incumplimiento.",
+      "advertencia": "Expediente anonimizado para validacion humana experta. NO contiene predicciones del sistema, probabilidades ni metricas. La respuesta del validador es Y_HUMAN_EXPERT, no Y_REAL.",
+      "hash_expediente": "94d54041aed5d21fb0a1a374a72461a4bed7c41dc9de794fcd3ae88ff2e33f56",
+      "estratos_cubiertos": [
+        "E2_EVIDENCIA_AUSENTE",
+        "E4_EVIDENCIA_POSTERIOR",
+        "E5_NECESITA_REVISION",
+        "E6_BLOQUE_ACTIVIDAD",
+        "E7_AMBIGUEDAD_IDENTIDAD"
+      ]
+    },
+    {
+      "id_caso": "CASO_HV-005",
+      "marca": "CASO_PARA_VALIDACION_HUMANA",
+      "estrato": "E2_EVIDENCIA_AUSENTE",
+      "estrato_descripcion": "Faltan campos clave; la ausencia no es incumplimiento",
+      "periodo": "2026-1S",
+      "ambito_funcional": "COORDINACION_DE_PROGRAMA",
+      "programa_seudonimo": "PROG-0C3C76EF",
+      "asignatura_seudonima": "ASIG-C55A4CA1",
+      "grupo_seudonimo": "GR-862FCC84",
+      "actividad_seudonima": "ACT-FB90A9D4",
+      "n_filas_de_la_unidad": 5,
+      "evidencias": [
+        {
+          "nombre": "creditos",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 6.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "docentes",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "capacidad",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 2.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-003",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "sobrecupo",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "inscritos",
+          "tipo": "POSTERIOR",
+          "estado": "POSTERIOR",
+          "valor": 10.0,
+          "constructo": "C3",
+          "regla_relacionada": "RUB-C2-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": false
+        },
+        {
+          "nombre": "horario",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "aula",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "tipo_actividad",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "actividades",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 5.0,
+          "constructo": "C1",
+          "regla_relacionada": null,
+          "estatus_regla": "[?] Por confirmar",
+          "disponible_al_decidir": true
+        }
+      ],
+      "reglas_aplicables": [
+        "RUB-C1-001",
+        "RUB-C1-002",
+        "RUB-C1-003",
+        "RUB-C2-001",
+        "RUB-C2-002",
+        "RUB-C2-004"
+      ],
+      "umbrales_en_conflicto": [
+        {
+          "valor": "mas de 10 estudiantes",
+          "fuente": "Sesion Quinta de Mutis, R-19",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "85 % del cupo historico",
+          "fuente": "Sesion ECI, R-15",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "40 % para cancelacion",
+          "fuente": "Sesion ECI, R-16",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "16, 20, 24, 25 segun el caso",
+          "fuente": "Consolidado 2025-2",
+          "estatus": "[D] documentado"
+        }
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [
+        "aula",
+        "tipo_actividad"
+      ],
+      "ambiguedad_identidad": "La fuente no informa plan, marca de compartida ni marca de combinada.",
+      "justificacion_inclusion": "Seleccionado por representar el estrato E2_EVIDENCIA_AUSENTE: Faltan campos clave; la ausencia no es incumplimiento.",
+      "advertencia": "Expediente anonimizado para validacion humana experta. NO contiene predicciones del sistema, probabilidades ni metricas. La respuesta del validador es Y_HUMAN_EXPERT, no Y_REAL.",
+      "hash_expediente": "9eb2d603e3ad06b77b96d5913a1edeec75020aa4efbb54bad0d24e0323c33c7f",
+      "estratos_cubiertos": [
+        "E2_EVIDENCIA_AUSENTE",
+        "E4_EVIDENCIA_POSTERIOR",
+        "E5_NECESITA_REVISION",
+        "E6_BLOQUE_ACTIVIDAD",
+        "E7_AMBIGUEDAD_IDENTIDAD"
+      ]
+    },
+    {
+      "id_caso": "CASO_HV-006",
+      "marca": "CASO_PARA_VALIDACION_HUMANA",
+      "estrato": "E2_EVIDENCIA_AUSENTE",
+      "estrato_descripcion": "Faltan campos clave; la ausencia no es incumplimiento",
+      "periodo": "2026-1E",
+      "ambito_funcional": "COORDINACION_DE_PROGRAMA",
+      "programa_seudonimo": "PROG-0C3C76EF",
+      "asignatura_seudonima": "ASIG-7925A1C1",
+      "grupo_seudonimo": "GR-60D31289",
+      "actividad_seudonima": "ACT-FB90A9D4",
+      "n_filas_de_la_unidad": 1,
+      "evidencias": [
+        {
+          "nombre": "creditos",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 11.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "docentes",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "capacidad",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-003",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "sobrecupo",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "inscritos",
+          "tipo": "POSTERIOR",
+          "estado": "POSTERIOR",
+          "valor": 1.0,
+          "constructo": "C3",
+          "regla_relacionada": "RUB-C2-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": false
+        },
+        {
+          "nombre": "horario",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "aula",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "tipo_actividad",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "actividades",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": null,
+          "estatus_regla": "[?] Por confirmar",
+          "disponible_al_decidir": true
+        }
+      ],
+      "reglas_aplicables": [
+        "RUB-C1-001",
+        "RUB-C1-002",
+        "RUB-C1-003",
+        "RUB-C2-001",
+        "RUB-C2-002",
+        "RUB-C2-004"
+      ],
+      "umbrales_en_conflicto": [
+        {
+          "valor": "mas de 10 estudiantes",
+          "fuente": "Sesion Quinta de Mutis, R-19",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "85 % del cupo historico",
+          "fuente": "Sesion ECI, R-15",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "40 % para cancelacion",
+          "fuente": "Sesion ECI, R-16",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "16, 20, 24, 25 segun el caso",
+          "fuente": "Consolidado 2025-2",
+          "estatus": "[D] documentado"
+        }
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [
+        "aula",
+        "tipo_actividad"
+      ],
+      "ambiguedad_identidad": "La fuente no informa plan, marca de compartida ni marca de combinada.",
+      "justificacion_inclusion": "Seleccionado por representar el estrato E2_EVIDENCIA_AUSENTE: Faltan campos clave; la ausencia no es incumplimiento.",
+      "advertencia": "Expediente anonimizado para validacion humana experta. NO contiene predicciones del sistema, probabilidades ni metricas. La respuesta del validador es Y_HUMAN_EXPERT, no Y_REAL.",
+      "hash_expediente": "50ca717fcb0f29524ef6e1e8e5252116d6d55abcb19f81842792196844e90f9d",
+      "estratos_cubiertos": [
+        "E2_EVIDENCIA_AUSENTE",
+        "E4_EVIDENCIA_POSTERIOR",
+        "E5_NECESITA_REVISION",
+        "E7_AMBIGUEDAD_IDENTIDAD"
+      ]
+    },
+    {
+      "id_caso": "CASO_HV-007",
+      "marca": "CASO_PARA_VALIDACION_HUMANA",
+      "estrato": "E1_EVIDENCIA_SUFICIENTE",
+      "estrato_descripcion": "Evidencia previa suficiente, sin contradicción",
+      "periodo": "2026-1E",
+      "ambito_funcional": "COORDINACION_DE_PROGRAMA",
+      "programa_seudonimo": "PROG-46E7FB1A",
+      "asignatura_seudonima": "ASIG-71DB71E5",
+      "grupo_seudonimo": "GR-60D31289",
+      "actividad_seudonima": "ACT-FB90A9D4",
+      "n_filas_de_la_unidad": 8,
+      "evidencias": [
+        {
+          "nombre": "creditos",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 2.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "docentes",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 2.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "capacidad",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 40.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-003",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "sobrecupo",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "inscritos",
+          "tipo": "POSTERIOR",
+          "estado": "POSTERIOR",
+          "valor": 272.0,
+          "constructo": "C3",
+          "regla_relacionada": "RUB-C2-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": false
+        },
+        {
+          "nombre": "horario",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "aula",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "tipo_actividad",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "actividades",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 8.0,
+          "constructo": "C1",
+          "regla_relacionada": null,
+          "estatus_regla": "[?] Por confirmar",
+          "disponible_al_decidir": true
+        }
+      ],
+      "reglas_aplicables": [
+        "RUB-C1-001",
+        "RUB-C1-002",
+        "RUB-C1-003",
+        "RUB-C2-001",
+        "RUB-C2-002",
+        "RUB-C2-004"
+      ],
+      "umbrales_en_conflicto": [
+        {
+          "valor": "mas de 10 estudiantes",
+          "fuente": "Sesion Quinta de Mutis, R-19",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "85 % del cupo historico",
+          "fuente": "Sesion ECI, R-15",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "40 % para cancelacion",
+          "fuente": "Sesion ECI, R-16",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "16, 20, 24, 25 segun el caso",
+          "fuente": "Consolidado 2025-2",
+          "estatus": "[D] documentado"
+        }
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [
+        "aula",
+        "tipo_actividad"
+      ],
+      "ambiguedad_identidad": "La fuente no informa plan, marca de compartida ni marca de combinada.",
+      "justificacion_inclusion": "Seleccionado por representar el estrato E1_EVIDENCIA_SUFICIENTE: Evidencia previa suficiente, sin contradicción.",
+      "advertencia": "Expediente anonimizado para validacion humana experta. NO contiene predicciones del sistema, probabilidades ni metricas. La respuesta del validador es Y_HUMAN_EXPERT, no Y_REAL.",
+      "hash_expediente": "b9729d9ec1d9fd032cdbd1af8d8a39689b55b20c8e1e1df07143e96e69e9f305",
+      "estratos_cubiertos": [
+        "E1_EVIDENCIA_SUFICIENTE",
+        "E4_EVIDENCIA_POSTERIOR",
+        "E6_BLOQUE_ACTIVIDAD",
+        "E7_AMBIGUEDAD_IDENTIDAD"
+      ]
+    },
+    {
+      "id_caso": "CASO_HV-008",
+      "marca": "CASO_PARA_VALIDACION_HUMANA",
+      "estrato": "E2_EVIDENCIA_AUSENTE",
+      "estrato_descripcion": "Faltan campos clave; la ausencia no es incumplimiento",
+      "periodo": "2026-1S",
+      "ambito_funcional": "COORDINACION_DE_PROGRAMA",
+      "programa_seudonimo": "PROG-8C5FBF50",
+      "asignatura_seudonima": "ASIG-D48AA0C4",
+      "grupo_seudonimo": "GR-60D31289",
+      "actividad_seudonima": "ACT-FB90A9D4",
+      "n_filas_de_la_unidad": 1,
+      "evidencias": [
+        {
+          "nombre": "creditos",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 2.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "docentes",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "capacidad",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 20.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-003",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "sobrecupo",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "inscritos",
+          "tipo": "POSTERIOR",
+          "estado": "POSTERIOR",
+          "valor": 10.0,
+          "constructo": "C3",
+          "regla_relacionada": "RUB-C2-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": false
+        },
+        {
+          "nombre": "horario",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "aula",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "tipo_actividad",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "actividades",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": null,
+          "estatus_regla": "[?] Por confirmar",
+          "disponible_al_decidir": true
+        }
+      ],
+      "reglas_aplicables": [
+        "RUB-C1-001",
+        "RUB-C1-002",
+        "RUB-C1-003",
+        "RUB-C2-001",
+        "RUB-C2-002",
+        "RUB-C2-004"
+      ],
+      "umbrales_en_conflicto": [
+        {
+          "valor": "mas de 10 estudiantes",
+          "fuente": "Sesion Quinta de Mutis, R-19",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "85 % del cupo historico",
+          "fuente": "Sesion ECI, R-15",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "40 % para cancelacion",
+          "fuente": "Sesion ECI, R-16",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "16, 20, 24, 25 segun el caso",
+          "fuente": "Consolidado 2025-2",
+          "estatus": "[D] documentado"
+        }
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [
+        "aula",
+        "tipo_actividad"
+      ],
+      "ambiguedad_identidad": "La fuente no informa plan, marca de compartida ni marca de combinada.",
+      "justificacion_inclusion": "Seleccionado por representar el estrato E2_EVIDENCIA_AUSENTE: Faltan campos clave; la ausencia no es incumplimiento.",
+      "advertencia": "Expediente anonimizado para validacion humana experta. NO contiene predicciones del sistema, probabilidades ni metricas. La respuesta del validador es Y_HUMAN_EXPERT, no Y_REAL.",
+      "hash_expediente": "5d16527edc097ce5684d050ab0cf652767d9794762f24e24a9e95d69edb6d9eb",
+      "estratos_cubiertos": [
+        "E2_EVIDENCIA_AUSENTE",
+        "E4_EVIDENCIA_POSTERIOR",
+        "E5_NECESITA_REVISION",
+        "E7_AMBIGUEDAD_IDENTIDAD"
+      ]
+    },
+    {
+      "id_caso": "CASO_HV-009",
+      "marca": "CASO_PARA_VALIDACION_HUMANA",
+      "estrato": "E2_EVIDENCIA_AUSENTE",
+      "estrato_descripcion": "Faltan campos clave; la ausencia no es incumplimiento",
+      "periodo": "2026-1E",
+      "ambito_funcional": "COORDINACION_DE_PROGRAMA",
+      "programa_seudonimo": "PROG-0C3C76EF",
+      "asignatura_seudonima": "ASIG-85010C1E",
+      "grupo_seudonimo": "GR-60D31289",
+      "actividad_seudonima": "ACT-FB90A9D4",
+      "n_filas_de_la_unidad": 1,
+      "evidencias": [
+        {
+          "nombre": "creditos",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 13.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "docentes",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "capacidad",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-003",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "sobrecupo",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "inscritos",
+          "tipo": "POSTERIOR",
+          "estado": "POSTERIOR",
+          "valor": 1.0,
+          "constructo": "C3",
+          "regla_relacionada": "RUB-C2-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": false
+        },
+        {
+          "nombre": "horario",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "aula",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "tipo_actividad",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "actividades",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": null,
+          "estatus_regla": "[?] Por confirmar",
+          "disponible_al_decidir": true
+        }
+      ],
+      "reglas_aplicables": [
+        "RUB-C1-001",
+        "RUB-C1-002",
+        "RUB-C1-003",
+        "RUB-C2-001",
+        "RUB-C2-002",
+        "RUB-C2-004"
+      ],
+      "umbrales_en_conflicto": [
+        {
+          "valor": "mas de 10 estudiantes",
+          "fuente": "Sesion Quinta de Mutis, R-19",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "85 % del cupo historico",
+          "fuente": "Sesion ECI, R-15",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "40 % para cancelacion",
+          "fuente": "Sesion ECI, R-16",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "16, 20, 24, 25 segun el caso",
+          "fuente": "Consolidado 2025-2",
+          "estatus": "[D] documentado"
+        }
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [
+        "aula",
+        "tipo_actividad"
+      ],
+      "ambiguedad_identidad": "La fuente no informa plan, marca de compartida ni marca de combinada.",
+      "justificacion_inclusion": "Seleccionado por representar el estrato E2_EVIDENCIA_AUSENTE: Faltan campos clave; la ausencia no es incumplimiento.",
+      "advertencia": "Expediente anonimizado para validacion humana experta. NO contiene predicciones del sistema, probabilidades ni metricas. La respuesta del validador es Y_HUMAN_EXPERT, no Y_REAL.",
+      "hash_expediente": "c0f0d8b9d8d42be20413f4d93657feea59e9aa2f8bb15dcfca3b09440c78a737",
+      "estratos_cubiertos": [
+        "E2_EVIDENCIA_AUSENTE",
+        "E4_EVIDENCIA_POSTERIOR",
+        "E5_NECESITA_REVISION",
+        "E7_AMBIGUEDAD_IDENTIDAD"
+      ]
+    },
+    {
+      "id_caso": "CASO_HV-010",
+      "marca": "CASO_PARA_VALIDACION_HUMANA",
+      "estrato": "E2_EVIDENCIA_AUSENTE",
+      "estrato_descripcion": "Faltan campos clave; la ausencia no es incumplimiento",
+      "periodo": "2026-1E",
+      "ambito_funcional": "COORDINACION_DE_PROGRAMA",
+      "programa_seudonimo": "PROG-0C3C76EF",
+      "asignatura_seudonima": "ASIG-5B218171",
+      "grupo_seudonimo": "GR-98E40F6E",
+      "actividad_seudonima": "ACT-FB90A9D4",
+      "n_filas_de_la_unidad": 1,
+      "evidencias": [
+        {
+          "nombre": "creditos",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 10.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "docentes",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "capacidad",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-003",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "sobrecupo",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "inscritos",
+          "tipo": "POSTERIOR",
+          "estado": "POSTERIOR",
+          "valor": 1.0,
+          "constructo": "C3",
+          "regla_relacionada": "RUB-C2-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": false
+        },
+        {
+          "nombre": "horario",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "aula",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "tipo_actividad",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "actividades",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": null,
+          "estatus_regla": "[?] Por confirmar",
+          "disponible_al_decidir": true
+        }
+      ],
+      "reglas_aplicables": [
+        "RUB-C1-001",
+        "RUB-C1-002",
+        "RUB-C1-003",
+        "RUB-C2-001",
+        "RUB-C2-002",
+        "RUB-C2-004"
+      ],
+      "umbrales_en_conflicto": [
+        {
+          "valor": "mas de 10 estudiantes",
+          "fuente": "Sesion Quinta de Mutis, R-19",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "85 % del cupo historico",
+          "fuente": "Sesion ECI, R-15",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "40 % para cancelacion",
+          "fuente": "Sesion ECI, R-16",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "16, 20, 24, 25 segun el caso",
+          "fuente": "Consolidado 2025-2",
+          "estatus": "[D] documentado"
+        }
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [
+        "aula",
+        "tipo_actividad"
+      ],
+      "ambiguedad_identidad": "La fuente no informa plan, marca de compartida ni marca de combinada.",
+      "justificacion_inclusion": "Seleccionado por representar el estrato E2_EVIDENCIA_AUSENTE: Faltan campos clave; la ausencia no es incumplimiento.",
+      "advertencia": "Expediente anonimizado para validacion humana experta. NO contiene predicciones del sistema, probabilidades ni metricas. La respuesta del validador es Y_HUMAN_EXPERT, no Y_REAL.",
+      "hash_expediente": "7cb43a9f937bd1abe5c7ca52afe143a0658c895152aef8db91700c232074c76b",
+      "estratos_cubiertos": [
+        "E2_EVIDENCIA_AUSENTE",
+        "E4_EVIDENCIA_POSTERIOR",
+        "E5_NECESITA_REVISION",
+        "E7_AMBIGUEDAD_IDENTIDAD"
+      ]
+    },
+    {
+      "id_caso": "CASO_HV-011",
+      "marca": "CASO_PARA_VALIDACION_HUMANA",
+      "estrato": "E2_EVIDENCIA_AUSENTE",
+      "estrato_descripcion": "Faltan campos clave; la ausencia no es incumplimiento",
+      "periodo": "2026-1E",
+      "ambito_funcional": "COORDINACION_DE_PROGRAMA",
+      "programa_seudonimo": "PROG-0C3C76EF",
+      "asignatura_seudonima": "ASIG-01A02357",
+      "grupo_seudonimo": "GR-60D31289",
+      "actividad_seudonima": "ACT-FB90A9D4",
+      "n_filas_de_la_unidad": 1,
+      "evidencias": [
+        {
+          "nombre": "creditos",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 16.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "docentes",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "capacidad",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-003",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "sobrecupo",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "inscritos",
+          "tipo": "POSTERIOR",
+          "estado": "POSTERIOR",
+          "valor": 1.0,
+          "constructo": "C3",
+          "regla_relacionada": "RUB-C2-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": false
+        },
+        {
+          "nombre": "horario",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "aula",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "tipo_actividad",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "actividades",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": null,
+          "estatus_regla": "[?] Por confirmar",
+          "disponible_al_decidir": true
+        }
+      ],
+      "reglas_aplicables": [
+        "RUB-C1-001",
+        "RUB-C1-002",
+        "RUB-C1-003",
+        "RUB-C2-001",
+        "RUB-C2-002",
+        "RUB-C2-004"
+      ],
+      "umbrales_en_conflicto": [
+        {
+          "valor": "mas de 10 estudiantes",
+          "fuente": "Sesion Quinta de Mutis, R-19",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "85 % del cupo historico",
+          "fuente": "Sesion ECI, R-15",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "40 % para cancelacion",
+          "fuente": "Sesion ECI, R-16",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "16, 20, 24, 25 segun el caso",
+          "fuente": "Consolidado 2025-2",
+          "estatus": "[D] documentado"
+        }
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [
+        "aula",
+        "tipo_actividad"
+      ],
+      "ambiguedad_identidad": "La fuente no informa plan, marca de compartida ni marca de combinada.",
+      "justificacion_inclusion": "Seleccionado por representar el estrato E2_EVIDENCIA_AUSENTE: Faltan campos clave; la ausencia no es incumplimiento.",
+      "advertencia": "Expediente anonimizado para validacion humana experta. NO contiene predicciones del sistema, probabilidades ni metricas. La respuesta del validador es Y_HUMAN_EXPERT, no Y_REAL.",
+      "hash_expediente": "e7ecf2f1dd91e01657b986ad6495531da5299b888970d96c6c7bc5e9aff27e38",
+      "estratos_cubiertos": [
+        "E2_EVIDENCIA_AUSENTE",
+        "E4_EVIDENCIA_POSTERIOR",
+        "E5_NECESITA_REVISION",
+        "E7_AMBIGUEDAD_IDENTIDAD"
+      ]
+    },
+    {
+      "id_caso": "CASO_HV-012",
+      "marca": "CASO_PARA_VALIDACION_HUMANA",
+      "estrato": "E1_EVIDENCIA_SUFICIENTE",
+      "estrato_descripcion": "Evidencia previa suficiente, sin contradicción",
+      "periodo": "2026-1S",
+      "ambito_funcional": "COORDINACION_DE_PROGRAMA",
+      "programa_seudonimo": "PROG-1D64D797",
+      "asignatura_seudonima": "ASIG-9A4B22E2",
+      "grupo_seudonimo": "GR-60D31289",
+      "actividad_seudonima": "ACT-FB90A9D4",
+      "n_filas_de_la_unidad": 9,
+      "evidencias": [
+        {
+          "nombre": "creditos",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "docentes",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 9.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "capacidad",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 140.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-003",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "sobrecupo",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "inscritos",
+          "tipo": "POSTERIOR",
+          "estado": "POSTERIOR",
+          "valor": 1071.0,
+          "constructo": "C3",
+          "regla_relacionada": "RUB-C2-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": false
+        },
+        {
+          "nombre": "horario",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "aula",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "tipo_actividad",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "actividades",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 9.0,
+          "constructo": "C1",
+          "regla_relacionada": null,
+          "estatus_regla": "[?] Por confirmar",
+          "disponible_al_decidir": true
+        }
+      ],
+      "reglas_aplicables": [
+        "RUB-C1-001",
+        "RUB-C1-002",
+        "RUB-C1-003",
+        "RUB-C2-001",
+        "RUB-C2-002",
+        "RUB-C2-004"
+      ],
+      "umbrales_en_conflicto": [
+        {
+          "valor": "mas de 10 estudiantes",
+          "fuente": "Sesion Quinta de Mutis, R-19",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "85 % del cupo historico",
+          "fuente": "Sesion ECI, R-15",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "40 % para cancelacion",
+          "fuente": "Sesion ECI, R-16",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "16, 20, 24, 25 segun el caso",
+          "fuente": "Consolidado 2025-2",
+          "estatus": "[D] documentado"
+        }
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [
+        "aula",
+        "tipo_actividad"
+      ],
+      "ambiguedad_identidad": "La fuente no informa plan, marca de compartida ni marca de combinada.",
+      "justificacion_inclusion": "Seleccionado por representar el estrato E1_EVIDENCIA_SUFICIENTE: Evidencia previa suficiente, sin contradicción.",
+      "advertencia": "Expediente anonimizado para validacion humana experta. NO contiene predicciones del sistema, probabilidades ni metricas. La respuesta del validador es Y_HUMAN_EXPERT, no Y_REAL.",
+      "hash_expediente": "c13bbd2821f616ca8f1f4a1df021971b6e273e1b8113495704f421d8de15ca25",
+      "estratos_cubiertos": [
+        "E1_EVIDENCIA_SUFICIENTE",
+        "E4_EVIDENCIA_POSTERIOR",
+        "E6_BLOQUE_ACTIVIDAD",
+        "E7_AMBIGUEDAD_IDENTIDAD"
+      ]
+    },
+    {
+      "id_caso": "CASO_HV-013",
+      "marca": "CASO_PARA_VALIDACION_HUMANA",
+      "estrato": "E2_EVIDENCIA_AUSENTE",
+      "estrato_descripcion": "Faltan campos clave; la ausencia no es incumplimiento",
+      "periodo": "2026-1E",
+      "ambito_funcional": "COORDINACION_DE_PROGRAMA",
+      "programa_seudonimo": "PROG-0C3C76EF",
+      "asignatura_seudonima": "ASIG-BFBFB785",
+      "grupo_seudonimo": "GR-CC1432C6",
+      "actividad_seudonima": "ACT-FB90A9D4",
+      "n_filas_de_la_unidad": 1,
+      "evidencias": [
+        {
+          "nombre": "creditos",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 33.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "docentes",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "capacidad",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-003",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "sobrecupo",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "inscritos",
+          "tipo": "POSTERIOR",
+          "estado": "POSTERIOR",
+          "valor": 1.0,
+          "constructo": "C3",
+          "regla_relacionada": "RUB-C2-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": false
+        },
+        {
+          "nombre": "horario",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "aula",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "tipo_actividad",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "actividades",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": null,
+          "estatus_regla": "[?] Por confirmar",
+          "disponible_al_decidir": true
+        }
+      ],
+      "reglas_aplicables": [
+        "RUB-C1-001",
+        "RUB-C1-002",
+        "RUB-C1-003",
+        "RUB-C2-001",
+        "RUB-C2-002",
+        "RUB-C2-004"
+      ],
+      "umbrales_en_conflicto": [
+        {
+          "valor": "mas de 10 estudiantes",
+          "fuente": "Sesion Quinta de Mutis, R-19",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "85 % del cupo historico",
+          "fuente": "Sesion ECI, R-15",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "40 % para cancelacion",
+          "fuente": "Sesion ECI, R-16",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "16, 20, 24, 25 segun el caso",
+          "fuente": "Consolidado 2025-2",
+          "estatus": "[D] documentado"
+        }
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [
+        "aula",
+        "tipo_actividad"
+      ],
+      "ambiguedad_identidad": "La fuente no informa plan, marca de compartida ni marca de combinada.",
+      "justificacion_inclusion": "Seleccionado por representar el estrato E2_EVIDENCIA_AUSENTE: Faltan campos clave; la ausencia no es incumplimiento.",
+      "advertencia": "Expediente anonimizado para validacion humana experta. NO contiene predicciones del sistema, probabilidades ni metricas. La respuesta del validador es Y_HUMAN_EXPERT, no Y_REAL.",
+      "hash_expediente": "06173d30ba3496e83e14bc6410e68ed5e76d039b4369876d3461f14eda9e3eef",
+      "estratos_cubiertos": [
+        "E2_EVIDENCIA_AUSENTE",
+        "E4_EVIDENCIA_POSTERIOR",
+        "E5_NECESITA_REVISION",
+        "E7_AMBIGUEDAD_IDENTIDAD"
+      ]
+    },
+    {
+      "id_caso": "CASO_HV-014",
+      "marca": "CASO_PARA_VALIDACION_HUMANA",
+      "estrato": "E3_CONTRADICCION",
+      "estrato_descripcion": "Presenta contradicción de sobrecupo",
+      "periodo": "2026-1S",
+      "ambito_funcional": "COORDINACION_DE_PROGRAMA",
+      "programa_seudonimo": "PROG-8C5FBF50",
+      "asignatura_seudonima": "ASIG-6C937C3F",
+      "grupo_seudonimo": "GR-60D31289",
+      "actividad_seudonima": "ACT-FB90A9D4",
+      "n_filas_de_la_unidad": 2,
+      "evidencias": [
+        {
+          "nombre": "creditos",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 2.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "docentes",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "capacidad",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 6.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-003",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "sobrecupo",
+          "tipo": "PREVIA",
+          "estado": "NEGATIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "inscritos",
+          "tipo": "POSTERIOR",
+          "estado": "POSTERIOR",
+          "valor": 32.0,
+          "constructo": "C3",
+          "regla_relacionada": "RUB-C2-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": false
+        },
+        {
+          "nombre": "horario",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "aula",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "tipo_actividad",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "actividades",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 2.0,
+          "constructo": "C1",
+          "regla_relacionada": null,
+          "estatus_regla": "[?] Por confirmar",
+          "disponible_al_decidir": true
+        }
+      ],
+      "reglas_aplicables": [
+        "RUB-C1-001",
+        "RUB-C1-002",
+        "RUB-C1-003",
+        "RUB-C2-001",
+        "RUB-C2-002",
+        "RUB-C2-004"
+      ],
+      "umbrales_en_conflicto": [
+        {
+          "valor": "mas de 10 estudiantes",
+          "fuente": "Sesion Quinta de Mutis, R-19",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "85 % del cupo historico",
+          "fuente": "Sesion ECI, R-15",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "40 % para cancelacion",
+          "fuente": "Sesion ECI, R-16",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "16, 20, 24, 25 segun el caso",
+          "fuente": "Consolidado 2025-2",
+          "estatus": "[D] documentado"
+        }
+      ],
+      "contradicciones": [
+        "sobrecupo: inscritos superan la capacidad declarada"
+      ],
+      "datos_ausentes": [
+        "aula",
+        "tipo_actividad"
+      ],
+      "ambiguedad_identidad": "La fuente no informa plan, marca de compartida ni marca de combinada.",
+      "justificacion_inclusion": "Seleccionado por representar el estrato E3_CONTRADICCION: Presenta contradicción de sobrecupo.",
+      "advertencia": "Expediente anonimizado para validacion humana experta. NO contiene predicciones del sistema, probabilidades ni metricas. La respuesta del validador es Y_HUMAN_EXPERT, no Y_REAL.",
+      "hash_expediente": "c857e6d6c4d35039bef9b477e8e95877596c25460426ca02f703a898f2b6393b",
+      "estratos_cubiertos": [
+        "E3_CONTRADICCION",
+        "E4_EVIDENCIA_POSTERIOR",
+        "E5_NECESITA_REVISION",
+        "E6_BLOQUE_ACTIVIDAD",
+        "E7_AMBIGUEDAD_IDENTIDAD"
+      ]
+    },
+    {
+      "id_caso": "CASO_HV-015",
+      "marca": "CASO_PARA_VALIDACION_HUMANA",
+      "estrato": "E2_EVIDENCIA_AUSENTE",
+      "estrato_descripcion": "Faltan campos clave; la ausencia no es incumplimiento",
+      "periodo": "2026-1E",
+      "ambito_funcional": "COORDINACION_DE_PROGRAMA",
+      "programa_seudonimo": "PROG-0C3C76EF",
+      "asignatura_seudonima": "ASIG-C41A2351",
+      "grupo_seudonimo": "GR-D478A55A",
+      "actividad_seudonima": "ACT-FB90A9D4",
+      "n_filas_de_la_unidad": 1,
+      "evidencias": [
+        {
+          "nombre": "creditos",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 11.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "docentes",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "capacidad",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": "RUB-C1-003",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "sobrecupo",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-001",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "inscritos",
+          "tipo": "POSTERIOR",
+          "estado": "POSTERIOR",
+          "valor": 1.0,
+          "constructo": "C3",
+          "regla_relacionada": "RUB-C2-002",
+          "estatus_regla": "[D] Documentada en la fuente",
+          "disponible_al_decidir": false
+        },
+        {
+          "nombre": "horario",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "aula",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "tipo_actividad",
+          "tipo": "PREVIA",
+          "estado": "AUSENTE",
+          "valor": 0.0,
+          "constructo": "C2",
+          "regla_relacionada": "RUB-C2-004",
+          "estatus_regla": "[R] Relatada en sesión",
+          "disponible_al_decidir": true
+        },
+        {
+          "nombre": "actividades",
+          "tipo": "PREVIA",
+          "estado": "POSITIVA",
+          "valor": 1.0,
+          "constructo": "C1",
+          "regla_relacionada": null,
+          "estatus_regla": "[?] Por confirmar",
+          "disponible_al_decidir": true
+        }
+      ],
+      "reglas_aplicables": [
+        "RUB-C1-001",
+        "RUB-C1-002",
+        "RUB-C1-003",
+        "RUB-C2-001",
+        "RUB-C2-002",
+        "RUB-C2-004"
+      ],
+      "umbrales_en_conflicto": [
+        {
+          "valor": "mas de 10 estudiantes",
+          "fuente": "Sesion Quinta de Mutis, R-19",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "85 % del cupo historico",
+          "fuente": "Sesion ECI, R-15",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "40 % para cancelacion",
+          "fuente": "Sesion ECI, R-16",
+          "estatus": "[R] relatado"
+        },
+        {
+          "valor": "16, 20, 24, 25 segun el caso",
+          "fuente": "Consolidado 2025-2",
+          "estatus": "[D] documentado"
+        }
+      ],
+      "contradicciones": [],
+      "datos_ausentes": [
+        "aula",
+        "tipo_actividad"
+      ],
+      "ambiguedad_identidad": "La fuente no informa plan, marca de compartida ni marca de combinada.",
+      "justificacion_inclusion": "Seleccionado por representar el estrato E2_EVIDENCIA_AUSENTE: Faltan campos clave; la ausencia no es incumplimiento.",
+      "advertencia": "Expediente anonimizado para validacion humana experta. NO contiene predicciones del sistema, probabilidades ni metricas. La respuesta del validador es Y_HUMAN_EXPERT, no Y_REAL.",
+      "hash_expediente": "a37a35c94ce4ce38a112ef138cfca273c0695fcdac2aa53b59acd1e811cf7f03",
+      "estratos_cubiertos": [
+        "E2_EVIDENCIA_AUSENTE",
+        "E4_EVIDENCIA_POSTERIOR",
+        "E5_NECESITA_REVISION",
+        "E7_AMBIGUEDAD_IDENTIDAD"
+      ]
+    }
+  ]
+}

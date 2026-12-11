@@ -1,0 +1,70 @@
+{
+  "periodo": "2026-1E",
+  "n_unidades": 100,
+  "estado": "NO_VALIDADO_REFERENCIA_INDEPENDIENTE_PENDIENTE",
+  "version_nucleo": "R07-CORE-1.0.0",
+  "resumen": {
+    "referencia": {
+      "COHERENTE_CON_LA_RUBRICA": 38,
+      "NO_COHERENTE_POR_DIMENSION_ESENCIAL": 62
+    },
+    "trayectorias": {
+      "DEVUELVE_PARA_AJUSTE": 92,
+      "ESCALA_A_REVISION_HUMANA": 8
+    },
+    "gobernanza": {
+      "APOYAR_PUBLICACION": 16,
+      "DEVOLVER_PARA_AJUSTE": 70,
+      "REQUIERE_REVISION_HUMANA": 14
+    }
+  },
+  "verificacion_resumen_previa": {
+    "nota": "El resumen de conteos ya publicado se conserva sin alterar. No se pudo re-derivar fila por fila porque el JSON de ejecucion no publica el detalle por unidad (PASO_10 solo expone el agregado).",
+    "coincide_con_json": {
+      "referencia": true,
+      "trayectorias": true,
+      "gobernanza": true
+    }
+  },
+  "fuente": {
+    "ruta": "D:\\Proyectos\\TesisGradosAutonomiaAgentesInteligenciaArtificial_V9\\10_RefeConten\\data 25-26\\data 26\\Oferta academica por 2026-1E.xlsx",
+    "sha256": "3902be7614b63357ad7192cd8546ed890a22f85e1e90aa817f5f3becc9701b43",
+    "no_modificada": true
+  },
+  "hashes": {
+    "hash_dataset": "189f8477a01cff5fd64c0bd7b35788f99738abf5ec240b903b2be473a95f9117",
+    "hash_rubrica": "509e869ef69f771b01e9ef675b70ba705cc7d6c3e2593ada2990d104da399130",
+    "hash_modelo": "4dff37c9e01e6c841d665faf45986bb95682e8debf37aebebdd37967514d6cda"
+  },
+  "incertidumbre": {
+    "metodo_remuestreo": "filas",
+    "metodo_ic": "percentil",
+    "n_replicas_solicitadas": 1000,
+    "n_replicas_validas": 1000,
+    "semilla": 20260707,
+    "confianza": 0.95,
+    "estimacion_puntual": 0.981735480181161,
+    "error_estandar": 0.018535609918798972,
+    "intervalo": [
+      0.9384765625,
+      1.0
+    ],
+    "advertencia_pseudorreplicacion": "Intervalos calculados por bootstrap de filas. Si existen grupos relacionados (asignatura, docente, institución), esta estimación es demasiado optimista y debe recalcularse por grupos."
+  },
+  "acta_ciego": {
+    "consumido": true,
+    "n_evaluaciones": 1,
+    "motivo_primera_evaluacion": "Evaluacion final reservada, una sola vez, con el modelo congelado.",
+    "hash_modelo_evaluado": "4dff37c9e01e6c841d665faf45986bb95682e8debf37aebebdd37967514d6cda",
+    "huella": "3e758ef58d24422a",
+    "regla": "El conjunto ciego se evalúa una sola vez, con el modelo congelado, y no participa en ninguna decisión de diseño."
+  },
+  "permutaciones_ejecutadas": 100,
+  "reconciliacion": {
+    "n_cifras": 31,
+    "n_coincide": 22,
+    "n_discrepancia": 8
+  },
+  "filas": [],
+  "nota_filas": "El JSON de ejecucion NO publica el detalle por unidad. La columna 'filas' permanece vacia por ausencia de dato, no por omision. Ver TRAZABILIDAD_R07_<periodo>.xlsx hoja TRAZABILIDAD."
+}

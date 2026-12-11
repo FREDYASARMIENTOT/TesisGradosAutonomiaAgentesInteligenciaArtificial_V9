@@ -1,0 +1,3 @@
+Prueba de escritura del entregable R07 en 04_RESULTADOS.
+Este archivo confirma que el canal de escritura del agente funciona en esta ruta.
+Se elimina al finalizar la ejecucion.
