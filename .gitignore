@@ -83,3 +83,31 @@ PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/artifacts/exports/*.xlsx
 # `Doc.Profesor` y `Nombre Profesor` de la fuente porque el requisito exige
 # preservar los valores originales); la protección es impedir su publicación.
 BATCH3_1_ACTUALIZACION_V2/SPRINT_02_R05_DISCERNIMIENTO/06_EXPORTACIONES/
+
+# ============================================================================
+# Datasets sintéticos voluminosos de R08 (Sprint 05)
+# ============================================================================
+# Los CSV y Parquet de R08 superan los 50 MB en conjunto. Son SALIDAS
+# REPRODUCIBLES: se regeneran íntegramente con
+#   python scripts/generar_entregables_r08.py
+# y su contenido no aporta nada que no esté ya en el JSON canónico, el Excel de
+# trazabilidad y los manifiestos, que SÍ se versionan.
+#
+# Se conservan versionados:
+#   · RESULTADOS_EXPERIMENTALES_SINTETICOS_R08.json (JSON canónico)
+#   · TRAZABILIDAD_R08_SINTETICO.xlsx               (16 hojas)
+#   · MANIFIESTO_UNIDADES_R08.json                  (hashes y conteos)
+#   · MUESTRA_30_UNIDADES_R08.csv                   (muestra legible)
+#   · las 25 figuras PNG de 06_GRAFICAS
+BATCH3_1_ACTUALIZACION_V2/SPRINT_05_R08_DISCERNIMIENTO_SINTETICO/03_DATASETS/*.csv
+BATCH3_1_ACTUALIZACION_V2/SPRINT_05_R08_DISCERNIMIENTO_SINTETICO/03_DATASETS/*.parquet
+!BATCH3_1_ACTUALIZACION_V2/SPRINT_05_R08_DISCERNIMIENTO_SINTETICO/03_DATASETS/MUESTRA_30_UNIDADES_R08.csv
+BATCH3_1_ACTUALIZACION_V2/SPRINT_05_R08_DISCERNIMIENTO_SINTETICO/07_EXPORTACIONES/TRAZABILIDAD_R08_SINTETICO.xlsx
+
+# Los Excel de trazabilidad de todas las rondas son entregables locales
+# generados por script; no se publican.
+BATCH3_1_ACTUALIZACION_V2/**/TRAZABILIDAD_*.xlsx
+
+# Salidas temporales de pytest dentro de artifacts
+PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/artifacts/**/_pytest_tmp/
+PLATAFORMA_VALIDACION_EXPERIMENTAL_TESIS/**/_*_backup.txt
