@@ -37,6 +37,7 @@
   <button data-vista="r03">10. Panel R03 2026-1E</button>
   <button data-vista="rondas">11. Rondas R01–R05</button>
   <button data-vista="r05">12. Panel R05</button>
+<button data-vista="evolucion">13. Evolución metodológica</button>
 </nav>
 
 <main id="contenido">
@@ -429,6 +430,85 @@
   </section>
 </main>
 
+<!-- =====================================================================
+     Vista 13. Evolución metodológica y aprendizaje de agentes (Sprint 04)
+     Cinco paneles que hacen visible cómo ha evolucionado el método de la
+     investigación. La información proviene de la API /api/evolucion/panel,
+     que lee artefactos reales: no hay valores de demostración.
+     ===================================================================== -->
+<section class="vista" id="vista-evolucion">
+  <h2>Evolución de la investigación y aprendizaje de agentes</h2>
+  <p class="nota">
+    Esta vista muestra cómo ha evolucionado el <strong>método</strong> de la
+    investigación: qué se aprendió en cada ronda, qué skills cambiaron y qué
+    mejoras se propusieron. Un resultado no se declara mejor porque el cambio
+    se haya implementado: debe superar pruebas de regresión y auditoría
+    adversarial, y las instrucciones metodológicas críticas exigen aprobación
+    del investigador.
+  </p>
+
+  <div class="rejilla" id="evResumen"></div>
+
+  <div class="barra-acciones">
+    <button class="accion" id="btnEvRecargar">Recargar evolución</button>
+    <button class="accion secundaria" id="btnEvSembrar">Sembrar lecciones</button>
+    <span id="evAviso" class="nota"></span>
+  </div>
+
+  <!-- Panel 1. Skills -->
+  <div class="bloque">
+    <h3>1. Panel de skills</h3>
+    <p class="nota">
+      Inventario real de las skills del repositorio, con su versión,
+      responsabilidad y estado de vigencia.
+    </p>
+    <div id="evSkills"></div>
+  </div>
+
+  <!-- Panel 2. Historial de rondas -->
+  <div class="bloque">
+    <h3>2. Historial de rondas</h3>
+    <p class="nota">
+      Línea de tiempo R01…Rn. Cada ronda conserva su ficha y sus resultados por
+      separado: una lección nueva no modifica retrospectivamente los resultados
+      ya publicados.
+    </p>
+    <div id="evRondas"></div>
+  </div>
+
+  <!-- Panel 3. Lecciones -->
+  <div class="bloque">
+    <h3>3. Panel de lecciones aprendidas</h3>
+    <p class="nota">
+      Cada lección declara su evidencia. Una lección sin medición que la
+      respalde no supera la validación del motor.
+    </p>
+    <div class="filtros" id="evFiltrosLecciones"></div>
+    <div id="evLecciones"></div>
+  </div>
+
+  <!-- Panel 4. Comparador de versiones -->
+  <div class="bloque">
+    <h3>4. Comparador de versiones</h3>
+    <p class="nota">
+      Contraste entre la versión anterior y la propuesta de cada skill. Un
+      cambio no es una mejora por estar implementado.
+    </p>
+    <div id="evComparador"></div>
+  </div>
+
+  <!-- Panel 5. Ciclo de mejora recursiva -->
+  <div class="bloque">
+    <h3>5. Panel de mejora autorrecursiva</h3>
+    <p class="nota">
+      Ciclo de ocho etapas. Las propuestas pueden generarse automáticamente; su
+      promoción no.
+    </p>
+    <div id="evCiclo"></div>
+    <div id="evPropuestas"></div>
+  </div>
+</section>
+
 <footer class="pie">
   <span id="pieVersion">Plataforma de Validación Experimental de Tesis</span>
   <span>· datos sintéticos · sin llamadas de red · ejecución local</span>
@@ -445,5 +525,11 @@
      `mensaje`, `ocupar`, `mostrarError`) y las de app_r03.js: no redefine
      ninguna, para que exista una sola implementación de cada utilidad. -->
 <script src="/estaticos/app_r05.js"></script>
+<!-- Módulo de evolución metodológica (Sprint 04): panel de skills, historial de
+     rondas, catálogo de lecciones, comparador de versiones y panel del ciclo de
+     mejora autorrecursiva. Se carga al final porque consume las utilidades de
+     app.js (`pedir`, `esc`, `mensaje`, `ocupar`, `mostrarError`) y no redefine
+     ninguna: existe una sola implementación de cada utilidad. -->
+<script src="/estaticos/app_evolucion.js"></script>
 </body>
 </html>

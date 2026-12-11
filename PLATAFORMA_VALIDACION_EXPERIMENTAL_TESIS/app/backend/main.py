@@ -1147,6 +1147,91 @@ def estado_r05() -> dict[str, Any]:
     }
 
 
+# ---------------------------------------------------------------------------
+# Evolución metodológica: skills, lecciones, rondas y mejoras recursivas
+#
+# Estas rutas publican el estado real del motor de mejora autorrecursiva. La
+# información proviene de artefactos persistidos y del recorrido real del disco:
+# no se sirven valores de demostración.
+# ---------------------------------------------------------------------------
+
+from ..services.evolucion_metodologica import ServicioEvolucion  # noqa: E402
+
+RAIZ_REPOSITORIO = Path(__file__).resolve().parents[3]
+SERVICIO_EVOLUCION = ServicioEvolucion(RAIZ_REPOSITORIO)
+
+
+@app.get("/api/evolucion/skills", tags=["evolución metodológica"])
+def evolucion_skills() -> dict[str, Any]:
+    """Inventario real de las skills del repositorio, con versión y estado."""
+    return SERVICIO_EVOLUCION.inventario_skills()
+
+
+@app.get("/api/evolucion/lecciones", tags=["evolución metodológica"])
+def evolucion_lecciones() -> dict[str, Any]:
+    """Catálogo acumulado de lecciones aprendidas, con su procedencia."""
+    return SERVICIO_EVOLUCION.lecciones()
+
+
+@app.get("/api/evolucion/rondas", tags=["evolución metodológica"])
+def evolucion_rondas() -> dict[str, Any]:
+    """Historial de rondas R01...Rn con su ficha metodológica."""
+    return SERVICIO_EVOLUCION.rondas()
+
+
+@app.get("/api/evolucion/propuestas", tags=["evolución metodológica"])
+def evolucion_propuestas() -> dict[str, Any]:
+    """Propuestas de mejora de skills con su estado y trazabilidad."""
+    return SERVICIO_EVOLUCION.propuestas()
+
+
+@app.get("/api/evolucion/informe", tags=["evolución metodológica"])
+def evolucion_informe() -> dict[str, Any]:
+    """Informe de evolución metodológica de la última ronda cerrada."""
+    return SERVICIO_EVOLUCION.informe()
+
+
+@app.get("/api/evolucion/panel", tags=["evolución metodológica"])
+def evolucion_panel() -> dict[str, Any]:
+    """Panel consolidado: una sola llamada para la vista de evolución."""
+    skills = SERVICIO_EVOLUCION.inventario_skills()
+    lecciones = SERVICIO_EVOLUCION.lecciones()
+    rondas = SERVICIO_EVOLUCION.rondas()
+    propuestas = SERVICIO_EVOLUCION.propuestas()
+    informe = SERVICIO_EVOLUCION.informe()
+    return {
+        "skills": skills,
+        "lecciones": lecciones,
+        "rondas": rondas,
+        "propuestas": propuestas,
+        "informe": informe,
+        "fuente": "Artefactos reales persistidos y recorrido de disco.",
+        "advertencia": (
+            "La generación de propuestas es automática; la promoción de "
+            "instrucciones metodológicas críticas requiere aprobación del "
+            "investigador."
+        ),
+    }
+
+
+@app.post("/api/evolucion/sembrar-lecciones", tags=["evolución metodológica"])
+def evolucion_sembrar_lecciones() -> dict[str, Any]:
+    """Persiste el catálogo de lecciones sin sobrescribir la historia previa."""
+    return SERVICIO_EVOLUCION.sembrar_lecciones()
+
+
+@app.post("/api/evolucion/cierre-ronda", tags=["evolución metodológica"])
+def evolucion_cierre_ronda(
+    ronda: str = Query(..., description="Identificador de la ronda, p. ej. R06"),
+) -> dict[str, Any]:
+    """Ejecuta el cierre metodológico de una ronda.
+
+    Siembra lecciones, inventaría skills y verifica el catálogo. **No promueve**
+    ninguna mejora: eso exige pruebas, auditoría y, si es crítica, aprobación.
+    """
+    return SERVICIO_EVOLUCION.ejecutar_cierre_de_ronda(ronda)
+
+
 def LEER_INDEX() -> str:  # noqa: N802
     ruta = DIRECTORIO_PLANTILLAS / "index.html"
     if not ruta.exists():
